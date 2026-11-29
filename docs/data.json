@@ -1,6 +1,34 @@
 {
  "articles": [
   {
+   "id": "135d4efc91e7",
+   "title": "Varsler fare for flom og skred",
+   "url": "https://www.nrk.no/artikkel/varsler-fare-for-flom-og-skred-1534302",
+   "source": "NRK Vestland",
+   "published": "2026-11-29T14:31:42+00:00",
+   "first_seen": "2026-11-29T19:14:11+00:00",
+   "regions": [
+    "annet"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": true
+  },
+  {
+   "id": "0c03a451557d",
+   "title": "Nyheter, Flom | Farevarsel for flom og skred: – Bane og veier kan bli stengt",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObGYyVXdnclVaMkJpb3RaRzNxTjZvWVJ6UlhmQ1NJZkdoQzNocnlEZU0zdnhTdV8tbnpOVGRpRnZhR1ZQbDcydmVfSFlZbHkzUV93bzVjTlpLR2VYS1VCTWVKT29CN1hGaTBTNjcycVFwZkJvcmxCaWtULTN4RVg0aWV6OF9ZQ1FvbDl0UTZTR3FGUVU?oc=5",
+   "source": "Bergensavisen",
+   "published": "2026-11-29T11:15:16+00:00",
+   "first_seen": "2026-11-29T19:14:11+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false
+  },
+  {
    "id": "5f56adefd4bd",
    "title": "Ullensvang vest, Trafikk | Arbeidet har tatt lenger tid enn venta: Stolpe tok skade i steinsprang",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOa3BMUWVCU3Z4c3V3cTMtUVhnYjlkTTZrQXNYSjl4a2VVVC1aQ3gtRlZkU0tGWm41aHRnNC1OX2sxelF2S1RUUS11dkVVdGwyUTVOcThpUDF1TU5iX1NpaTZ5UzNKZlBkcXc5aFNGN1JBZDMzWlhESnAwSWJNT3B0TnNZbGdFTFE4VnkxOWdDYjR3ZFFBNmRVMDJFelVGenE2MlpnRmkzUkU4RkNWUHF2U0lmeXNPMlNIclE?oc=5",
@@ -1125,5 +1153,5 @@
   }
  ],
  "warnings_error": null,
- "updated": "2026-11-29T11:01:05+00:00"
+ "updated": "2026-11-29T19:14:52+00:00"
 }
