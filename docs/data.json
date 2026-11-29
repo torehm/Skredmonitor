@@ -420,7 +420,710 @@
    "trusted": false
   }
  ],
- "warnings": [],
+ "warnings": [
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Bergen"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Gloppen"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Askvoll"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Kinn"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Høyanger"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Kvinnherad"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Bjørnafjorden"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Tysnes"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Sunnfjord"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Etne"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Hyllestad"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Sogndal"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Fjaler"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Masfjorden"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Vaksdal"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Samnanger"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Alver"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Voss"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Modalen"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Vik"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Gulen"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Osterøy"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Stad"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Kvam"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Ullensvang"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Bremanger"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584980",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Stryn"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-11-30T07:00:00",
+   "valid_to": "2026-12-01T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Bergen"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Gloppen"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Askvoll"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Kinn"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Høyanger"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Kvinnherad"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Bjørnafjorden"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Tysnes"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Sunnfjord"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Etne"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Hyllestad"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Sogndal"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Fjaler"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Masfjorden"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Vaksdal"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Samnanger"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Alver"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Voss"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Modalen"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Vik"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Gulen"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Osterøy"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Stad"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Kvam"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Ullensvang"
+   ],
+   "regions": [
+    "ho"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Bremanger"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  },
+  {
+   "id": "584981",
+   "level": 2,
+   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
+   "areas": [
+    "Stryn"
+   ],
+   "regions": [
+    "sf"
+   ],
+   "valid_from": "2026-12-01T07:00:00",
+   "valid_to": "2026-12-02T06:59:00"
+  }
+ ],
  "warnings_error": null,
- "updated": "2026-11-28T14:03:04+00:00"
+ "updated": "2026-11-29T11:01:05+00:00"
 }
