@@ -1,12 +1,42 @@
 {
  "articles": [
   {
+   "id": "c231585d5df4",
+   "title": "Veg open att etter steinsprang",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9VbG96ajhSMDUwMWFaV1NkZDlqa2gxZzFCZU9hVXlKUUd4dEQwemlJUE85ek42Y3dBcnZoLThkZ3ZOVVhCbzM0YzNFRmxFekpDcDdzY0VuQ01ra1ZnQ0NZRTBEanhZZzM4bFBVdjdqRGJKbHI2Q2ptMjRIUHlCQQ?oc=5",
+   "source": "fjordabladet.no",
+   "published": "2026-12-01T08:25:30+00:00",
+   "first_seen": "2026-12-01T12:15:44+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false
+  },
+  {
    "id": "59a244f90b2c",
    "title": "Stad, Trafikk | Mogleg ras i Stad. Stenger veg",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE90RXh0cURfN1B0VUQ2Nk9nRm55R3Fia00wdG9CMkJtREphLVZzalZURG9ubnhIakM2bmNnOFBHS3FQeXJnZTh0TGpWU21KNVRJeHllVmsyX0NuaVR2V0p0VEk0RUxqX0ItajhDVnMyV081QQ?oc=5",
    "source": "Firda",
    "published": "2026-11-30T20:29:44+00:00",
    "first_seen": "2026-11-30T23:33:41+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Stad"
+   ],
+   "also": [],
+   "trusted": false
+  },
+  {
+   "id": "d18646e71ce2",
+   "title": "Mogleg ras i Stad. Stenger veg - Firda",
+   "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOSEJxSk9GRjl5QjV2X0tqZ2NRbTZUaW55WnJnaDBicWRwZXNvVHVVS2p2S001NURIU2pjOGdwZVVLM1RZWlc2WDlNRnppTUZleE9xeWdVdV9JbkhMRmFiaW45c0FsTDZwZHdXZGZ6ZHlGNkJfak5CUUFiZjVXUnRRbTl0dnJfd2xIYVV4aVZvVE44NV92elBuaW9DMFNSRjJPWUlWX25kc0xBYlgyMllkTmNiUm1iMFV0U2M4TDN5LTV5SEVkSmZpOXczcUVJWGhfanllZWdrNzE4MUphbTU0bEFBSngwcjlCeG9oTzI0WHN1Yk8wUWNWNEQxM19sYXZraFRmODJ4c3BPUFo2ak4wWTNtcThPWWYyVHpKWGx5VjJPajlJd3c?oc=5",
+   "source": "Firda",
+   "published": "2026-11-30T20:10:17+00:00",
+   "first_seen": "2026-12-01T12:15:44+00:00",
    "regions": [
     "sf"
    ],
@@ -494,486 +524,9 @@
    "places": [],
    "also": [],
    "trusted": false
-  },
-  {
-   "id": "5d8a61050986",
-   "title": "Kilometervis med kø etter utrasing",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5SS0tQYWw5dWZmeXAydkxDeTJUYjE4dXRxRG5HakM4VXEydmJlZ3dMM3ZydUxxNlY1MWFvbWtHZHZJbmVHRUhjdDFzYUZncUNtSG1FTXpldlFrMzdOb3BOVXZWdERsOGxIeXRIU29uWGZnM19FeG5LaXhmVQ?oc=5",
-   "source": "NRK",
-   "published": "2026-11-10T12:00:54+00:00",
-   "first_seen": "2026-11-10T18:35:37+00:00",
-   "regions": [
-    "annet",
-    "ho"
-   ],
-   "places": [],
-   "also": [
-    {
-     "source": "NRK Vestland",
-     "url": "https://www.nrk.no/artikkel/ikkje-koyr-til-sotra-om-du-ikkje-ma-1532609"
-    }
-   ],
-   "trusted": true
-  },
-  {
-   "id": "474bdd771a59",
-   "title": "Utrasing under Straumsundet bru: Riksveien ble lysregulert",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9yRzR2QjN3RFlySE1KcWpaaGo5UGxoWTdhc3RvSG02c09BQ3gwcVBicGhJQzlfTEFZdXRaeXhLN2Jpb0lfNUNGRUxGNk1OaVZfQlc5dnltVlJjZVlYSGdOOVd2SFZnTlBvNkhyX21kNEQtT0REb2UxTHJQM0Q?oc=5",
-   "source": "vestnytt.no",
-   "published": "2026-11-10T10:34:13+00:00",
-   "first_seen": "2026-11-10T18:35:37+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false
-  },
-  {
-   "id": "d0fd15d8f7e8",
-   "title": "Ras skapte kaos på rv. 555",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSkFfWmIzLXIyRVhuZnp6Y0trLXVKOTIzSUZDdWVuSkJndVFCc1FmSHpOU3hCTjlOU0JOZk54NGp1QVZDMDV6OTRQbXFYU0pURmpfYUpObnMxS09XY09ZRU9jcG8zQ2doNUdmcWZVYXpCZ1hBMkNfUHRMSXdTNEMtV055aDhDR1R0SUhjbWxSVU16UQ?oc=5",
-   "source": "Bergens Tidende",
-   "published": "2026-11-10T10:29:42+00:00",
-   "first_seen": "2026-11-10T18:35:37+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false
   }
  ],
  "warnings": [
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Bergen"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Gloppen"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Askvoll"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Kinn"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Høyanger"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Kvinnherad"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Bjørnafjorden"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Tysnes"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Luster"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Sunnfjord"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Etne"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Ulvik"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Hyllestad"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Sogndal"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Fjaler"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Masfjorden"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Vaksdal"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Samnanger"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Alver"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Aurland"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Voss"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Modalen"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Vik"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Gulen"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Osterøy"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Eidfjord"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Stad"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Lærdal"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Kvam"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Ullensvang"
-   ],
-   "regions": [
-    "ho"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Bremanger"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Årdal"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
-  {
-   "id": "584985",
-   "level": 2,
-   "text": "Varsel om sørpe- og flomskredfare, gult nivå for deler av Vestlandet",
-   "areas": [
-    "Stryn"
-   ],
-   "regions": [
-    "sf"
-   ],
-   "valid_from": "2026-11-30T07:00:00",
-   "valid_to": "2026-12-01T06:59:00"
-  },
   {
    "id": "584987",
    "level": 2,
@@ -1405,5 +958,5 @@
   }
  ],
  "warnings_error": null,
- "updated": "2026-11-30T23:34:24+00:00"
+ "updated": "2026-12-01T12:16:58+00:00"
 }
