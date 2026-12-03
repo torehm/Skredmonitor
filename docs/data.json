@@ -1,12 +1,75 @@
 {
  "articles": [
   {
+   "id": "a52ccd465db7",
+   "title": "Nyheiter, Ulykker og hendingar | Ventar på ny vurdering: Steinsprang stenger fylkesveg",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1DRGhXVzh6c2oxaUREU0xJWFlWOTFoODhWcWRoNWJyN19ZNGlmV0J3ZFFnc1FXM2s5NmZNV3BUUzN2OVkyVXJVdVg0TTlIQjBvWVFjYTdiQzZWSHVZdVRKY1BYeGtCcExHbk8xOTd5bU5DaVlkTlMxb183VQ?oc=5",
+   "source": "Avisa Nordhordland",
+   "published": "2026-12-03T06:35:42+00:00",
+   "first_seen": "2026-12-03T13:27:31+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false
+  },
+  {
+   "id": "485daf92fc23",
+   "title": "Steinsprang i Modalen – omkøyring «rundt» Osterøy",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNczFFRjBwM1h2cXFETDZfQThEbmhHdXZVR0U5bW1GRGE0a0xIdEtiNHoxcXNSRzFxYmFoUk1HYVBiZEVFYWlMY0w2YjFKV2VuUk1UVU9VeWlqUFBJRy1VVG1rMkljNDI3TE9lTjVWeGMtQmt6cDg1cUVuRHBBTVYydHI2V2RiVU1od1h3?oc=5",
+   "source": "bygdanytt.no",
+   "published": "2026-12-02T17:59:54+00:00",
+   "first_seen": "2026-12-03T13:27:31+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [
+    "Modalen",
+    "Osterøy"
+   ],
+   "also": [],
+   "trusted": false
+  },
+  {
+   "id": "0302f380447c",
+   "title": "Ullensvang, Eidfjord | Ny klimaprofil åtvarar mot meir styrtregn og skred i Indre Hardanger – må ta rekninga sjølv",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNa09JcGxYSU5uMGhGM1JFUjEwRW5zRUZ6VXh5V3I4S05ZcmRfS29uSDNTZUpJVFd4Y2N2TFowal9vTE01MEhSMzB6ZF9VNHpkY0hiZzN1c0xndXZ4d0NQenlfOVhiS0tlNVBqcjhzbk9rZDk0QVpONmRYdm5ZLTZmWU1XWHhHcTN0RjJHcDJGWU9iOHJMLXFDeUM4aGNqNjdPRGttVTBRd1JUQW1lTjRfZEFHblF1ZzljZGdibjRUekpYd3BXZ2VuSXdWOHYzbWhzUWpsVA?oc=5",
+   "source": "Hardanger Folkeblad",
+   "published": "2026-12-02T15:48:00+00:00",
+   "first_seen": "2026-12-03T13:27:31+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [
+    "Eidfjord",
+    "Hardanger",
+    "Ullensvang"
+   ],
+   "also": [],
+   "trusted": false
+  },
+  {
    "id": "42f9be20f5cb",
    "title": "Gult farevarsel: Overvatn og steinras skaper trøbbel på vegane",
    "url": "https://www.nrk.no/gult-farevarsel-overvatn-og-steinras-skaper-trobbel-pa-vegane-1.18091885",
    "source": "NRK Vestland",
    "published": "2026-12-02T07:02:21+00:00",
    "first_seen": "2026-12-02T11:05:51+00:00",
+   "regions": [
+    "annet"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": true
+  },
+  {
+   "id": "72bad8a756c2",
+   "title": "Gult farevarsel: Høg vasstand og steinras skaper trøbbel på vegane",
+   "url": "https://www.nrk.no/gult-farevarsel-hog-vasstand-og-steinras-skaper-trobbel-pa-vegane-1.18091885",
+   "source": "NRK Vestland",
+   "published": "2026-12-02T07:02:21+00:00",
+   "first_seen": "2026-12-03T13:27:31+00:00",
    "regions": [
     "annet"
    ],
@@ -482,23 +545,9 @@
    ],
    "also": [],
    "trusted": false
-  },
-  {
-   "id": "fe27c7c24ab2",
-   "title": "Heldt på å rasa: – Går ikkje med leikeplass under",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQX0hxUzhLUkU5VnNFdnlSalE2bFN3MzB3cXBRYWhOQjlTdEI2aGN4MS1zbHc2UW1zbVE2aWxrUHNQSjFyb0Z5ZUJQaTBvN2xXeUllTVVWZDBGTWRfNTY3c2NUN3lxTEliT0tvam5nb0NDbWNBSmxLUlo0ejFyTjJhS1FwYUxZZE1oZEpQWWp3NXB5alBTT3B4bFJzV2RZNnBBUnc?oc=5",
-   "source": "stord24.no",
-   "published": "2026-11-11T11:18:48+00:00",
-   "first_seen": "2026-11-11T18:34:54+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false
   }
  ],
  "warnings": [],
  "warnings_error": null,
- "updated": "2026-12-02T11:06:37+00:00"
+ "updated": "2026-12-03T13:28:20+00:00"
 }
