@@ -1,6 +1,52 @@
 {
  "articles": [
   {
+   "id": "7a278e0b2187",
+   "title": "Mykje vatn har ført til ras og jordskred",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZHgxRVVOR2QtYmdneWc2bUZXd2sxMjJSSUlKUkJLRkJkNVlVN3hPMG0xdmFwMHFJWDhjTFphTFltbm5aUGR4a0UxZFo4SmRUUGNla1NHU2JJZ3VJcTk1ZUxMYVJieG9KYXlwcUlxNDZ3eXFBSi1QZ2ljN2dtVS1xRk1R?oc=5",
+   "source": "NRK",
+   "published": "2026-12-04T16:48:36+00:00",
+   "first_seen": "2026-12-04T17:15:47+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false
+  },
+  {
+   "id": "13a2cf784cd3",
+   "title": "Luster, Skred | Anne Merethe vart møtt av ras: – Unngår å køyra når det er mørkt",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOGlKdGRQM2hVVkR0RnhtcWRDal9PSmljMGd2MXg1QWd3eV9ROEtaaHM1ZExZcEdlRlRFYVRTMkoxd2RnblM5V2lmU0FORG1WbTZTallpRzhDRHozT04wWHpLQzVrenV0bWF1SmVYR3Y1NkI3VkFQemFWUmNhUDlqRE5ReUNLUUYwelotLXozNUYxdlc5WmVubjF5U2xVRXFmNHc?oc=5",
+   "source": "Sogn Avis",
+   "published": "2026-12-04T11:11:39+00:00",
+   "first_seen": "2026-12-04T17:15:47+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Luster"
+   ],
+   "also": [],
+   "trusted": false
+  },
+  {
+   "id": "39f5331ae891",
+   "title": "Årdal, Steinsprang | Stor stein ramla ned i vegbana på Fv. 53 – ver obs, melder politiet",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObU1fWXFtaDROTmZpRmF0bEluc0VZNVNxVF8zZVdrNjZJeWNEMlBJZkU3eUVnN3ZwbVZkc0NxeFRpVVl4a05kb2VLSWdVN3BoYmdnQk5PQi03Z0ViMnFkM3pfdTgwTXZMbF9zUTlvdXJVcV9SUTlLVElwUmNFZVBfZ05VVDFuXzRXVzBLTmFScERJYjdSclMzVlhBZnA3R0NYYXBVVA?oc=5",
+   "source": "Sogn Avis",
+   "published": "2026-12-04T10:15:10+00:00",
+   "first_seen": "2026-12-04T17:15:47+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Årdal"
+   ],
+   "also": [],
+   "trusted": false
+  },
+  {
    "id": "8c602873f9aa",
    "title": "Meldt om steinsprang pÃ¥ E39: â€“â Â KÃ¸yr forsiktig - Firda",
    "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOakVYRGtfTi0wM0VLdE1LMW5YTFBQSFJWbGEyY3N0YjExSHFZcUNRajR6QnZXLWJvU1ZheVhWckcybm50elJBa2pONHllNG11eVh5eVdEVEVKQjcwMmJfRVlrMlFaWGhVTXA5NTVMR2gzU2hvWTdXeHlsdmNjb2ZhU3JXZjZvbEtCaHg0SDY4SkFoM3NsQUFyQWNBazREcmt6VnZzLVdzYzJJZEJaY3JjbHFJRjJMczBjczlTdXdQZmR3NjAtdjlITEdUdkJDbjFqeGNDNTVuVkFJbUoxcUJ1SkFSSWVYYkJuRnlMNkZERU1FWFNfczV2MUptcktNX3NVNGJ5ejBUUDFzc3k0M2sxYWhET3RFc1VCTTRlN1BCc2pwekxlQXc?oc=5",
@@ -609,5 +655,5 @@
  ],
  "warnings": [],
  "warnings_error": null,
- "updated": "2026-12-04T08:21:51+00:00"
+ "updated": "2026-12-04T17:16:40+00:00"
 }
