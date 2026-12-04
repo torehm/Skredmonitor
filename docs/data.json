@@ -1,6 +1,50 @@
 {
  "articles": [
   {
+   "id": "8c602873f9aa",
+   "title": "Meldt om steinsprang pÃ¥ E39: â€“â Â KÃ¸yr forsiktig - Firda",
+   "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOakVYRGtfTi0wM0VLdE1LMW5YTFBQSFJWbGEyY3N0YjExSHFZcUNRajR6QnZXLWJvU1ZheVhWckcybm50elJBa2pONHllNG11eVh5eVdEVEVKQjcwMmJfRVlrMlFaWGhVTXA5NTVMR2gzU2hvWTdXeHlsdmNjb2ZhU3JXZjZvbEtCaHg0SDY4SkFoM3NsQUFyQWNBazREcmt6VnZzLVdzYzJJZEJaY3JjbHFJRjJMczBjczlTdXdQZmR3NjAtdjlITEdUdkJDbjFqeGNDNTVuVkFJbUoxcUJ1SkFSSWVYYkJuRnlMNkZERU1FWFNfczV2MUptcktNX3NVNGJ5ejBUUDFzc3k0M2sxYWhET3RFc1VCTTRlN1BCc2pwekxlQXc?oc=5",
+   "source": "Firda",
+   "published": "2026-12-03T15:33:46+00:00",
+   "first_seen": "2026-12-04T08:20:59+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false
+  },
+  {
+   "id": "114f90d103ba",
+   "title": "Trafikk, E39 | Meldt om steinsprang på E39: – Køyr forsiktig",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOYUJXaGNpNVhfdm5lV2o0MHF5djE1OVQ2MHZEdzNXUFpyWjB1ZkRUTnVaZDhYX3QtQjVlSGlXWS01RVlQYUtueGZ0ZWtTY2d4RUk2YXRodGVicWg0a3UzWS1PMXo0QkZGMGtFa1FZbHpLR043R19nRGZCdkFpdy10N3R4dw?oc=5",
+   "source": "Firda",
+   "published": "2026-12-03T15:31:58+00:00",
+   "first_seen": "2026-12-04T08:20:59+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false
+  },
+  {
+   "id": "532ca5e1b3ea",
+   "title": "Nyheiter, Ulykker og hendingar | Steinsprang i Modalen: Vegen opnar 15",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1DRGhXVzh6c2oxaUREU0xJWFlWOTFoODhWcWRoNWJyN19ZNGlmV0J3ZFFnc1FXM2s5NmZNV3BUUzN2OVkyVXJVdVg0TTlIQjBvWVFjYTdiQzZWSHVZdVRKY1BYeGtCcExHbk8xOTd5bU5DaVlkTlMxb183VQ?oc=5",
+   "source": "Avisa Nordhordland",
+   "published": "2026-12-03T13:22:16+00:00",
+   "first_seen": "2026-12-04T08:20:59+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [
+    "Modalen"
+   ],
+   "also": [],
+   "trusted": false
+  },
+  {
    "id": "a52ccd465db7",
    "title": "Nyheiter, Ulykker og hendingar | Ventar på ny vurdering: Steinsprang stenger fylkesveg",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1DRGhXVzh6c2oxaUREU0xJWFlWOTFoODhWcWRoNWJyN19ZNGlmV0J3ZFFnc1FXM2s5NmZNV3BUUzN2OVkyVXJVdVg0TTlIQjBvWVFjYTdiQzZWSHVZdVRKY1BYeGtCcExHbk8xOTd5bU5DaVlkTlMxb183VQ?oc=5",
@@ -200,6 +244,22 @@
     "ho"
    ],
    "places": [],
+   "also": [],
+   "trusted": false
+  },
+  {
+   "id": "0d7c0769b9b9",
+   "title": "Steinsprang i Modalen – fylkesveg stengd",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9pbVhmVGFtaE9seHh2QmFBXzFmTkc2dGNaZUdrMi0yZW9GR3VMblhmVmM5UHFkZ203dmYzbk1Cc2NaUHNtR2M2R09QeFhaSEFrdldUNTc0OGUyTDBFd2tySHB2QWd1OExVSEFHMHpUNA?oc=5",
+   "source": "strilen.no",
+   "published": "2026-11-30T09:50:59+00:00",
+   "first_seen": "2026-12-04T08:20:59+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [
+    "Modalen"
+   ],
    "also": [],
    "trusted": false
   },
@@ -549,5 +609,5 @@
  ],
  "warnings": [],
  "warnings_error": null,
- "updated": "2026-12-03T13:28:20+00:00"
+ "updated": "2026-12-04T08:21:51+00:00"
 }
