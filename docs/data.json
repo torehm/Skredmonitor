@@ -17,6 +17,22 @@
    "trusted": false
   },
   {
+   "id": "83f835dc130d",
+   "title": "Ras stengjer Undredalsvegen - Sogn Avis",
+   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOM05od2EtRjJJeG5IQzdvWkJaOGlDUW9IYUpULXFpajRUQjdtZVlaTm5EekZuWTc5SDNvVlNXbHdkRm9IWDdQNWVXOVdFbzdiOTFFNTZmajhrbGI0MWx3cm0zUmFFcVJCNENZeWZGejhoSnB5LWNOTXdEUnJxWVRHT1pocEcwMWllTmV4dTJyc1JIaUdEQW9wTVZSWlJFRGp0elRDbTJiUWMzYnNRd3BUaF9WM2V5SDgzUnNXeFBzRUY2MXZMSXBadlpQV3lOTFVFMmxWQm85TXVKUFJyMy13dWVWanBmcDlvNGthc0NwMHl2dzdJZjZTZ2VtRXpYbWtSSmJBYnNBUklqakdwRzA1U244bmN2Z242TlhGeWJDRHViVnhyVjc5TmhFb0FNUQ?oc=5",
+   "source": "Sogn Avis",
+   "published": "2026-12-05T07:22:44+00:00",
+   "first_seen": "2026-12-05T22:56:01+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Sogn"
+   ],
+   "also": [],
+   "trusted": false
+  },
+  {
    "id": "7a278e0b2187",
    "title": "Mykje vatn har ført til ras og jordskred",
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZHgxRVVOR2QtYmdneWc2bUZXd2sxMjJSSUlKUkJLRkJkNVlVN3hPMG0xdmFwMHFJWDhjTFphTFltbm5aUGR4a0UxZFo4SmRUUGNla1NHU2JJZ3VJcTk1ZUxMYVJieG9KYXlwcUlxNDZ3eXFBSi1QZ2ljN2dtVS1xRk1R?oc=5",
@@ -685,5 +701,5 @@
  ],
  "warnings": [],
  "warnings_error": null,
- "updated": "2026-12-05T07:47:49+00:00"
+ "updated": "2026-12-05T22:56:42+00:00"
 }
