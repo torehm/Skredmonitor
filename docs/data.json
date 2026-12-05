@@ -1,6 +1,22 @@
 {
  "articles": [
   {
+   "id": "98351df9fad6",
+   "title": "Aurland, Steinras | Ras stengjer Undredalsvegen",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA2UTVCa1RNcUQyTEZfMUsyYzN2NU9zeUZwakNSeXZLV2M3N3dXZTdTOTBkY1diN3dIUWRFV1liSnY3TDByazlCZlY5VHY1VzU2ejhBaUVzNlpXNjJWVUM5SWdteXFKWENqcThpdl9WMjlzQkd3?oc=5",
+   "source": "Sogn Avis",
+   "published": "2026-12-05T07:28:43+00:00",
+   "first_seen": "2026-12-05T07:47:02+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Aurland"
+   ],
+   "also": [],
+   "trusted": false
+  },
+  {
    "id": "7a278e0b2187",
    "title": "Mykje vatn har ført til ras og jordskred",
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZHgxRVVOR2QtYmdneWc2bUZXd2sxMjJSSUlKUkJLRkJkNVlVN3hPMG0xdmFwMHFJWDhjTFphTFltbm5aUGR4a0UxZFo4SmRUUGNla1NHU2JJZ3VJcTk1ZUxMYVJieG9KYXlwcUlxNDZ3eXFBSi1QZ2ljN2dtVS1xRk1R?oc=5",
@@ -669,5 +685,5 @@
  ],
  "warnings": [],
  "warnings_error": null,
- "updated": "2026-12-05T00:02:42+00:00"
+ "updated": "2026-12-05T07:47:49+00:00"
 }
