@@ -2,6 +2,8 @@
 
 ## Upublisert
 
+- Bruker Kartverkets topografiske Norgeskart som grunnkart i hovedkartet og kartvelgeren.
+
 - Kartpunkt kan korrigeres ved å klikke eller trykke i kartet i vurderingsdialogen.
 
 ## v1.0.0 – 6. desember 2026
