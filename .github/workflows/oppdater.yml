@@ -24,8 +24,8 @@ jobs:
       - name: Hent saker og varsler
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          DATEX_USERNAME: ${{ secrets.DATEX_USERNAME }}
-          DATEX_PASSWORD: ${{ secrets.DATEX_PASSWORD }}
+          DATEX_USERNAME: ""
+          DATEX_PASSWORD: ""
         run: python fetch.py
       - name: Lagre endringer
         run: |

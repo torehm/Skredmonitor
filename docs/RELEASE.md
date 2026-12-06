@@ -1,6 +1,6 @@
-# Utgivelseskandidat v1.0.0-rc.1
+# Utgivelse v1.0.0
 
-Første produksjonsversjon planlegges med mediesaker, NVE-varsler og Regobs, samt koblingsforslag, lokal kvalitetssikring og historisk eksport. Vegmeldinger fra Statens vegvesen utsettes. La DATEX-hemmelighetene være ukonfigurert, slik at kilden er deaktivert.
+Første produksjonsversjon planlegges med mediesaker, NVE-varsler og Regobs, samt koblingsforslag, lokal kvalitetssikring og historisk eksport. Vegmeldinger fra Statens vegvesen utsettes. Innhentingsjobben har DATEX eksplisitt deaktivert.
 
 ## Verifisering før godkjenning
 
@@ -13,7 +13,7 @@ Første produksjonsversjon planlegges med mediesaker, NVE-varsler og Regobs, sam
 ## Godkjent publisering
 
 1. Behold `main:/docs` som Pages-kilde. Få eksplisitt godkjenning før merge eller produksjonssetting.
-2. Gjennomgå de åpne pull requestene i avhengighetsrekkefølge, fra v0.1.0 til utgivelseskandidaten. Kontroller målgren og diff etter hver merge. Merge til en gren som Pages leser kan publisere innholdet.
+2. Bruk én samlet utgivelsesgren mot main. Kontroller at siste produksjonsdata ligger til grunn for første datakjøring. Merge til en gren som Pages leser kan publisere innholdet.
 3. Kontroller at HTML, JavaScript-modulene, `data.json` og deretter `archive.json` lastes fra den publiserte siden. Første vellykkede datakjøring oppretter arkivet. Kontroller kilde- og feilatferd i Actions-loggen og på siden.
 4. Bekreft NTFY-oppsettet med prosjekteier. Bruk kun en separat testkanal ved særskilt godkjent test av push. Kildeparserne og replay-testen har lokale data.
 
@@ -23,4 +23,4 @@ Ved feil kan ansvarlig maintainer opprette en revert av godkjente kodeendringer 
 
 ## Senere aktivering av vegmeldinger
 
-Når DATEX-tilgang er godkjent, verifiser autentisert innhenting i et isolert miljø. Bruk `DATEX_USERNAME` og `DATEX_PASSWORD` i hemmelighetslageret. Kontroller meldinger, gyldighet og geometri mot Vegvesenets trafikkoversikt før en eventuell aktivering.
+Når DATEX-tilgang er godkjent, verifiser autentisert innhenting i et isolert miljø. Bind `DATEX_USERNAME` og `DATEX_PASSWORD` fra hemmelighetslageret i arbeidsflyten ved en separat, godkjent aktivering. Kontroller meldinger, gyldighet og geometri mot Vegvesenets trafikkoversikt før en eventuell aktivering.

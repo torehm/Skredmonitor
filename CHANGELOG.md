@@ -1,6 +1,6 @@
 # Endringslogg
 
-## v1.0.0-rc.1 – til gjennomgang
+## v1.0.0 – 6. desember 2026
 
 - Prioriterer registrert skredpunkt fra Regobs foran omtrentlige mediepunkt ved entydige koblingsforslag.
 

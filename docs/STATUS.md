@@ -1,5 +1,9 @@
 # Prosjektstatus
 
+## v1.0.0 – produksjonsutgivelse, 6. desember 2026
+
+Prosjekteier godkjente produksjonssetting med mediesaker, NVE og Regobs. DATEX er deaktivert i produksjonens innhentingsjobb.
+
 ## v1.0.0-rc.1 – samlet verifisering, 6. desember 2026
 
 Utviklingsgren `dev/v1.0.0` bygger på [v0.9.0](https://github.com/torehm/Skredmonitor/pull/9). Se [utgivelsesplanen](RELEASE.md) for gjenstående verifisering og godkjenningsløp.
