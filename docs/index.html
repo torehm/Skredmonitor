@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skred i Vestland</title>
+<title>Skredmonitor for Vestland</title>
 <meta name="theme-color" content="#14222A">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛰️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,156 +13,427 @@
   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{
-  --bg:#EDF0EE; --surface:#FFFFFF; --ink:#14222A; --muted:#5B6B73; --line:#CBD3D6;
-  --link:#0B5C7A; --new:#0B5C7A;
-  --lvl2:#F5C400; --lvl3:#F28A1B; --lvl4:#D6322B;
-  --lvl2bg:#FFF8D6; --lvl3bg:#FFEBD3; --lvl4bg:#FBDCDA;
-  --sf:#0B5C7A; --ho:#6C4F9C;
+  color-scheme:light;
+  --bg:#eef2f1; --surface:#fff; --soft:#f4f7f6; --ink:#152826; --muted:#50635e;
+  --line:#d5e0dc; --accent:#155d53; --accent-ink:#fff; --tint:#e5f2ed;
+  --header:#102d2a; --header-ink:#f2faf7; --header-muted:#bfd6cd;
+  --sf:#007d6f; --ho:#68539b; --geo-other:#4b6368;
+  --lvl2:#d9a91e; --lvl3:#e17827; --lvl4:#ce453a;
+  --lvl2bg:#fff5cf; --lvl3bg:#ffeddf; --lvl4bg:#fce8e6;
+  --shadow:0 8px 26px #1a382710;
 }
-:root:not([data-theme="light"]){}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0F1A20; --surface:#17252D; --ink:#E6ECEE; --muted:#93A3AB; --line:#2C3D46;
-    --link:#7CC4E0; --new:#7CC4E0;
-    --lvl2bg:#3A3410; --lvl3bg:#3D2A14; --lvl4bg:#40191A;
-    --sf:#7CC4E0; --ho:#C3AEEA;
-  }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101c1b; --surface:#172623; --soft:#1c302c; --ink:#e8f1ed; --muted:#a9bfb6;
+  --line:#344c45; --accent:#9bd8c1; --accent-ink:#142b24; --tint:#203d35;
+  --header:#0e2521; --header-ink:#eef8f4; --header-muted:#a7c5ba;
+  --lvl2bg:#423716; --lvl3bg:#4b2d1c; --lvl4bg:#462625;
+  --shadow:none;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Public Sans",Roboto,system-ui,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
-header{padding:22px 0 8px}
-h1{margin:0;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.sub{margin:6px 0 0;color:var(--muted);font-size:.875rem}
-.tabs{display:flex;gap:6px;margin:16px 0 4px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
-.tabs button{flex:1;padding:10px 6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
-  font:inherit;font-weight:500;font-size:.9rem;border-radius:8px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-.tabs .n{opacity:.65;font-weight:400;margin-left:4px}
-button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-
-.viewrow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:2px 0 14px}
-.viewtoggle{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px}
-.viewtoggle button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:.85rem;font-weight:500;
-  padding:7px 12px;border-radius:6px;cursor:pointer}
-.viewtoggle button[aria-selected="true"]{background:var(--ink);color:var(--bg);font-weight:700}
-.warnpill{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;border-radius:999px;
-  padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
-.warnpill.active{background:var(--lvl2bg);border-color:var(--lvl2)}
-.warnpill.l3{background:var(--lvl3bg);border-color:var(--lvl3)}
-.warnpill.l4{background:var(--lvl4bg);border-color:var(--lvl4)}
-.warnpill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
-.warnpill.active .dot{background:var(--lvl2)}
-.warnpill.l3 .dot{background:var(--lvl3)}
-.warnpill.l4 .dot{background:var(--lvl4)}
-
-h2{font-size:1rem;font-weight:700;margin:22px 0 8px}
-.warn{background:var(--surface);border:1px solid var(--line);border-left-width:8px;border-radius:8px;padding:12px 14px;margin:0 0 10px}
-.warn.l2{border-left-color:var(--lvl2);background:var(--lvl2bg)}
-.warn.l3{border-left-color:var(--lvl3);background:var(--lvl3bg)}
-.warn.l4{border-left-color:var(--lvl4);background:var(--lvl4bg)}
-.warn strong{display:block;font-size:.95rem}
-.warn p{margin:4px 0 0;font-size:.9rem}
-.warn .meta{color:var(--muted);font-size:.8rem;margin-top:6px}
-.warnnote{color:var(--muted);font-size:.875rem;margin:6px 0}
-
-.day{margin:22px 0 6px;font-size:.85rem;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px;text-transform:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,sans-serif}
+button,select,input{font:inherit}
+button,summary,select{cursor:pointer}
+a{color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1536px;margin-inline:auto;padding-inline:clamp(16px,3.25vw,48px)}
+.masthead{background:var(--header);color:var(--header-ink)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{display:grid;place-items:center;background:#a7d8c5;color:#102d2a;border-radius:12px;width:44px;height:44px;flex:none;font-size:1.25rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.3rem,2.3vw,1.85rem);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.header-sub{color:var(--header-muted);font-size:.8rem;margin-top:4px}
+.header-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.header-actions label{color:var(--header-muted);font-size:.8rem;font-weight:700}
+.header-actions select{color:var(--header-ink);background:var(--header);border:1px solid #719186;border-radius:7px;min-height:36px;padding-inline:7px}
+.header-actions :focus-visible{outline-color:var(--header-ink)}
+#updated{font-size:.77rem;color:var(--header-muted);text-align:right}
+.header-actions{justify-content:end}
+@media (max-width:700px){#updated{flex-basis:100%}}
+main.wrap{padding-block:22px 32px}
+.toolbar{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.period-select{min-height:46px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:.85rem;font-weight:700}
+.filters{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:8px 12px;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.filters fieldset{border:0;margin:0;padding:0;min-width:0}
+.filters summary{font-weight:700;color:var(--accent)}
+.type-options{display:flex;gap:5px 14px;flex-wrap:wrap;margin-top:8px}
+.type-options label{display:inline-flex;gap:4px;align-items:center}
+.filters select{max-width:100%;min-height:36px}
+.regobs-credit{display:inline-flex;align-items:center;gap:5px}
+.pin-reviewed{background:#57408d;color:#fff;border:2px solid white}
+.review-fields{display:grid;gap:10px;margin-top:12px}
+.review-fields label{display:grid;gap:3px;font-size:.85rem;font-weight:700}
+.review-fields :is(select,textarea,input){width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)}
+.review-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.review-fields [role="alert"]{color:var(--ink);background:var(--lvl4bg);padding:6px;border-radius:5px}
+.review-log li+li{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.archive-dialog{width:min(840px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.archive-filters,.archive-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin-top:10px}
+.archive-filters label{font-size:.84rem;display:grid;gap:2px}
+.archive-filters :is(input,select){min-width:0;width:100%;font:inherit}
+.archive-stats details{background:var(--soft);padding:8px;border-radius:6px}
+.archive-stats table{width:100%;text-align:left;font-size:.82rem}
+.archive-stats th{font-weight:400;overflow-wrap:anywhere}
+.archive-stats td{text-align:right}
+#archive-rows{margin-block:8px}
+#archive-dialog button:disabled{opacity:.5;cursor:default}
+.review-dialog{max-height:calc(100dvh - 32px);overflow:auto}
+.pin-indirect{background:#fff;color:#804b16;border:2px dashed #804b16}
+.incident-links{margin-top:7px;color:var(--muted);font-size:.77rem}
+.incident-links summary{color:var(--accent);font-weight:700}
+.incident-links li{margin-top:6px}
+.pin-traffic{background:#235596}
+.pin-regobs{background:#8c4c1d}
+.control-label{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-bottom:5px}
+.segment{display:flex;flex-wrap:wrap;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
+.segment button{min-height:36px;border:0;border-radius:6px;background:transparent;color:var(--ink);padding:6px 11px;font-size:.85rem;font-weight:700}
+.segment button:hover{background:var(--soft)}
+.segment button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.segment .n{margin-left:5px;font-size:.72rem;opacity:.85;font-variant-numeric:tabular-nums}
+.warnstrip{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.warnstrip[data-level="2"]{background:var(--lvl2bg)}
+.warnstrip[data-level="3"]{background:var(--lvl3bg)}
+.warnstrip[data-level="4"],.warnstrip[data-error="true"]{background:var(--lvl4bg)}
+.warnstrip summary{list-style:none}
+.warnstrip summary::-webkit-details-marker{display:none}
+.warnstrip summary:focus-visible{outline-offset:-4px}
+.warnsummary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}
+.warnoverview{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.warnprovider{font-size:.76rem;font-weight:800;color:var(--muted)}
+.warnpill{font-weight:800;font-size:.9rem}
+.warnlink{color:var(--accent);font-weight:700;font-size:.8rem;white-space:nowrap}
+.warnlink::after{content:" +"}
+.warnstrip[open] .warnlink::after{content:" −"}
+.warnbody{padding:0 16px 15px}
+.warncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px}
+.warn{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:10px 12px}
+.warn.l2{border-left-color:var(--lvl2)}
+.warn.l3{border-left-color:var(--lvl3)}
+.warn.l4{border-left-color:var(--lvl4)}
+.warn strong{display:block}
+.warn p,.warnnote{font-size:.85rem;margin-top:4px}
+.warnnote{margin-bottom:8px;color:var(--muted)}
+.dialog{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;width:min(520px,calc(100% - 32px));padding:20px;box-shadow:var(--shadow)}
+.dialog::backdrop{background:#0c201bb3}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dialog h3{margin-top:15px;font-size:.9rem}
+.dialog p{margin-top:4px;font-size:.86rem}
+.dialog button,.text-button{padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--accent);font-weight:700}
+.dashboard{display:grid;gap:16px;align-items:start}
+.panel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:1rem;letter-spacing:-.02em;font-weight:800}
+.meta,.panel-meta,.place-label{color:var(--muted);font-size:.78rem}
+#map{height:clamp(360px,62vh,690px);background:var(--soft);isolation:isolate}
+.map-tools{padding:5px 16px;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.map-layers{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:.8rem}
+.map-layers label{display:flex;align-items:center;gap:5px;min-height:35px;cursor:pointer}
+.map-layers input{width:16px;height:16px;accent-color:var(--accent)}
+#map-fullscreen{min-height:36px;font-size:.8rem}
+.map-dialog{margin:0;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:var(--surface);color:var(--ink);overflow:hidden}
+#mapview:fullscreen,#map-dialog #mapview{height:100%;width:100%;border:0;border-radius:0;display:flex;flex-direction:column}
+#mapview:fullscreen #map,#map-dialog #map{height:auto;min-height:0;flex:1}
+.map-markers-info{display:flex;gap:6px 14px;flex-wrap:wrap}
+.map-marker:focus-visible{outline:3px solid #172623;outline-offset:3px;border-radius:50%}
+.map-pin{display:grid;place-items:center;width:100%;height:100%;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #15282680;color:#fff;font-weight:800;font-size:.82rem}
+.pin-sf{background:var(--sf)}
+.pin-ho{background:var(--ho)}
+.pin-other{background:var(--geo-other)}
+.pin-group{background:#244f4a}
+.pin-warning{border-width:3px;color:#241c15;background:#ffffffcc;box-shadow:0 0 0 1px #35241960}
+.pin-warning .warning-number{position:absolute;top:-1px;right:-1px;min-width:16px;text-align:center;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #35241960}
+.pin-level-2{border-color:var(--lvl2)}
+.pin-level-3{border-color:var(--lvl3)}
+.pin-level-4{border-color:var(--lvl4)}
+.map-popup-list li+li{margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
+.map-popup-list span,.map-popup-list a{display:block;overflow-wrap:anywhere}
+.geo-note{font-weight:400}
+.map-info{padding:10px 16px 13px}
+.maplegend{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:.74rem;color:var(--muted)}
+.maplegend span{display:inline-flex;align-items:center;gap:5px}
+.maplegend i{width:9px;height:9px;border-radius:50%;border:1px solid #233d3860}
+.mapnote{color:var(--muted);font-size:.75rem;margin-top:6px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink)}
+.leaflet-popup-content a{color:var(--accent)}
+.popup-t{font-size:.9rem;font-weight:800}
+.popup-m{font-size:.78rem;color:var(--muted)}
+.source-filter{margin:8px 14px 0;border-bottom:1px solid var(--line)}
+.source-filter summary{font-size:.8rem;font-weight:700;color:var(--accent);padding:7px 3px}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,177px),1fr));gap:3px 8px;padding:6px 0}
+.srcs label{display:flex;gap:6px;align-items:center;font-size:.8rem;padding:3px 0}
+.srcs input{width:16px;height:16px;accent-color:var(--accent)}
+#list{padding:0 14px 13px}
+.day{font-size:.73rem;color:var(--muted);font-weight:800;margin:14px 0 6px}
 ul{list-style:none;margin:0;padding:0}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}
-.item a.t{color:var(--ink);font-weight:600;font-size:1.02rem;text-decoration:none;display:block}
-.item a.t:hover,.item a.t:focus-visible{color:var(--link);text-decoration:underline}
-.meta{color:var(--muted);font-size:.82rem;margin-top:3px}
-.meta a{color:var(--muted)}
-.badge{display:inline-block;background:var(--new);color:var(--bg);font-size:.7rem;font-weight:700;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
-.tag{font-size:.72rem;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px}
-
-details{margin:14px 0}
-summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
-details[open] summary::before{transform:rotate(90deg)}
-.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 12px;padding:6px 0}
-.srcs label{display:flex;gap:8px;align-items:center;font-size:.875rem;padding:6px 0}
-.srcs input{width:18px;height:18px}
-.empty{color:var(--muted);padding:24px 0}
-.err{background:var(--lvl4bg);border:1px solid var(--lvl4);border-radius:8px;padding:10px 12px;font-size:.9rem;margin-top:12px}
-footer{color:var(--muted);font-size:.8rem;margin-top:32px}
-footer a{color:var(--muted)}
-
-#mapview{display:none}
-#mapview.show{display:block}
-#map{height:62vh;min-height:360px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
-.maplegend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.78rem;color:var(--muted);margin:10px 0 2px}
-.maplegend span{display:inline-flex;align-items:center;gap:6px}
-.maplegend i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
-.mapnote{color:var(--muted);font-size:.8rem;margin:8px 0 0}
-.leaflet-popup-content-wrapper{background:var(--surface);color:var(--ink);border-radius:8px}
-.leaflet-popup-tip{background:var(--surface)}
-.popup-t{font-weight:700;font-size:.9rem;margin:0 0 3px;display:block}
-.popup-m{color:var(--muted);font-size:.78rem}
-#list,#listview{display:block}
-#listview.hide{display:none}
+.item{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:6px}
+.item a.t{color:var(--ink);font-weight:800;display:block;text-decoration:none;overflow-wrap:anywhere;margin:3px 0}
+.item a.t:hover,.item a.t:focus-visible{color:var(--accent);text-decoration:underline}
+.place-label{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:700}
+.type,.badge{border-radius:4px;background:var(--tint);color:var(--accent);padding:1px 5px;font-size:.69rem;font-weight:800}
+.meta{overflow-wrap:anywhere}
+.empty,.err{padding:12px 14px;color:var(--muted);font-size:.86rem}
+.err{background:var(--lvl4bg);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+.map-error{margin:12px 16px}
+footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (min-width:1050px){
+  .dashboard[data-view="begge"]{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+  .dashboard[data-view="begge"] #list{max-height:clamp(360px,62vh,690px);overflow:auto}
+}
+@media (max-width:1049px){#both-button{display:none}}
+@media (max-width:520px){
+  .header-inner{align-items:start;gap:9px;padding-block:16px}
+  .header-actions{gap:5px;flex:1 1 135px}
+  .header-actions .theme-label{display:none}
+  .brand-mark{width:34px;height:34px}
+  .brand{gap:8px}
+  .segment button{padding-inline:7px;font-size:.78rem}
+  .toolbar{gap:10px}
+  .warnsummary{padding-inline:12px}
+  .warnbody{padding-inline:12px}
+  #map{height:56vh;min-height:320px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Skred i Vestland</h1>
-    <p class="sub" id="updated">Laster…</p>
-  </header>
-
-  <div class="tabs" role="tablist" id="tabs"></div>
-
-  <div class="viewrow">
-    <div class="viewtoggle" role="tablist" id="viewtoggle">
-      <button data-view="liste" aria-selected="true">Liste</button>
-      <button data-view="kart" aria-selected="false">Kart</button>
+<header class="masthead">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◭</span>
+      <div><h1>Skredmonitor</h1><p class="header-sub">Skredregistreringer, mediesaker og jordskredvarsler i Vestland</p></div>
     </div>
-    <button class="warnpill" id="warnpill" type="button"></button>
-  </div>
-
-  <details id="warnbox"><summary id="warnsum">Skredvarsler frå NVE</summary><div id="warnings"></div></details>
-
-  <details id="srcbox"><summary id="srcsum">Kilder</summary><div class="srcs" id="srcs"></div></details>
-
-  <div id="listview">
-    <main id="list"></main>
-  </div>
-
-  <div id="mapview">
-    <div id="map" role="group" aria-label="Kart over skredsaker og skredvarsler"></div>
-    <div class="maplegend">
-      <span><i style="background:var(--sf)"></i>Sak i Sogn og Fjordane</span>
-      <span><i style="background:var(--ho)"></i>Sak i Hordaland</span>
-      <span><i style="background:var(--lvl2)"></i>Gult varsel</span>
-      <span><i style="background:var(--lvl3)"></i>Oransje varsel</span>
-      <span><i style="background:var(--lvl4)"></i>Rødt varsel</span>
+    <div class="header-actions">
+      <label for="theme" class="theme-label">Tema</label>
+      <select id="theme" aria-label="Fargetema">
+        <option value="auto">System</option><option value="light">Lyst</option><option value="dark">Mørkt</option>
+      </select>
+      <p id="updated" role="status">Laster data …</p>
     </div>
-    <p class="mapnote">Saker vises der eit konkret stadnamn er nevnt i tittelen. Plasseringa er omtrentleg (kommunesenter), ikkje nøyaktig hendelsesstad.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <div>
+      <span class="control-label" id="tab-label">Område</span>
+      <div class="segment tabs" role="group" aria-labelledby="tab-label" id="tabs"></div>
+    </div>
+    <div>
+      <label class="control-label" for="period">Tidspunkt for saker</label>
+      <select id="period" class="period-select">
+        <option value="all">Hele historikken</option>
+        <option value="24">Siste 24 timer</option>
+        <option value="168">Siste 7 døgn</option>
+        <option value="504">Siste 21 døgn</option>
+      </select>
+    </div>
+    <div>
+      <span class="control-label" id="view-label">Visning</span>
+      <div class="segment" role="group" aria-labelledby="view-label" id="viewtoggle">
+        <button type="button" id="both-button" data-view="begge">Kart og liste</button>
+        <button type="button" data-view="kart">Kart</button>
+        <button type="button" data-view="liste">Liste</button>
+      </div>
+    </div>
   </div>
 
-  <div id="error"></div>
+  <div class="filters">
+    <details id="type-filter">
+      <summary id="type-summary">Skredtyper</summary>
+      <fieldset><legend class="control-label">Velg skredtyper</legend>
+        <button class="text-button" type="button" id="all-types">Velg alle</button>
+        <button class="text-button" type="button" id="no-types">Fjern alle</button>
+        <div id="type-options" class="type-options"></div>
+      </fieldset>
+    </details>
+    <label for="road-filter" class="control-label">Vegtreff</label>
+    <select id="road-filter" class="period-select">
+      <option value="all">Alle vegtreff</option>
+      <option value="yes">Traff veg</option>
+      <option value="no">Traff ikke veg</option>
+      <option value="unknown">Ukjent vegtreff</option>
+    </select>
+    <button type="button" id="archive-open" class="text-button">Arkiv og eksport</button>
+    <button type="button" id="review-log-open" class="text-button">Lokal vurderingslogg</button>
+    <p id="media-source" class="panel-meta" role="status" hidden>Mediekildene er utilgjengelige. Viser eventuelle sist kjente mediesaker.</p>
+    <p id="traffic-source" class="panel-meta" role="status" hidden></p>
+    <div id="regobs-source" class="panel-meta" hidden>
+      <a class="regobs-credit" href="https://www.regobs.no/"><img src="regobs.ico" width="16" height="16" alt="">Regobs.no</a>
+      <span id="regobs-status" role="status"></span>
+    </div>
+  </div>
+
+  <details class="warnstrip" id="warnbox">
+    <summary class="warnsummary">
+      <span class="warnoverview">
+        <span class="warnprovider">NVE/Varsom</span>
+        <span class="warnpill" id="warnpill">Laster varsler …</span>
+      </span>
+      <span class="warnlink">Varseldetaljer</span>
+    </summary>
+    <div class="warnbody" id="warnings"></div>
+  </details>
+
+  <div id="error" role="status"></div>
+  <div class="dashboard" id="dashboard">
+    <section class="panel" id="mapview" aria-labelledby="map-title" hidden>
+      <div class="panel-head">
+        <h2 id="map-title">Situasjonskart</h2>
+        <p class="panel-meta" id="map-count" aria-live="polite"></p>
+      </div>
+      <div class="map-tools" id="map-tools">
+        <div class="map-layers" role="group" aria-label="Kartlag">
+          <label><input type="checkbox" id="layer-media" checked> Mediesaker</label>
+          <label id="traffic-toggle" hidden><input type="checkbox" id="layer-traffic" checked> Vegmeldinger</label>
+          <label id="regobs-toggle" hidden><input type="checkbox" id="layer-regobs" checked> Regobs</label>
+          <label><input type="checkbox" id="layer-warnings" checked> Aktive NVE-varsler</label>
+        </div>
+        <button type="button" class="text-button" id="map-fullscreen" aria-pressed="false">Fullskjerm</button>
+      </div>
+      <div id="map" role="group" aria-label="Kart over skredsaker og skredvarsler"></div>
+      <p class="err map-error" id="map-error" hidden>Kartet kunne ikke lastes. Skredsaker og varsler er tilgjengelige i listen.</p>
+      <div class="map-info">
+        <div class="map-markers-info">
+          <div class="maplegend" id="media-legend">
+            <span><i style="background:var(--sf)"></i>Sogn og Fjordane</span>
+            <span><i style="background:var(--ho)"></i>Hordaland</span>
+            <span><i style="background:var(--geo-other)"></i>Flere eller ukjent region</span>
+            <span><i style="background:white;border:1px dashed #804b16"></i>Indirekte posisjon</span>
+            <span><i style="background:#57408d"></i>Manuelt kartpunkt</span>
+            <span id="traffic-legend" hidden><i style="background:#235596"></i>Vegmelding</span>
+            <span id="regobs-legend" hidden><i style="background:#8c4c1d"></i>Regobs</span>
+            <span><i style="background:#244f4a"></i>Antall i gruppe</span>
+          </div>
+          <div class="maplegend" id="warning-legend">
+            <span><i style="background:var(--lvl2)"></i>Gult varsel</span>
+            <span><i style="background:var(--lvl3)"></i>Oransje varsel</span>
+            <span><i style="background:var(--lvl4)"></i>Rødt varsel</span>
+          </div>
+        </div>
+        <p class="mapnote">Mediepunkt viser omtrentlige stedsreferanser. Regobs viser registrerte stopp- eller løsnepunkt. NVE-markører viser punkter i kommunen. Kommunepunkt © <a href="https://www.kartverket.no/api-og-data/grensedata">Kartverket</a>.</p>
+        <p class="mapnote" id="warning-coverage" hidden>Noen aktive varselområder mangler kartmarkør. Se varseldetaljer for hele utvalget.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="listview" aria-labelledby="list-title">
+      <div class="panel-head">
+        <h2 id="list-title">Skredsaker</h2><p class="panel-meta" id="list-count" aria-live="polite"></p>
+      </div>
+      <details class="source-filter" id="srcbox">
+        <summary id="srcsum">Kilder</summary><div class="srcs" id="srcs"></div>
+      </details>
+      <div id="list"></div>
+    </section>
+  </div>
 
   <footer>
-    Saker fra lokale og nasjonale medier via Google Nyheter. Skredvarsler fra
-    <a href="https://www.varsom.no/flom-og-jordskred/" rel="noopener">NVE/Varsom</a>.
-    Mediene rapporterer ofte etter at noe har skjedd. Sjekk alltid Varsom og
-    <a href="https://www.vegvesen.no/trafikk/" rel="noopener">Statens vegvesen</a> for stengte veger.
+    <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
+    <button type="button" id="changes-open" class="text-button">v1.0.0 · Endringslogg</button>
   </footer>
-</div>
+</main>
+<dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"></dialog>
+<dialog id="changes" class="dialog" aria-labelledby="changes-title">
+  <div class="dialog-head">
+    <h2 id="changes-title">Endringslogg</h2>
+    <form method="dialog"><button type="submit">Lukk</button></form>
+  </div>
+  <h3>v1.0.0</h3>
+  <p>Samlet kildetest, tydelig mediekildestatus og uavhengig oppdatering av NVE ved medieutfall.</p>
+  <h3>v0.9.0</h3>
+  <p>Historisk kildearkiv, statistikk og eksport til CSV og GeoJSON.</p>
+  <h3>v0.8.0</h3>
+  <p>Lokal gjennomgang av koblinger og kartpunkt med begrunnelse og vurderingslogg.</p>
+  <h3>v0.7.0</h3>
+  <p>Etterprøvbare koblingsforslag og markering av indirekte kartposisjoner.</p>
+  <h3>v0.6.0</h3>
+  <p>Skredrelaterte vegmeldinger fra Statens vegvesen med vegstrekning og meldingsgyldighet.</p>
+  <h3>v0.5.0</h3>
+  <p>Regobs-registreringer og filtre for skredtype og vegtreff.</p>
+  <h3>v0.4.0</h3>
+  <p>Kartlag, grupperte mediepunkt, fullskjerm og bedre merking av usikre stedsreferanser.</p>
+  <h3>v0.3.0</h3>
+  <p>Tidsfilter for mediesaker og færre duplikater ved endrede overskrifter.</p>
+  <h3>v0.2.0</h3>
+  <p>Responsivt dashbord med kart og liste, temavalg, nye mediekort og tydeligere NVE-status.</p>
+  <h3>v0.1.0</h3>
+  <p>Teknisk gjennomgang, lokalt testmiljø og automatiserte tester.</p>
+</dialog>
+
+<dialog id="archive-dialog" class="dialog archive-dialog" aria-labelledby="archive-title">
+  <div class="dialog-head"><h2 id="archive-title">Historisk arkiv</h2>
+    <button type="button" data-close="archive-dialog">Lukk</button>
+  </div>
+  <p>Arkivet teller kildeposter. Flere kilder kan omtale samme skred.</p>
+  <p id="archive-status" role="status"></p>
+  <div id="archive-content" hidden>
+    <form id="archive-filters" class="archive-filters">
+      <label>Fra dato<input type="date" name="from"></label>
+      <label>Til dato<input type="date" name="to"></label>
+      <label>Kildetype<select name="category"><option value="">Alle</option><option value="media">Medier</option><option value="regobs">Regobs</option><option value="traffic">Vegmeldinger</option></select></label>
+      <label>Område<select name="region"><option value="">Hele Vestland</option><option value="sf">Sogn og Fjordane</option><option value="ho">Hordaland</option></select></label>
+      <label>Skredtype<select name="type"><option value="">Alle</option></select></label>
+      <label>Vegtreff<select name="road"><option value="">Alle</option><option>Ja</option><option>Nei</option><option>Ukjent</option></select></label>
+      <button type="reset">Nullstill</button>
+    </form>
+    <h3>Statistikk for utvalget</h3>
+    <p id="archive-total" role="status"></p>
+    <div id="archive-stats" class="archive-stats"></div>
+    <h3>Eksport</h3>
+    <div class="review-actions">
+      <button type="button" data-export="csv">CSV · alle poster</button>
+      <button type="button" data-export="points">GeoJSON · punkt</button>
+      <button type="button" data-export="lines">GeoJSON · vegstrekninger</button>
+    </div>
+    <p class="meta">CSV inkluderer poster uten kartposisjon. GeoJSON inkluderer bare poster med valgt geometritype.</p>
+    <h3>Kildeposter</h3>
+    <ul id="archive-rows" class="review-log"></ul>
+    <div class="review-actions">
+      <button type="button" id="archive-prev">Forrige</button>
+      <span id="archive-page" role="status"></span>
+      <button type="button" id="archive-next">Neste</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="review-dialog" class="dialog review-dialog" aria-labelledby="review-title">
+  <div class="dialog-head"><h2 id="review-title">Kvalitetssikring</h2>
+    <button type="button" data-close="review-dialog">Lukk</button>
+  </div>
+  <p id="review-item"></p>
+  <form id="review-form" class="review-fields">
+    <label>Handling<select id="review-action"></select></label>
+    <label id="review-replacement-label" hidden>Ny kildepost<select id="review-replacement"></select></label>
+    <p id="review-position-context" hidden></p>
+    <label id="review-lat-label" hidden>Breddegrad<input id="review-lat" inputmode="decimal" placeholder="61,45"></label>
+    <label id="review-lon-label" hidden>Lengdegrad<input id="review-lon" inputmode="decimal" placeholder="5,86"></label>
+    <label>Begrunnelse<textarea id="review-note" rows="3" maxlength="600" required></textarea></label>
+    <p id="review-error" role="alert" hidden></p>
+    <div class="review-actions"><button type="submit">Lagre lokalt</button></div>
+  </form>
+</dialog>
+<dialog id="review-log" class="dialog review-dialog" aria-labelledby="review-log-title">
+  <div class="dialog-head"><h2 id="review-log-title">Lokal vurderingslogg</h2>
+    <button type="button" data-close="review-log">Lukk</button>
+  </div>
+  <p>Vurderingene lagres i denne nettleseren og gjelder din visning.</p>
+  <ul class="review-log" id="review-entries"></ul>
+</dialog>
+<p id="review-status" role="status" class="sr-only"></p>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
-const TABS = [["sf","Sogn og Fjordane"],["ho","Hordaland"],["alle","Alle"]];
+<script type="module">
+import {REVIEW_PREFIX, readReviewLog, writeReview, latestReviews, reviewBasis, positionBasis, parsePosition} from "./review.mjs";
+import {archiveRows,selectRows,counts,toCsv,toGeoJson,useIndirectMediaPoint} from "./archive.mjs";
+
+const TABS = [["alle","Hele Vestland"],["sf","Sogn og Fjordane"],["ho","Hordaland"]];
 const LEVEL = {2:["Gult nivå","l2"],3:["Oransje nivå","l3"],4:["Rødt nivå","l4"]};
 
-// Omtrentlege koordinatar (kommunesenter/tettstad) for stadnamn brukt i config.json
-// og offisielle kommunenamn frå NVE. Brukt berre til kartvisning, ikke for filtrering.
+// Omtrentlige stedsreferanser for utvalgte medienavn og kommunenavn fra NVE.
 const COORDS = {
-  "Sogn og Fjordane":[61.45,5.86], "Sogn":[61.23,6.80], "Sunnfjord":[61.4525,5.8569],
-  "Nordfjord":[61.91,6.00], "Kinn":[61.5994,5.0330], "Florø":[61.5994,5.0330], "Flora":[61.5994,5.0330],
+  "Sunnfjord":[61.4525,5.8569], "Kinn":[61.5994,5.0330], "Florø":[61.5994,5.0330], "Flora":[61.5994,5.0330],
   "Askvoll":[61.3539,5.0657], "Fjaler":[61.3987,5.4106], "Førde":[61.4525,5.8569],
   "Gloppen":[61.7756,6.2403], "Stryn":[61.9086,6.7193], "Bremanger":[61.8622,5.1206],
   "Måløy":[61.9357,5.1136], "Stad":[61.9087,6.0000], "Selje":[62.0399,5.2951],
@@ -173,19 +444,65 @@ const COORDS = {
   "Aurland":[60.9064,7.1861], "Flåm":[60.8619,7.1136], "Solund":[61.0833,4.8333],
   "Gulen":[61.0167,5.1333], "Jølster":[61.4953,6.4347], "Naustdal":[61.5167,5.7167],
   "Hornindal":[61.9333,6.4833], "Loen":[61.8667,6.8500], "Fjærland":[61.3978,6.8064],
-  "Hordaland":[60.3913,5.3221], "Bergen":[60.3913,5.3221], "Askøy":[60.4457,5.2089],
-  "Øygarden":[60.5333,4.8667], "Sotra":[60.3339,5.1225], "Alver":[60.5375,5.2847],
+  "Bergen":[60.3913,5.3221], "Askøy":[60.4457,5.2089],
+  "Øygarden":[60.5333,4.8667], "Alver":[60.5375,5.2847],
   "Osterøy":[60.5167,5.6000], "Vaksdal":[60.6333,5.7167], "Voss":[60.6293,6.4152],
   "Kvam":[60.3667,6.1500], "Ullensvang":[60.0683,6.5467], "Odda":[60.0683,6.5467],
   "Eidfjord":[60.4667,7.0833], "Ulvik":[60.5667,6.9000], "Granvin":[60.5333,6.7333],
-  "Hardanger":[60.0683,6.5467], "Kvinnherad":[59.9833,6.0333], "Etne":[59.6667,5.9333],
+  "Kvinnherad":[59.9833,6.0333], "Etne":[59.6667,5.9333],
   "Sveio":[59.5667,5.4000], "Stord":[59.7833,5.4833], "Bømlo":[59.7667,5.2167],
   "Fitjar":[59.9167,5.3167], "Tysnes":[59.9833,5.6167], "Austevoll":[60.0833,5.2000],
   "Bjørnafjorden":[60.1833,5.4667], "Os":[60.1833,5.4667], "Samnanger":[60.4000,5.8167],
   "Modalen":[60.7333,5.8333], "Masfjorden":[60.8667,5.4500], "Austrheim":[60.7667,4.9167],
   "Fedje":[60.7667,4.7000], "Lindås":[60.5375,5.2847], "Radøy":[60.6000,5.0667],
-  "Meland":[60.5000,5.2000], "Nordhordland":[60.5375,5.2847], "Sunnhordland":[59.7833,5.4833],
-  "Vestland":[60.90,6.00]
+  "Meland":[60.5000,5.2000]
+};
+
+// Kommuneinfo, feltet punktIOmrade. © Kartverket (CC BY 4.0), uttrekk 6. desember 2026.
+const MUNICIPAL_POINTS = {
+  "Alver":[60.67072,5.23079],
+  "Askvoll":[61.35459,4.68478],
+  "Askøy":[60.50711,5.08362],
+  "Aurland":[60.87089,7.20953],
+  "Austevoll":[60.05455,4.94384],
+  "Austrheim":[60.79392,4.87213],
+  "Bergen":[60.35609,5.37924],
+  "Bjørnafjorden":[60.19362,5.59764],
+  "Bremanger":[61.8481,5.05713],
+  "Bømlo":[59.71752,5.0572],
+  "Eidfjord":[60.34566,7.40121],
+  "Etne":[59.79859,6.29499],
+  "Fedje":[60.79051,4.48116],
+  "Fitjar":[59.90275,5.29861],
+  "Fjaler":[61.28057,5.47926],
+  "Gloppen":[61.72965,6.17793],
+  "Gulen":[60.96577,5.16278],
+  "Hyllestad":[61.16839,5.24962],
+  "Høyanger":[61.12548,5.81414],
+  "Kinn":[61.62048,4.89471],
+  "Kvam":[60.31573,6.08474],
+  "Kvinnherad":[59.95317,6.03251],
+  "Luster":[61.51895,7.56921],
+  "Lærdal":[61.03861,7.80329],
+  "Masfjorden":[60.84422,5.40299],
+  "Modalen":[60.87967,5.96136],
+  "Osterøy":[60.57088,5.50147],
+  "Samnanger":[60.40597,5.78203],
+  "Sogndal":[61.32979,6.72036],
+  "Solund":[61.03932,4.51677],
+  "Stad":[62.10979,5.15072],
+  "Stord":[59.82502,5.48837],
+  "Stryn":[61.82181,6.80297],
+  "Sunnfjord":[61.46858,6.04917],
+  "Sveio":[59.61371,5.41176],
+  "Tysnes":[59.99163,5.5294],
+  "Ullensvang":[60.07576,6.93498],
+  "Ulvik":[60.60499,7.22506],
+  "Vaksdal":[60.6735,5.76707],
+  "Vik":[61.03497,6.5941],
+  "Voss":[60.68648,6.40966],
+  "Årdal":[61.28604,7.80493],
+  "Øygarden":[60.42072,4.73104],
 };
 
 const store = {
@@ -193,86 +510,252 @@ const store = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 let data = {articles:[], warnings:[]};
-let tab = store.get("tab","sf");
-let view = store.get("view","liste");
+let sourceRecords = new Map(), linksByRecord = new Map(), proposalsById = new Map();
+let reviewLog = [], linkReviews = new Map(), positionReviews = new Map();
+let reviewContext;
+const reviewDialog = document.getElementById("review-dialog");
+const reviewForm = document.getElementById("review-form");
+const reviewAction = document.getElementById("review-action");
+const reviewReplacement = document.getElementById("review-replacement");
+const reviewError = document.getElementById("review-error");
+const reviewLat = document.getElementById("review-lat");
+const reviewLon = document.getElementById("review-lon");
+const reviewNote = document.getElementById("review-note");
+const decisionLabels = {approved:"Godkjent lokalt", rejected:"Avvist lokalt", pending:"Til vurdering",
+  replaced:"Korrigert lokalt", corrected:"Kartpunkt korrigert lokalt", reset:"Kartpunkt tilbakestilt"};
+
+const wide = matchMedia("(min-width:1050px)");
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+let tab = store.get("tab","alle");
+let view = store.get("view","begge");
+let theme = store.get("theme","auto");
+const periodSelect = document.getElementById("period");
+periodSelect.value = store.get("period","all");
+if (!periodSelect.value) periodSelect.value = "all";
+let dataState = "loading";
 let hidden = new Set(store.get("hidden",[]));
 const lastVisit = store.get("lastVisit", 0);
-let map = null, mapLayer = null;
+let map, warningLayer, mediaLayer, mapBoundsSignature;
+let mediaPoints = [], mediaCount = "", unmappedWarnings = false;
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inTab = regions => tab === "alle" || (regions || []).includes(tab);
-const fmtTime = iso => new Date(iso).toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit"});
-const dayKey = iso => new Date(iso).toLocaleDateString("sv-SE");
+const timeZone = "Europe/Oslo";
+const fmtTime = iso => new Date(iso).toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit",timeZone});
+const dayKey = iso => new Date(iso).toLocaleDateString("sv-SE",{timeZone});
 function dayLabel(iso){
   const d = new Date(iso), now = new Date();
   const k = dayKey(iso);
   if (k === dayKey(now)) return "I dag";
-  const y = new Date(now); y.setDate(now.getDate()-1);
-  if (k === dayKey(y)) return "I går";
-  return d.toLocaleDateString("nb-NO",{weekday:"long",day:"numeric",month:"long"});
+  const [year, month, day] = dayKey(now).split("-").map(Number);
+  const yesterday = new Date(Date.UTC(year, month - 1, day - 1, 12));
+  if (k === dayKey(yesterday)) return "I går";
+  return d.toLocaleDateString("nb-NO",{weekday:"long",day:"numeric",month:"long",timeZone});
 }
 function fmtValid(w){
-  const f = x => x ? new Date(x).toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short"}) : "";
-  return w.valid_from ? `Gjelder ${f(w.valid_from)}${w.valid_to && f(w.valid_to)!==f(w.valid_from) ? " – "+f(w.valid_to) : ""}` : "";
+  const format = value => Number.isFinite(Date.parse(value)) ?
+    new Date(value).toLocaleString("nb-NO", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone}) : "";
+  const start = format(w.valid_from);
+  const end = format(w.valid_to);
+  if (start && end) return `${start} – ${end}`;
+  if (start) return `Fra ${start}`;
+  if (end) return `Til ${end}`;
+  return "Gyldighetstid ukjent";
 }
-// Liten, deterministisk forskyving så fleire saker på same stad ikke ligg nøyaktig oppå kvarandre
-function jitter(id, lat, lon){
-  let h = 0; for (let i=0;i<id.length;i++) h = (h*31 + id.charCodeAt(i)) >>> 0;
-  const a = (h % 1000)/1000 * Math.PI * 2, r = 0.012 + (h % 7) * 0.002;
-  return [lat + Math.sin(a)*r, lon + Math.cos(a)*r*1.8];
+const broadPlaces = new Set(["Vestland","Sogn og Fjordane","Sogn","Sunnfjord","Nordfjord",
+  "Hordaland","Hardanger","Nordhordland","Sunnhordland","Sotra"]);
+
+function placeCoordinates(place){
+  return Object.hasOwn(COORDS,place) ? COORDS[place] : null;
 }
 
-function renderTabs(){
+function originalReference(article){
+  if (article.traffic){
+    const line = article.lines?.[0];
+    if (line?.length) return {coords:line[Math.floor(line.length/2)], label:"Meldt vegstrekning"};
+    if (article.position) return {coords:article.position, label:"Punkt for vegmelding"};
+    return {label:"Kartposisjon ukjent"};
+  }
+  if (article.regobs){
+    for (const [coords, label] of [[article.stop, "Registrert stoppunkt"], [article.start, "Registrert løsnepunkt"]]){
+      if (coords && coords[0] >= 59.4 && coords[0] <= 62.5 && coords[1] >= 4 && coords[1] <= 8.5){
+        return {coords,label};
+      }
+    }
+    return {label:"Ukjent skredposisjon"};
+  }
+  const places = article.places || [];
+  const local = places.filter(place => !broadPlaces.has(place));
+  if (!local.length) return {label:places.length ? "Kun områdenavn" : "Ukjent kartposisjon"};
+  const candidates = local.map(placeCoordinates);
+  const coords = candidates.find(Boolean);
+  if (!coords) return {label:"Ukjent kartposisjon"};
+  const key = coords.join(",");
+  if (candidates.some(point => point?.join(",") !== key)){
+    return {label:"Flere mulige steder"};
+  }
+  return {coords, label:`Omtrentlig · ${local.join(", ")}`};
+}
+
+function otherRecord(link, id){
+  const other = sourceRecords.get(link.records.find(recordId => recordId !== id));
+  if (!other || hidden.has(other.source) || (other.traffic && Date.parse(other.valid_to) <= Date.now())) return null;
+  return other;
+}
+
+function automaticReference(article){
+  const original = originalReference(article);
+  if (article.regobs || article.traffic) return original;
+  const position = data.indirect_positions?.[article.id];
+  const link = linksByRecord.get(article.id)?.find(candidate => candidate.id === position?.proposal_id);
+  const evaluation = link && currentLinkReview(link);
+  const source = link && !["rejected","replaced"].includes(evaluation?.decision) && otherRecord(link, article.id);
+  if (!source || source.id !== position.source_record_id || !useIndirectMediaPoint(original,position)) return original;
+  return {coords:position.coordinates, label:`Indirekte posisjon · ${evaluation?.decision === "approved" ? "kobling godkjent lokalt" : "forslag"} fra ${source.source}`, indirect:true, fromRegobs:source.regobs};
+}
+
+function articleReference(article){
+  const correction = positionReviews.get(article.id);
+  if (correction?.decision === "corrected" && correction.basis === positionBasis(article,originalReference(article))){
+    return {coords:correction.coordinates, label:"Manuelt korrigert kartpunkt", manual:true};
+  }
+  return automaticReference(article);
+}
+
+function currentLinkReview(link){
+  const entry = linkReviews.get(link.id);
+  if (!entry) return null;
+  const basis = reviewBasis(link,link.records.map(id => sourceRecords.get(id)));
+  return entry.basis === basis ? entry : null;
+}
+
+function manualConnections(article){
+  return [...linkReviews.values()].flatMap(entry => {
+    if (entry.decision !== "replaced" || !entry.replacement.includes(article.id)) return [];
+    const original = proposalsById.get(entry.target);
+    if (original && currentLinkReview(original) !== entry) return [];
+    const other = otherRecord({records:entry.replacement},article.id);
+    if (!other) return [];
+    const url = linkUrl(other.url);
+    return [`<li><strong>Manuelt koblet lokalt</strong> · ${url ?
+      `<a href="${url}" rel="noopener">${esc(other.source)} · ${esc(other.title)}</a>` : esc(other.title)} · ${esc(entry.reason)}</li>`];
+  });
+}
+
+const reasonLabels = {
+  time:"Tidsforskjell", road:"Vegnummer", segment:"Vegstrekning", place:"Stedsnavn",
+  municipality:"Kommune", type:"Skredtype", distance:"Avstand til skredpunkt eller vegstrekning", text:"Felles ord"
+};
+const timeFieldLabels = {
+  published:"publisering", event_time:"hendelsestid", observed:"observasjon",
+  created:"meldingstid", valid_from:"gyldighetsstart"
+};
+
+function reasonText(reasons){
+  return reasons.map(reason => {
+      const value = Array.isArray(reason.value) ? reason.value.join(", ") : String(reason.value);
+      const unit = reason.rule === "time" ? " t" : reason.rule === "distance" ? " km" : "";
+      return `${reasonLabels[reason.rule] || reason.rule} ${value}${unit} (+${reason.points})`;
+  }).join(" · ");
+}
+
+function incidentDetails(article, editable = false){
+  const matches = (linksByRecord.get(article.id) || []).flatMap(link => {
+    const other = otherRecord(link,article.id);
+    if (!other) return [];
+    const url = linkUrl(other.url);
+    const label = `${other.source} · ${other.title}`;
+    const related = url ? `<a href="${url}" rel="noopener">${esc(label)}</a>` : esc(label);
+    const why = reasonText(link.reasons);
+    const times = (link.time_fields || []).map(field => timeFieldLabels[field] || field).join(" / ");
+    const review = currentLinkReview(link);
+    const stale = !review && linkReviews.has(link.id);
+    const status = review ? decisionLabels[review.decision] : stale ? "Grunnlaget er endret · vurder på nytt" : "Til vurdering";
+    const edit = editable ? `<button class="text-button" type="button" data-review-link="${esc(link.id)}" data-review-record="${esc(article.id)}">Vurder kobling</button>` : "";
+    return [`<li><strong>${status}</strong> · ${related}<br>${esc(why)}<br>${esc(times)} · ${esc(link.score)} poeng · regelversjon ${esc(link.rule_version)}
+      ${review ? `<br>Begrunnelse: ${esc(review.reason)}` : ""} ${edit}</li>`];
+  });
+  matches.push(...manualConnections(article));
+  if (!matches.length) return "";
+  return `<details class="incident-links"><summary>Koblingsforslag (${matches.length})</summary>
+    <p>Koblingsgrunnlag og lokale vurderinger.</p><ul>${matches.join("")}</ul></details>`;
+}
+
+
+function applyTheme(){
+  document.documentElement.dataset.theme = theme === "auto" ? (systemTheme.matches ? "dark" : "light") : theme;
+}
+
+function renderTabs(articles){
   const el = document.getElementById("tabs");
-  el.innerHTML = TABS.map(([id,label]) => {
-    const n = data.articles.filter(a => !hidden.has(a.source) && (id==="alle" || a.regions.includes(id))).length;
-    return `<button role="tab" data-tab="${id}" aria-selected="${id===tab}">${label}<span class="n">${n}</span></button>`;
-  }).join("");
-  el.querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.tab; store.set("tab",tab); render(); });
+  if (!el.children.length){
+    for (const [id,label] of TABS){
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.tab = id;
+      button.textContent = label;
+      const count = document.createElement("span");
+      count.className = "n";
+      button.append(count);
+      button.onclick = () => { tab = id; store.set("tab",tab); render(false); };
+      el.append(button);
+    }
+  }
+  for (const button of el.children){
+    const id = button.dataset.tab;
+    const n = articles.filter(a => id === "alle" || a.regions.includes(id)).length;
+    button.setAttribute("aria-pressed", id === tab);
+    button.lastElementChild.textContent = n;
+  }
 }
 
-function activeWarnings(){
+function warningState(w, now){
+  const start = Date.parse(w.valid_from);
+  const end = Date.parse(w.valid_to);
+  if (Number.isFinite(start) && Number.isFinite(end) && end <= start) return "Ukjent gyldighet";
+  if (Number.isFinite(end) && end <= now) return "Utløpt";
+  if (Number.isFinite(start) && start > now) return "Kommende";
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return "Ukjent gyldighet";
+  return "Aktivt";
+}
+
+function regionalWarnings(){
   return (data.warnings || []).filter(w => inTab(w.regions));
 }
 
-function renderWarnPill(){
-  const ws = activeWarnings();
-  const el = document.getElementById("warnpill");
-  const box = document.getElementById("warnbox");
-  if (!ws.length){
-    el.className = "warnpill"; el.textContent = "Ingen aktive varsel";
-    el.onclick = () => { box.open = true; box.scrollIntoView({behavior:"smooth", block:"nearest"}); };
-    return;
-  }
-  const top = ws[0];
-  const cls = top.level >= 4 ? "l4" : top.level >= 3 ? "l3" : "active";
-  const label = {2:"Gult",3:"Oransje",4:"Rødt"}[top.level] || "Varsel";
-  el.className = "warnpill " + cls;
-  el.innerHTML = `<span class="dot"></span>${label} skredvarsel${ws.length>1 ? ` (+${ws.length-1})` : ""}`;
-  el.onclick = () => { box.open = true; box.scrollIntoView({behavior:"smooth", block:"nearest"}); };
-}
-
 function renderWarnings(){
-  const ws = activeWarnings();
-  const el = document.getElementById("warnings");
-  document.getElementById("warnsum").textContent = ws.length ? `Skredvarsler frå NVE (${ws.length} aktive)` : "Skredvarsler frå NVE";
-  let html = "";
-  if (!ws.length){
-    html = `<p class="warnnote">Ingen aktive varsler på gult nivå eller høyere for dette området de neste tre dagene. <a href="https://www.varsom.no/flom-og-jordskred/" rel="noopener">Åpne Varsom</a></p>`;
-  } else {
-    html = ws.map(w => {
-      const [name, cls] = LEVEL[w.level] || ["Varsel","l2"];
-      return `<div class="warn ${cls}"><strong>${name}: ${esc(w.areas.join(", ") || "Vestland")}</strong>
-        ${w.text ? `<p>${esc(w.text)}</p>` : ""}
-        <div class="meta">${esc(fmtValid(w))} · <a href="https://www.varsom.no/flom-og-jordskred/varsling/" rel="noopener">Varsom</a></div></div>`;
-    }).join("");
-  }
-  if (data.warnings_error) html += `<div class="err">Kunne ikke hente NVE-varsler sist: ${esc(data.warnings_error)}. Viser siste kjente.</div>`;
-  el.innerHTML = html;
+  const box = document.getElementById("warnbox");
+  const summary = document.getElementById("warnpill");
+  const warnings = regionalWarnings();
+  const now = Date.now();
+  const active = warnings.filter(w => warningState(w, now) === "Aktivt");
+  const upcoming = warnings.filter(w => warningState(w, now) === "Kommende");
+  const top = active.reduce((highest, w) => w.level > highest ? w.level : highest, 0);
+  const unavailable = dataState === "error" || Boolean(data.warnings_error);
+  const activeLabel = top ? `${active.length} aktive · ${LEVEL[top]?.[0] || "Varsel"}` : "";
+  box.dataset.level = top ? String(top) : "";
+  box.dataset.error = unavailable;
+  if (dataState === "loading") summary.textContent = "Laster varsler …";
+  else if (unavailable) summary.textContent = activeLabel ? `Kilde utilgjengelig · ${activeLabel} i siste data` : "Varselstatus utilgjengelig";
+  else if (active.length) summary.textContent = activeLabel;
+  else if (upcoming.length) summary.textContent = `Ingen aktive · ${upcoming.length} kommende`;
+  else if (warnings.some(w => warningState(w, now) === "Ukjent gyldighet")) summary.textContent = "Varsler med ukjent gyldighet";
+  else summary.textContent = "Ingen aktive varsler i datasettet";
+
+  const note = unavailable ? "Varselstatus kunne ikke oppdateres. Eventuelle oppføringer nedenfor er fra siste tilgjengelige data."
+    : "Jordskredvarsler på gult nivå eller høyere i dette området.";
+  const cards = warnings.map(w => {
+    const [name, cls] = LEVEL[w.level] || ["Varsel",""];
+    return `<div class="warn ${cls}"><strong>${esc(w.areas.join(", ") || "Vestland")}</strong>
+      <div class="meta">${warningState(w,now)} · ${name} · ${esc(fmtValid(w))}</div>
+      ${w.text ? `<p>${esc(w.text)}</p>` : ""}</div>`;
+  }).join("");
+  document.getElementById("warnings").innerHTML =
+    `<p class="warnnote">${note} <a href="https://www.varsom.no/flom-og-jordskred/varsling/">Åpne Varsom</a></p><div class="warncards">${cards}</div>`;
 }
 
 function renderSources(){
-  const counts = {};
+  const counts = Object.create(null);
   data.articles.forEach(a => counts[a.source] = (counts[a.source]||0)+1);
   const names = Object.keys(counts).sort((a,b) => counts[b]-counts[a] || a.localeCompare(b,"nb"));
   document.getElementById("srcsum").textContent = hidden.size ? `Kilder (${hidden.size} skjult)` : "Kilder";
@@ -284,108 +767,770 @@ function renderSources(){
   });
 }
 
-function renderList(){
+const articleTypes = [
+  [/kvikkleire|leirskred|leirras/i, "Leirskred"],
+  [/snøskred|snøras/i, "Snøskred"],
+  [/jordskred|jordras/i, "Jordskred"],
+  [/steinsprang/i, "Steinsprang"],
+  [/steinskred|steinras/i, "Steinskred"],
+  [/fjellskred|fjellras/i, "Fjellskred"],
+  [/sørpeskred/i, "Sørpeskred"],
+  [/flomskred|flaumskred/i, "Flomskred"],
+  [/isskred|isras|isnedfall/i, "Isskred"],
+  [/utglidning|utrasing/i, "Utglidning"],
+];
+
+const unknownType = "Ukjent skredtype";
+const availableTypes = [...articleTypes.map(([, name]) => name), unknownType];
+const savedTypes = store.get("slideTypes", null);
+const selectedTypes = new Set(Array.isArray(savedTypes) ? savedTypes : availableTypes);
+const typeOptions = document.getElementById("type-options");
+const roadFilter = document.getElementById("road-filter");
+roadFilter.value = store.get("roadFilter", "all");
+if (!roadFilter.value) roadFilter.value = "all";
+
+function slideTypes(article){
+  if (article.slide_type) return [article.slide_type];
+  const types = articleTypes.filter(([pattern]) => pattern.test(article.title)).map(([, name]) => name);
+  return types.length ? types : [unknownType];
+}
+
+function roadCategory(article){
+  if (article.road_hit === true) return "yes";
+  if (article.road_hit === false) return "no";
+  return "unknown";
+}
+
+function roadLabel(article){
+  if (article.road_hit === true) return "Traff veg";
+  if (article.road_hit === false) return "Traff ikke veg";
+  return article.road_affected ? "Veg berørt · treff ukjent" : "Vegtreff ukjent";
+}
+
+function updateTypeFilter(){
+  for (const input of typeOptions.querySelectorAll("input")){
+    input.checked = selectedTypes.has(input.value);
+  }
+  document.getElementById("type-summary").textContent = selectedTypes.size === availableTypes.length
+    ? "Alle skredtyper" : `Skredtyper (${selectedTypes.size} av ${availableTypes.length})`;
+}
+
+function applyTypeFilter(){
+  store.set("slideTypes", [...selectedTypes]);
+  updateTypeFilter();
+  render(false);
+}
+
+for (const type of availableTypes){
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.value = type;
+  input.onchange = () => {
+    if (input.checked) selectedTypes.add(type);
+    else selectedTypes.delete(type);
+    applyTypeFilter();
+  };
+  label.append(input,type);
+  typeOptions.append(label);
+}
+document.getElementById("all-types").onclick = () => {
+  availableTypes.forEach(type => selectedTypes.add(type));
+  applyTypeFilter();
+};
+document.getElementById("no-types").onclick = () => {
+  selectedTypes.clear();
+  applyTypeFilter();
+};
+updateTypeFilter();
+roadFilter.onchange = () => { store.set("roadFilter",roadFilter.value); render(false); };
+
+function linkUrl(value){
+  try {
+    const url = new URL(value);
+    if (url.protocol === "http:" || url.protocol === "https:") return esc(url.href);
+  } catch {}
+  return "";
+}
+
+function knownPublication(article){
+  return !article.publication_estimated && Number.isFinite(Date.parse(article.published));
+}
+
+function filteredArticles(now = Date.now()){
+  const hours = Number(periodSelect.value);
+  const cutoff = now - hours * 3600000;
+  return data.articles.filter(article => {
+    if (article.traffic && Date.parse(article.valid_to) <= now) return false;
+    if (hidden.has(article.source) || !slideTypes(article).some(type => selectedTypes.has(type))) return false;
+    if (roadFilter.value !== "all" && roadFilter.value !== roadCategory(article)) return false;
+    if (periodSelect.value === "all") return true;
+    const published = Date.parse(article.published);
+    return knownPublication(article) && published >= cutoff && published <= now;
+  });
+}
+
+function renderList(items){
   const el = document.getElementById("list");
-  const items = data.articles.filter(a => !hidden.has(a.source) && inTab(a.regions));
-  if (!items.length){ el.innerHTML = `<p class="empty">Ingen skredsaker funnet de siste ukene for dette valget.</p>`; return; }
+  document.getElementById("list-count").textContent = `${items.length} ${items.length === 1 ? "sak" : "saker"}`;
+  if (!items.length){
+    const message = dataState === "error" ? "Skredsakene kunne ikke lastes."
+      : periodSelect.value === "all" ? "Ingen skredsaker for dette utvalget."
+      : "Ingen skredsaker for valgte filtre og tidsrom.";
+    el.innerHTML = `<p class="empty">${message}</p>`;
+    return;
+  }
   let html = "", cur = "";
-  for (const a of items){
-    const k = dayKey(a.published);
-    if (k !== cur){ if (cur) html += "</ul>"; html += `<h3 class="day">${esc(dayLabel(a.published))}</h3><ul>`; cur = k; }
+  const ordered = [...items.filter(knownPublication), ...items.filter(a => !knownPublication(a))];
+  for (const a of ordered){
+    const known = knownPublication(a);
+    const k = known ? dayKey(a.published) : "unknown";
+    if (k !== cur){
+      if (cur) html += "</ul>";
+      html += `<h3 class="day">${known ? esc(dayLabel(a.published)) : "Ukjent tidspunkt"}</h3><ul>`;
+      cur = k;
+    }
     const isNew = lastVisit && new Date(a.first_seen).getTime() > lastVisit;
-    const also = (a.also||[]).filter(o => !hidden.has(o.source)).map(o => `<a href="${esc(o.url)}" rel="noopener">${esc(o.source)}</a>`).join(", ");
-    const regionTag = tab==="alle" ? a.regions.filter(r=>r!=="annet").map(r=>`<span class="tag">${r==="sf"?"SF":"HO"}</span>`).join("") : "";
-    html += `<li class="item"><a class="t" href="${esc(a.url)}" rel="noopener">${esc(a.title)}</a>
-      <div class="meta">${isNew?'<span class="badge">NY</span>':""}${esc(a.source)} · ${fmtTime(a.published)}${regionTag}${also?` · også: ${also}`:""}</div></li>`;
+    const place = a.places?.join(", ") || "Sted ukjent";
+    const reference = articleReference(a);
+    const precision = reference.coords && !reference.indirect && !reference.manual && !a.regobs && !a.traffic ? "Omtrentlig kartpunkt" : reference.label;
+    const type = slideTypes(a).join(" / ");
+    const regions = tab === "alle" ? TABS.slice(1).filter(([id]) => a.regions.includes(id)).map(([, label]) => label) : [];
+    const url = linkUrl(a.url);
+    const headline = url ? `<a class="t" href="${url}" rel="noopener">${esc(a.title)}</a>` : `<strong>${esc(a.title)}</strong>`;
+    const timeLabel = a.traffic ? (a.created ? "Meldt" : a.version_time ? "Oppdatert" : "Gyldig fra") : a.regobs ? (a.event_time ? "Hendelsestid" : "Observert") : "Publisert";
+    const publication = known ? `${timeLabel} <time datetime="${esc(a.published)}">${fmtTime(a.published)}</time>` : "Tidspunkt ukjent";
+    const roadDetails = a.traffic ? trafficDetails(a) : "";
+    const also = (a.also || []).filter(o => !hidden.has(o.source)).flatMap(o => {
+      const link = linkUrl(o.url);
+      return link ? [`<a href="${link}" rel="noopener">${esc(o.source)}</a>`] : [];
+    }).join(", ");
+    const incident = incidentDetails(a,true);
+    const canReviewPoint = !(a.traffic && a.lines?.length);
+    const pointReview = positionReviews.get(a.id);
+    const positionAction = canReviewPoint ? `<button type="button" class="text-button" data-review-position="${esc(a.id)}">Vurder kartpunkt</button>` : "";
+    const positionReason = pointReview?.decision === "corrected"
+      ? (reference.manual ? `<p class="meta">Lokal begrunnelse: ${esc(pointReview.reason)}</p>`
+        : '<p class="meta">Kartgrunnlaget er endret. Vurder punktet på nytt.</p>') : "";
+    html += `<li class="item"><div class="place-label">${esc(place)} <span class="type">${type}</span>
+      ${isNew ? '<span class="badge">Ny</span>' : ""}
+      <span class="geo-note">${esc(precision)}</span></div>${headline}
+      <div class="meta">${esc(a.source)}${a.observer ? ` · ${esc(a.observer)}` : ""} · ${roadLabel(a)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · ${publication}
+      ${also ? ` · også: ${also}` : ""}</div>${roadDetails}${positionReason}${incident}${positionAction}</li>`;
   }
   el.innerHTML = html + "</ul>";
 }
 
+const mapPanel = document.getElementById("mapview");
+const mapDialog = document.getElementById("map-dialog");
+const fullscreenButton = document.getElementById("map-fullscreen");
+const mediaControl = document.getElementById("layer-media");
+const trafficControl = document.getElementById("layer-traffic");
+const regobsControl = document.getElementById("layer-regobs");
+const warningControl = document.getElementById("layer-warnings");
+const defaultCenter = [61, 6.2];
+
+function mapExpanded(){
+  return document.fullscreenElement === mapPanel || mapDialog.open;
+}
+
+function updateFullscreen(){
+  const expanded = mapExpanded();
+  fullscreenButton.textContent = expanded ? "Avslutt fullskjerm" : "Fullskjerm";
+  fullscreenButton.setAttribute("aria-pressed", expanded);
+}
+
+fullscreenButton.onclick = async () => {
+  if (mapDialog.open){
+    mapDialog.close();
+    return;
+  }
+  if (document.fullscreenElement === mapPanel){
+    await document.exitFullscreen();
+    return;
+  }
+  if (document.fullscreenEnabled && mapPanel.requestFullscreen){
+    try {
+      await mapPanel.requestFullscreen();
+      return;
+    } catch {
+      // Noen nettlesere og innebygde forhåndsvisninger blokkerer fullskjerm.
+    }
+  }
+  mapDialog.append(mapPanel);
+  mapDialog.showModal();
+  updateFullscreen();
+  fullscreenButton.focus();
+};
+document.addEventListener("fullscreenchange", () => {
+  updateFullscreen();
+  applyView();
+});
+mapDialog.addEventListener("close", () => {
+  document.getElementById("dashboard").prepend(mapPanel);
+  updateFullscreen();
+  applyView();
+  if (!mapPanel.hidden) fullscreenButton.focus();
+});
+
 function ensureMap(){
   if (map) return;
-  map = L.map("map", {scrollWheelZoom:true}).setView([61.0,6.2], 7);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const container = document.getElementById("map");
+  map = L.map(container, {zoomControl:false}).setView(defaultCenter, 7);
+  L.control.zoom({zoomInTitle:"Zoom inn", zoomOutTitle:"Zoom ut"}).addTo(map);
+  map.on("popupopen", event => {
+    event.popup.getElement().querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label","Lukk kartdetaljer");
+  });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>'
   }).addTo(map);
-  mapLayer = L.layerGroup().addTo(map);
+  warningLayer = L.layerGroup();
+  mediaLayer = L.layerGroup();
+  map.on("zoomend", renderMediaLayer);
+  new ResizeObserver(entries => {
+    if (entries[0].contentRect.width && entries[0].contentRect.height){
+      map.invalidateSize({debounceMoveend:true});
+    }
+  }).observe(container);
 }
 
-function warnColor(level){ return level >= 4 ? "#D6322B" : level >= 3 ? "#F28A1B" : "#F5C400"; }
+function syncMapLayers(){
+  if (!map) return;
+  if (warningControl.checked) warningLayer.addTo(map);
+  else warningLayer.remove();
+  mediaLayer.addTo(map);
+  renderMediaLayer();
+  const hasRegobs = Array.isArray(data.regobs);
+  const hasTraffic = data.traffic_source_status === "ready"
+    || (data.traffic_source_status === "error" && data.traffic?.length > 0);
+  document.getElementById("traffic-toggle").hidden = !hasTraffic;
+  document.getElementById("traffic-legend").hidden = !hasTraffic || !trafficControl.checked;
+  document.getElementById("regobs-toggle").hidden = !hasRegobs;
+  document.getElementById("regobs-legend").hidden = !hasRegobs || !regobsControl.checked;
+  document.getElementById("media-legend").hidden = !mediaControl.checked && (!hasRegobs || !regobsControl.checked) && (!hasTraffic || !trafficControl.checked);
+  document.getElementById("warning-legend").hidden = !warningControl.checked;
+  document.getElementById("map-count").textContent = !mediaControl.checked && (!hasRegobs || !regobsControl.checked) && (!hasTraffic || !trafficControl.checked)
+    ? "Sakslagene er skjult" : mediaCount;
+  document.getElementById("warning-coverage").hidden = !warningControl.checked || !unmappedWarnings;
+}
 
-function renderMap(){
+const savedLayers = store.get("mapLayers", {});
+mediaControl.checked = savedLayers?.media !== false;
+warningControl.checked = savedLayers?.warnings !== false;
+regobsControl.checked = savedLayers?.regobs !== false;
+trafficControl.checked = savedLayers?.traffic !== false;
+for (const control of [mediaControl, regobsControl, trafficControl, warningControl]){
+  control.onchange = () => {
+    store.set("mapLayers", {media:mediaControl.checked, regobs:regobsControl.checked, traffic:trafficControl.checked, warnings:warningControl.checked});
+    syncMapLayers();
+  };
+}
+
+function mapMarker(coords, label, style, size, text = "", zIndexOffset = 0){
+  const icon = L.divIcon({
+    className:"map-marker",
+    html:`<span class="map-pin ${style}" aria-hidden="true">${text}</span>`,
+    iconSize:[size,size],
+    iconAnchor:[size/2,size/2],
+    popupAnchor:[0,-size/2]
+  });
+  const marker = L.marker(coords, {icon, title:label, zIndexOffset});
+  marker.on("add", () => marker.getElement().setAttribute("aria-label",label));
+  marker.on("keydown", event => {
+    if (event.originalEvent.key === " "){
+      event.originalEvent.preventDefault();
+      marker.openPopup();
+    }
+  });
+  return marker;
+}
+
+function trafficDetails(article){
+  const road = [...(article.road_numbers || []), article.road_name].filter(Boolean).join(" · ");
+  const start = Date.parse(article.valid_from);
+  const scheduled = Number.isFinite(start) && start > Date.now();
+  const validity = fmtValid(article);
+  const impacts = {roadClosed:"Stengt veg", carriagewayClosures:"Kjørebane stengt",
+    laneClosures:"Stengt kjørefelt", singleAlternateLineTraffic:"Vekselvis trafikk"};
+  const impact = Object.hasOwn(impacts,article.traffic_status) ? impacts[article.traffic_status] : null;
+  const status = scheduled ? "Planlagt" : "Vegmelding";
+  const end = article.valid_to ? "" : " · uten oppgitt sluttid";
+  return `<p class="meta">${esc([road, status, impact, validity].filter(Boolean).join(" · "))}${end}</p>`;
+}
+
+function mediaPopup({article, reference}){
+  const url = linkUrl(article.url);
+  return `<li><span class="popup-t">${esc(article.title)}</span>
+    <span class="popup-m">${esc(article.source)}${article.observer ? ` · ${esc(article.observer)}` : ""} · ${esc(reference.label)} · ${roadLabel(article)}</span>
+    ${article.traffic ? trafficDetails(article) : ""}
+    ${incidentDetails(article)}
+    ${url ? `<a href="${url}" rel="noopener" target="_blank">${article.traffic ? "Se trafikkmeldinger hos Vegvesenet" : "Les saken"}</a>` : ""}</li>`;
+}
+
+function renderMediaLayer(){
+  mediaLayer.clearLayers();
+  const clusters = [];
+  for (const point of mediaPoints){
+    if (point.reference.indirect && !(point.reference.fromRegobs ? regobsControl.checked : trafficControl.checked)) continue;
+    if (point.article.traffic){
+      if (!trafficControl.checked) continue;
+      for (const line of point.article.lines || []){
+        L.polyline(line, {color:"#235596", weight:5, opacity:0.85}).bindPopup(
+          `<ul class="map-popup-list">${mediaPopup(point)}</ul>`
+        ).addTo(mediaLayer);
+      }
+    } else if (point.article.regobs ? !regobsControl.checked : !mediaControl.checked) continue;
+    const pixel = map.project(point.reference.coords);
+    const cluster = clusters.find(group => group.pixel.distanceTo(pixel) <= 34);
+    if (cluster) cluster.points.push(point);
+    else clusters.push({pixel, points:[point]});
+  }
+  for (const {points} of clusters){
+    const {article, reference} = points[0];
+    const count = points.length;
+    const grouped = count > 1;
+    const region = article.regions.includes("sf") && !article.regions.includes("ho") ? "sf"
+      : article.regions.includes("ho") && !article.regions.includes("sf") ? "ho" : "other";
+    const label = grouped ? `${count} skredsaker i kartgruppen` : `${article.title} · ${reference.label}`;
+    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : reference.manual ? "pin-reviewed" : reference.indirect ? "pin-indirect" : article.traffic ? "pin-traffic" : article.regobs ? "pin-regobs" : `pin-${region}`,
+      grouped ? 34 : 18, grouped ? count : "", 100);
+    const header = grouped ? `<strong>${count} skredsaker i nærheten</strong>` : "";
+    marker.bindPopup(`${header}<ul class="map-popup-list">${points.map(mediaPopup).join("")}</ul>`, {maxHeight:250});
+    marker.addTo(mediaLayer);
+  }
+}
+
+function renderWarningLayer(groups){
+  warningLayer.clearLayers();
+  for (const {coords, entries} of groups.values()){
+    const ordered = [...entries].sort((a,b) => b.warning.level - a.warning.level);
+    const highest = ordered[0].warning.level;
+    const place = ordered.map(entry => entry.name).filter((name,index,names) => names.indexOf(name) === index).join(", ");
+    const marker = mapMarker(coords, `NVE-varsel · ${place}`, `pin-warning pin-level-${Math.min(highest,4)}`, 46, `<span class="warning-number">${Number(highest)}</span>`, -100);
+    const rows = ordered.map(({warning,name}) => `<li><span class="popup-t">${esc(LEVEL[warning.level]?.[0] || "Varsel")} · ${esc(name)}</span>
+      <span class="popup-m">${esc(fmtValid(warning))}</span></li>`).join("");
+    marker.bindPopup(`<p class="popup-m">Kommunereferanse for NVE-varsel</p><ul class="map-popup-list">${rows}</ul>
+      <a href="https://www.varsom.no/flom-og-jordskred/varsling/" rel="noopener">Se varselområdet hos Varsom</a>`, {maxHeight:250});
+    marker.addTo(warningLayer);
+  }
+}
+
+function showMapError(){
+  document.getElementById("map").hidden = true;
+  document.getElementById("map-error").hidden = false;
+  document.getElementById("map-tools").hidden = true;
+}
+
+function renderMap(items){
+  if (typeof L === "undefined"){
+    showMapError();
+    return;
+  }
+  document.getElementById("map").hidden = false;
+  document.getElementById("map-error").hidden = true;
+  document.getElementById("map-tools").hidden = false;
   ensureMap();
-  mapLayer.clearLayers();
-  const bounds = [];
+  const now = Date.now();
+  const warningPoints = new Map();
+  unmappedWarnings = false;
+  for (const warning of regionalWarnings().filter(w => warningState(w, now) === "Aktivt")){
+    if (!warning.areas.length) unmappedWarnings = true;
+    for (const name of new Set(warning.areas)){
+      const coords = Object.hasOwn(MUNICIPAL_POINTS,name) && MUNICIPAL_POINTS[name];
+      if (!coords){
+        unmappedWarnings = true;
+        continue;
+      }
+      const key = coords.join(",");
+      if (!warningPoints.has(key)) warningPoints.set(key, {coords, entries:[]});
+      warningPoints.get(key).entries.push({warning,name});
+    }
+  }
 
-  activeWarnings().forEach(w => {
-    (w.areas.length ? w.areas : ["Vestland"]).forEach(name => {
-      const c = COORDS[name];
-      if (!c) return;
-      const marker = L.circleMarker(c, {
-        radius: 15 + w.level*2, color: warnColor(w.level), weight: 1,
-        fillColor: warnColor(w.level), fillOpacity: 0.28
-      }).addTo(mapLayer);
-      const [lvlName] = LEVEL[w.level] || ["Varsel"];
-      marker.bindPopup(`<span class="popup-t">${esc(lvlName)}: ${esc(name)}</span>
-        <span class="popup-m">${esc(fmtValid(w))}</span><br>
-        <a href="https://www.varsom.no/flom-og-jordskred/varsling/" rel="noopener">Åpne Varsom</a>`);
-      bounds.push(c);
-    });
+  mediaPoints = items.flatMap(article => {
+    const reference = articleReference(article);
+    return reference.coords ? [{article,reference}] : [];
   });
-
-  const items = data.articles.filter(a => !hidden.has(a.source) && inTab(a.regions));
-  items.forEach(a => {
-    const place = (a.places || [])[0];
-    const base = place && COORDS[place];
-    if (!base) return;
-    const pos = jitter(a.id, base[0], base[1]);
-    const color = a.regions.includes("sf") ? "#0B5C7A" : a.regions.includes("ho") ? "#6C4F9C" : "#5B6B73";
-    const marker = L.circleMarker(pos, {
-      radius: 7, color: "#fff", weight: 1.5, fillColor: color, fillOpacity: 0.95
-    }).addTo(mapLayer);
-    marker.bindPopup(`<span class="popup-t">${esc(a.title)}</span>
-      <span class="popup-m">${esc(a.source)} · ${esc(place)}</span><br>
-      <a href="${esc(a.url)}" rel="noopener" target="_blank">Les saken</a>`);
-    marker.on("click", () => marker.openPopup());
-    bounds.push(pos);
-  });
-
-  if (bounds.length) map.fitBounds(bounds, {padding:[24,24], maxZoom:11});
-  else map.setView([61.0,6.2], 7);
-  setTimeout(() => map.invalidateSize(), 50);
+  mediaCount = `${mediaPoints.length} av ${items.length} ${items.length === 1 ? "sak har kartposisjon" : "saker har kartposisjon"}`;
+  const bounds = [
+    ...mediaPoints.flatMap(point => [point.reference.coords, ...(point.article.lines || []).flat()]),
+    ...Array.from(warningPoints.values(), point => point.coords)
+  ];
+  const signature = JSON.stringify(bounds);
+  if (signature !== mapBoundsSignature){
+    mapBoundsSignature = signature;
+    map.invalidateSize();
+    if (bounds.length) map.fitBounds(bounds, {padding:[32,32], maxZoom:11, animate:false});
+    else map.setView(defaultCenter, 7, {animate:false});
+  }
+  renderWarningLayer(warningPoints);
+  syncMapLayers();
 }
 
-function renderViewToggle(){
-  document.querySelectorAll("#viewtoggle button").forEach(b => {
-    b.setAttribute("aria-selected", b.dataset.view === view);
-    b.onclick = () => { view = b.dataset.view; store.set("view", view); applyView(); };
+function applyView(items = filteredArticles().filter(a => inTab(a.regions))){
+  const visibleView = view === "begge" && !wide.matches ? "liste" : view;
+  document.getElementById("dashboard").dataset.view = visibleView;
+  document.getElementById("listview").hidden = visibleView === "kart";
+  mapPanel.hidden = visibleView === "liste" && !mapExpanded();
+  document.querySelectorAll("#viewtoggle button").forEach(button => {
+    button.setAttribute("aria-pressed", button.dataset.view === visibleView);
   });
-}
-function applyView(){
-  document.getElementById("listview").classList.toggle("hide", view !== "liste");
-  document.getElementById("mapview").classList.toggle("show", view === "kart");
-  if (view === "kart") renderMap();
+  if (!mapPanel.hidden && dataState !== "loading"){
+    try {
+      renderMap(items);
+    } catch (error){
+      showMapError();
+      console.warn("Kartvisningen feilet",error);
+    }
+  }
 }
 
 function render(all=true){
-  renderTabs(); renderWarnPill(); renderWarnings(); renderList();
+  const articles = filteredArticles();
+  const visible = articles.filter(a => inTab(a.regions));
+  renderTabs(articles);
+  renderWarnings();
+  renderList(visible);
   if (all) renderSources();
-  if (view === "kart") renderMap();
+  applyView(visible);
 }
 
-renderViewToggle();
+function reloadReviews(){
+  try {
+    reviewLog = readReviewLog(localStorage);
+  } catch {
+    reviewLog = [];
+  }
+  linkReviews = latestReviews(reviewLog,"link");
+  positionReviews = latestReviews(reviewLog,"position");
+}
 
-fetch("data.json", {cache:"no-store"}).then(r => r.json()).then(d => {
-  data = d;
-  const t = d.updated ? new Date(d.updated).toLocaleString("nb-NO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
-  document.getElementById("updated").textContent = t ? `Data sist endret ${t}` : "Ingen data ennå";
+function reviewKind(record){
+  return record.regobs ? "regobs" : record.traffic ? "traffic" : "media";
+}
+
+function setOptions(element, choices){
+  element.replaceChildren(...choices.map(([value,label]) => new Option(label,value)));
+}
+
+function showReviewFields(){
+  const replacement = reviewAction.value === "replaced";
+  const coordinates = reviewAction.value === "corrected";
+  document.getElementById("review-replacement-label").hidden = !replacement;
+  document.getElementById("review-lat-label").hidden = !coordinates;
+  document.getElementById("review-lon-label").hidden = !coordinates;
+  reviewReplacement.required = replacement;
+  reviewLat.required = coordinates;
+  reviewLon.required = coordinates;
+  reviewError.hidden = true;
+}
+
+function reviewSource(article){
+  return {id:article.id, source:article.source, title:article.title, url:article.url,
+    published:article.published, original:originalReference(article)};
+}
+
+function openReview(article, link = null){
+  reviewContext = {article,link};
+  reviewForm.reset();
+  const contextLine = document.getElementById("review-position-context");
+  contextLine.hidden = Boolean(link);
+  document.getElementById("review-item").textContent = link
+    ? link.records.map(id => sourceRecords.get(id).title).join(" / ") : article.title;
+  if (link){
+    const alternatives = [...sourceRecords.values()].filter(candidate =>
+      !link.records.includes(candidate.id) && reviewKind(candidate) !== reviewKind(article)
+      && !hidden.has(candidate.source) && !(candidate.traffic && Date.parse(candidate.valid_to) <= Date.now())
+    );
+    const choices = [["approved","Godkjenn koblingen"],["rejected","Avvis koblingen"],["pending","Sett til vurdering"]];
+    if (alternatives.length) choices.push(["replaced","Bytt til en annen kildepost"]);
+    setOptions(reviewAction,choices);
+    setOptions(reviewReplacement,[["","Velg ny kildepost"],...alternatives.map(record => [record.id,`${record.source} · ${record.title}`])]);
+    const current = currentLinkReview(link);
+    if (current && (current.decision !== "replaced" || alternatives.length)){
+      reviewAction.value = current.decision;
+      reviewNote.value = current.reason;
+      if (current.decision === "replaced"){
+        reviewReplacement.value = current.replacement.find(id => id !== article.id);
+      }
+    }
+  } else {
+    const original = originalReference(article);
+    const reference = articleReference(article);
+    const choices = [["corrected","Korriger kartpunkt"]];
+    if (positionReviews.get(article.id)?.decision === "corrected") choices.push(["reset","Tilbakestill kartpunkt"]);
+    setOptions(reviewAction,choices);
+    contextLine.textContent = "Original kartreferanse: " + original.label + (original.coords ? ` (${original.coords.join(", ")})` : "");
+    if (reference.coords) [reviewLat.value,reviewLon.value] = reference.coords;
+  }
+  showReviewFields();
+  reviewDialog.showModal();
+}
+
+function displayReviewError(message){
+  reviewError.textContent = message;
+  reviewError.hidden = false;
+}
+
+reviewAction.onchange = showReviewFields;
+reviewForm.onsubmit = event => {
+  event.preventDefault();
+  const {article,link} = reviewContext;
+  const reason = reviewNote.value.trim();
+  const decision = reviewAction.value;
+  if (!reason){
+    displayReviewError("Skriv en begrunnelse før du lagrer.");
+    return;
+  }
+  const entry = {
+    id:crypto.randomUUID(), at:new Date().toISOString(), reason, decision,
+    kind:link ? "link" : "position", target:link?.id || article.id,
+    title:link ? link.records.map(id => sourceRecords.get(id).title).join(" / ") : article.title
+  };
+  if (link){
+    entry.basis = reviewBasis(link,link.records.map(id => sourceRecords.get(id)));
+    entry.proposal = link;
+    entry.sources = link.records.map(id => reviewSource(sourceRecords.get(id)));
+    if (decision === "replaced"){
+      const replacement = sourceRecords.get(reviewReplacement.value);
+      if (!replacement || link.records.includes(replacement.id) || reviewKind(article) === reviewKind(replacement)){
+        displayReviewError("Velg en annen kildepost fra en annen kildetype.");
+        return;
+      }
+      entry.replacement = [article.id,replacement.id];
+      entry.replacement_title = replacement.title;
+      entry.replacement_source = reviewSource(replacement);
+    }
+  } else {
+    entry.original = originalReference(article);
+    entry.basis = positionBasis(article,entry.original);
+    entry.sources = [reviewSource(article)];
+    entry.previous = articleReference(article);
+    if (decision === "corrected"){
+      const point = parsePosition(reviewLat.value,reviewLon.value);
+      if (!point){
+        displayReviewError("Oppgi et kartpunkt i Vestland med breddegrad 59,4–62,5 og lengdegrad 4–8,5.");
+        return;
+      }
+      entry.coordinates = point;
+    }
+  }
+
+  try {
+    writeReview(localStorage,entry);
+  } catch {
+    displayReviewError("Nettleseren kunne ikke lagre vurderingen. Opplysningene er fortsatt i skjemaet.");
+    return;
+  }
+  reloadReviews();
+  reviewDialog.close();
+  render(false);
+  const button = link
+    ? [...document.querySelectorAll("[data-review-link]")].find(item => item.dataset.reviewLink === link.id && item.dataset.reviewRecord === article.id)
+    : [...document.querySelectorAll("[data-review-position]")].find(item => item.dataset.reviewPosition === article.id);
+  if (button){
+    const details = button.closest("details");
+    if (details) details.open = true;
+    button.focus();
+  }
+  document.getElementById("review-status").textContent = decisionLabels[decision];
+};
+
+document.getElementById("list").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.reviewLink){
+    const article = sourceRecords.get(button.dataset.reviewRecord);
+    const link = proposalsById.get(button.dataset.reviewLink);
+    if (article && link) openReview(article,link);
+  } else if (button.dataset.reviewPosition){
+    const article = sourceRecords.get(button.dataset.reviewPosition);
+    if (article) openReview(article);
+  }
+});
+
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.onclick = () => document.getElementById(button.dataset.close).close();
+});
+document.getElementById("review-log-open").onclick = () => {
+  const history = document.getElementById("review-entries");
+  history.innerHTML = [...reviewLog].reverse().map(entry => {
+    const date = new Date(entry.at).toLocaleString("nb-NO",{timeZone});
+    const extra = entry.replacement_title ? `<br>Ny kildepost: ${esc(entry.replacement_title)}`
+      : entry.coordinates ? `<br>Kartpunkt: ${esc(entry.coordinates.join(", "))}` : "";
+    const original = entry.original?.coords ? `<br>Original kartreferanse: ${esc(entry.original.coords.join(", "))}` : "";
+    const sources = [...(entry.sources || []), ...(entry.replacement_source ? [entry.replacement_source] : [])].map(source => {
+      const url = linkUrl(source.url);
+      const label = esc(`${source.source} · ${source.title}`);
+      return url ? `<a href="${url}" rel="noopener">${label}</a>` : label;
+    }).join("<br>");
+    const evidence = entry.proposal ? `<br>${esc(reasonText(entry.proposal.reasons))} · regelversjon ${esc(entry.proposal.rule_version)}` : "";
+    const audit = sources || evidence ? `<details><summary>Kilder og grunnlag</summary>${sources}${evidence}</details>` : "";
+    return `<li><strong>${esc(decisionLabels[entry.decision] || entry.decision)}</strong> · ${esc(date)}
+      <br>${esc(entry.title)}<br>${esc(entry.reason)}${extra}${original}${audit}</li>`;
+  }).join("") || "<li>Ingen lokale vurderinger ennå.</li>";
+  document.getElementById("review-log").showModal();
+};
+
+window.addEventListener("storage", event => {
+  if (event.key && !event.key.startsWith(REVIEW_PREFIX)) return;
+  reloadReviews();
+  if (dataState === "ready") render(false);
+});
+reloadReviews();
+
+const archiveDialog = document.getElementById("archive-dialog");
+const archiveFilters = document.getElementById("archive-filters");
+const archiveStatus = document.getElementById("archive-status");
+const archivePrev = document.getElementById("archive-prev");
+const archiveNext = document.getElementById("archive-next");
+const archivePageSize = 25;
+let historicalRows, selectedHistory, archivePage = 0;
+
+function archiveStats(title, groups){
+  return `<details><summary>${title}</summary>${groups.length ?
+    `<table aria-label="${title}"><tbody>${groups.map(([name,count]) =>
+      `<tr><th scope="row">${esc(name)}</th><td>${count}</td></tr>`).join("")}</tbody></table>` : "<p>Ingen poster.</p>"}</details>`;
+}
+
+function renderArchive(){
+  const filters = Object.fromEntries(new FormData(archiveFilters));
+  const invalidRange = filters.from && filters.to && filters.from > filters.to;
+  selectedHistory = invalidRange ? [] : selectRows(historicalRows,filters);
+  const total = selectedHistory.length;
+  const points = selectedHistory.filter(row => row.point).length;
+  const lines = selectedHistory.filter(row => row.lines.length).length;
+  document.getElementById("archive-total").textContent = invalidRange
+    ? "Fra dato må være før eller lik til dato."
+    : `${total} ${total === 1 ? "kildepost" : "kildeposter"} · ${points} punkt · ${lines} vegstrekninger · ${total - points - lines} uten geometri`;
+  const byCount = groups => groups.sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0],"nb"));
+  const months = counts(selectedHistory,row => [row.day ? row.day.slice(0,7) : "Ukjent dato"])
+    .sort((a,b) => a[0] === "Ukjent dato" ? 1 : b[0] === "Ukjent dato" ? -1 : b[0].localeCompare(a[0]));
+  document.getElementById("archive-stats").innerHTML = [
+    archiveStats("Kildetype",byCount(counts(selectedHistory,row => [row.kind]))),
+    archiveStats("Skredtype",byCount(counts(selectedHistory,row => row.types))),
+    archiveStats("Vegtreff",byCount(counts(selectedHistory,row => [row.road_hit]))),
+    archiveStats("Per måned",months)
+  ].join("");
+  const pages = Math.max(1,Math.ceil(total / archivePageSize));
+  archivePage = Math.max(0,Math.min(archivePage,pages - 1));
+  archivePrev.disabled = archivePage === 0;
+  archiveNext.disabled = archivePage + 1 >= pages;
+  document.getElementById("archive-page").textContent = total ? `Side ${archivePage + 1} av ${pages}` : "Ingen poster i utvalget";
+  document.getElementById("archive-rows").innerHTML = selectedHistory.slice(archivePage * archivePageSize,
+    (archivePage + 1) * archivePageSize).map(row => {
+    const url = linkUrl(row.url);
+    const title = url ? `<a href="${url}" rel="noopener">${esc(row.title)}</a>` : esc(row.title);
+    return `<li>${title}<br><span class="meta">${esc([row.day || "Ukjent dato",row.source,row.place,row.quality].filter(Boolean).join(" · "))}</span></li>`;
+  }).join("");
+  for (const button of archiveDialog.querySelectorAll("[data-export]")){
+    button.disabled = !({csv:total,points,lines}[button.dataset.export]);
+  }
+}
+
+document.getElementById("archive-open").onclick = async () => {
+  archiveDialog.showModal();
+  if (historicalRows) return;
+  archiveStatus.textContent = "Laster arkivet …";
+  try {
+    const response = await fetch("archive.json",{cache:"no-store"});
+    if (!response.ok) throw new Error("Arkiv utilgjengelig");
+    const archive = await response.json();
+    if (archive.version !== 1 || !Array.isArray(archive.records)) throw new Error("Ukjent arkivformat");
+    historicalRows = archiveRows(archive.records,originalReference,slideTypes,dayKey);
+    archiveStatus.textContent = Number.isFinite(Date.parse(archive.started))
+      ? `Arkivering startet ${dayKey(archive.started)}. Inneholder også poster som fantes ved oppstart.`
+      : "";
+    document.getElementById("archive-content").hidden = false;
+    renderArchive();
+  } catch {
+    archiveStatus.textContent = "Arkivet er utilgjengelig. Det blir opprettet ved første vellykkede innhenting.";
+  }
+};
+archiveFilters.elements.type.append(...availableTypes.map(type => new Option(type,type)));
+archiveFilters.onchange = () => { archivePage = 0; renderArchive(); };
+archiveFilters.onreset = () => { archivePage = 0; setTimeout(renderArchive,0); };
+archivePrev.onclick = () => { archivePage--; renderArchive(); };
+archiveNext.onclick = () => { archivePage++; renderArchive(); };
+for (const button of archiveDialog.querySelectorAll("[data-export]")){
+  button.onclick = () => {
+    const geometry = button.dataset.export;
+    const csv = geometry === "csv";
+    const blob = new Blob([csv ? toCsv(selectedHistory) : JSON.stringify(toGeoJson(selectedHistory,geometry))],
+      {type:csv ? "text/csv;charset=utf-8" : "application/geo+json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = csv ? "skredmonitor-arkiv.csv" : `skredmonitor-${geometry === "points" ? "punkt" : "vegstrekninger"}.geojson`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  };
+}
+
+document.getElementById("changes-open").onclick = () => document.getElementById("changes").showModal();
+const themeSelect = document.getElementById("theme");
+themeSelect.value = theme;
+themeSelect.onchange = () => { theme = themeSelect.value; store.set("theme",theme); applyTheme(); };
+systemTheme.addEventListener("change",applyTheme);
+applyTheme();
+document.querySelectorAll("#viewtoggle button").forEach(button => {
+  button.onclick = () => { view = button.dataset.view; store.set("view",view); applyView(); };
+});
+periodSelect.onchange = () => { store.set("period",periodSelect.value); render(false); };
+wide.addEventListener("change", () => applyView());
+renderTabs([]);
+applyView();
+
+fetch("data.json", {cache:"no-store"}).then(r => {
+  if (!r.ok) throw new Error("Data utilgjengelige");
+  return r.json();
+}).then(d => {
+  if (!Array.isArray(d?.articles) || (d.warnings != null && !Array.isArray(d.warnings))) throw new Error("Ugyldig dataformat");
+  const registrations = Array.isArray(d.regobs) ? d.regobs : [];
+  const traffic = Array.isArray(d.traffic) ? d.traffic : [];
+  data = {...d, articles:[
+    ...d.articles,
+    ...traffic.map(message => ({
+      ...message, traffic:true, published:message.created || message.version_time || message.valid_from,
+      places:[message.municipality].filter(Boolean)
+    })),
+    ...registrations.map(event => ({
+      ...event, regobs:true, published:event.event_time || event.observed,
+      places:[event.municipality].filter(Boolean)
+    }))
+  ].sort((a,b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0))};
+  sourceRecords = new Map(data.articles.map(article => [article.id,article]));
+  linksByRecord = new Map();
+  proposalsById = new Map();
+  for (const candidate of Array.isArray(d.incident_proposals) ? d.incident_proposals : []){
+    if (candidate?.status !== "proposed" || !Array.isArray(candidate.records) || candidate.records.length !== 2
+      || !Array.isArray(candidate.reasons) || !candidate.records.every(id => sourceRecords.has(id))) continue;
+    proposalsById.set(candidate.id,candidate);
+    for (const id of candidate.records){
+      if (!linksByRecord.has(id)) linksByRecord.set(id,[]);
+      linksByRecord.get(id).push(candidate);
+    }
+  }
+  const sourceStatus = document.getElementById("regobs-status");
+  document.getElementById("regobs-source").hidden = !Array.isArray(d.regobs);
+  sourceStatus.textContent = d.regobs_error
+    ? " · utilgjengelig. Viser eventuelle sist kjente registreringer."
+    : ` · ${registrations.length} registreringer`;
+  document.getElementById("media-source").hidden = !d.media_error;
+  const trafficSource = document.getElementById("traffic-source");
+  trafficSource.hidden = !d.traffic_source_status;
+  if (d.traffic_source_status === "disabled") trafficSource.textContent = "Vegmeldinger avventer DATEX-tilgang.";
+  else if (d.traffic_source_status === "error") trafficSource.textContent = "Vegvesenets kilde er utilgjengelig. Eventuelle meldinger er sist kjente.";
+  else if (d.traffic_source_status === "ready") trafficSource.textContent = "Vegmeldinger fra Statens vegvesen.";
+  dataState = "ready";
+  const t = d.updated ? new Date(d.updated).toLocaleString("nb-NO",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone}) : "";
+  document.getElementById("updated").textContent = t ? `Data sist endret ${t}` : "Oppdateringstid ukjent";
   render();
-  applyView();
 }).catch(() => {
-  document.getElementById("updated").textContent = "Ingen data ennå";
-  document.getElementById("error").innerHTML = `<div class="err">Fant ikke data.json. Kjør oppdateringen (GitHub Actions) minst én gang.</div>`;
+  dataState = "error";
+  document.getElementById("updated").textContent = "Oppdateringstid utilgjengelig";
+  document.getElementById("error").innerHTML = '<p class="err">Kunne ikke laste data. Last siden på nytt for å prøve igjen.</p>';
   render();
-  applyView();
 });
 
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") store.set("lastVisit", Date.now()); });
