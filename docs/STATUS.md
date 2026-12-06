@@ -1,5 +1,9 @@
 # Prosjektstatus
 
+## Kartverkets topografiske Norgeskart – til gjennomgang
+
+Hovedkartet og kartvelgeren bruker Kartverkets offisielle topografiske fargekart, med kreditering i begge visninger. Kartfliser ble kontrollert ved zoomnivå 7, 13 og 18. Chromium lastet Kartverkets fliser i begge kart på PC og mobil og lot brukeren velge et korrigert kartpunkt. [Kartverkets tjeneste](https://cache.kartverket.no/)
+
 ## Kartvalg for manuell posisjonskorrigering – til gjennomgang
 
 «Vurder kartpunkt» inneholder et kart der klikk og trykk fyller inn koordinatene. Vurderingen lagres med eksisterende begrunnelse og historikk. Koordinatfeltene er fortsatt tilgjengelige når kartet feiler. Chromium bestod ved 320, 390, 768 og 1440 piksler med klikk eller trykk, lagring, avbryt og gjenåpning. Manuell reserve ble kontrollert med Leaflet sperret.

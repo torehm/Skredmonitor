@@ -10,7 +10,7 @@ Fra 1050 piksler bredde vises kart og liste sammen som standard. Brukeren kan og
 
 - NVE/Varsom har en fast plass over kart og liste. Sammendraget viser høyeste aktive nivå for valgt område, og detaljene viser gyldighet for aktive, kommende og utløpte varsler samt varsler med ukjent gyldighet. Kilde- og datafeil får en egen status.
 - Mediekort viser stedsnavn fra overskriften når de finnes, medieomtalt skredtype når tittelen gir grunnlag for den, kilde og publiseringstid. Når flere skredtyper nevnes, vises «Flere skredtyper». Tider vises i tidssonen Europe/Oslo.
-- Leaflet og OpenStreetMap viser eksisterende artikkelmarkører og aktive varselmarkører med tegnforklaring og kartkreditering. Punktplassering for mediesaker er omtrentlig, og varselmarkørene viser kommunesentre. Mediesaker og varseldetaljer er tilgjengelige når Leaflet ikke kan lastes.
+- Leaflet viser eksisterende artikkelmarkører og aktive varselmarkører med tegnforklaring og kartkreditering. Punktplassering for mediesaker er omtrentlig, og varselmarkørene viser kommunesentre. Mediesaker og varseldetaljer er tilgjengelige når Leaflet ikke kan lastes.
 - Siste endring av data vises i toppfeltet. Bunnfeltet har versjon og en endringslogg som kan åpnes på siden. Regobs og vegmeldinger står som senere leveranser i veikartet.
 
 ## v0.3.0
@@ -52,3 +52,5 @@ Kildestatus vises ved manglende tilgang og ved innhentingsfeil. Ved feil kan sis
 «Arkiv og eksport» åpner et historisk utvalg med dato, kildetype, område, skredtype og vegtreff. Filtrene her velges separat fra situasjonskartet. Datoene er inklusive i norsk tid. Poster med ukjent tidspunkt blir med når datofeltene er tomme.
 
 Statistikk, liste og eksport bruker samme utvalg. Statistikken teller kildeposter, og en post kan inngå under flere skredtyper. Listen viser 25 rader per side. Eksportknappene laster ned hele utvalget for valgt format og geometritype.
+
+Hovedkartet og kartvelgeren bruker Kartverkets topografiske fargekart gjennom det offisielle WMTS-laget `topo` i Web Mercator. Kartflisene vises med kreditering i begge kart. [Kartverkets WMTS-tjeneste](https://cache.kartverket.no/) · [Bruksvilkår](https://www.kartverket.no/api-og-data/vilkar-for-bruk)
