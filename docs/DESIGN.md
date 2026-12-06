@@ -2,17 +2,15 @@
 
 ## Dagens grensesnitt
 
-Én statisk HTML-side laster `data.json` ved sideåpning. Den viser dagsgrupperte medieoppslag, oppdateringstid, regionfaner, kildefilter, NVE-sammendrag og separate liste- og kartvisninger. «Alle» inkluderer også artikler med region `annet`. Region, visning, skjulte kilder og siste besøk lagres i nettleseren. Mørkt tema følger systemvalg. NVE-detaljer kan åpnes fra statusknappen.
+Dashbordet er en statisk HTML-side som leser `data.json` ved innlasting. Områdevalget styrer mediesaker og NVE-varsler. «Hele Vestland» inkluderer også mediesaker merket `annet`. Kildevalget gjelder mediesaker, og utelater skjulte saker fra både kart og liste.
 
-Leaflet 1.9.4 og OpenStreetMap gir et grunnkart, tegnforklaring, varselmarkører ved kommunesentre og artikkelmarkører ved første kjente stedsnavn. Markører for artikler har en deterministisk forskyvning for å redusere overlapping. Kart og avstand kan derfor bare tolkes omtrentlig. Kilder med skjulte hovedoppslag kan også påvirke synligheten til eventuelle alternative kilder.
+Fra 1050 piksler bredde vises kart og liste sammen som standard. Brukeren kan også velge separate visninger. Under denne bredden vises liste som standard. Region, visning, tema, skjulte kilder og siste besøk lagres i nettleseren. Tema følger systemet frem til brukeren velger lyst eller mørkt.
 
 ## v0.2.0
 
-- Behold Sogn og Fjordane, Hordaland og hele Vestland som geografiske valg, samt separat liste og kart.
-- Tilrettelegg for kart og liste samtidig på store skjermer. Verifiser PC, nettbrett og mobil samt lyst og mørkt tema.
-- Gi aktive NVE-varsler en tydelig plass. Vis gyldighet og datastatus slik at kildefeil og gamle data kan skilles fra bekreftet fravær av varsler.
-- Bruk kompakte kort for sted, skredtype, tidspunkt og kilde. Vis tidspunktet som publiseringstid for medieoppslag. Ukjente felt må komme tydelig frem.
-- Gjør oppdateringsstatus, versjonsnummer og endringslogg lett tilgjengelig. Presenter Regobs og vegmeldinger som planlagte kilder inntil de er integrert.
-- Behold lenker til originalkildene, kartets tegnforklaring og kartets kreditering. Behold tastaturnavigasjon og tydelig fokus.
+- NVE/Varsom har en fast plass over kart og liste. Sammendraget viser høyeste aktive nivå for valgt område, og detaljene viser gyldighet for aktive, kommende og utløpte varsler samt varsler med ukjent gyldighet. Kilde- og datafeil får en egen status.
+- Mediekort viser stedsnavn fra overskriften når de finnes, medieomtalt skredtype når tittelen gir grunnlag for den, kilde og publiseringstid. Når flere skredtyper nevnes, vises «Flere skredtyper». Tider vises i tidssonen Europe/Oslo.
+- Leaflet og OpenStreetMap viser eksisterende artikkelmarkører og aktive varselmarkører med tegnforklaring og kartkreditering. Punktplassering for mediesaker er omtrentlig, og varselmarkørene viser kommunesentre. Mediesaker og varseldetaljer er tilgjengelige når Leaflet ikke kan lastes.
+- Siste endring av data vises i toppfeltet. Bunnfeltet har versjon og en endringslogg som kan åpnes på siden. Regobs og vegmeldinger står som senere leveranser i veikartet.
 
 Tidsfilter og datamodell hører til v0.3.0. Kartlag, gruppering av overlappende punkter, fullskjerm og bedre geografisk nøyaktighet hører til v0.4.0. Angi posisjonens kvalitet når denne vises, særlig for indirekte eller omtrentlige treff.
