@@ -1,5 +1,11 @@
 # Endringslogg
 
+## v0.4.0 – til gjennomgang
+
+- Lagt til separate kartlag for mediesaker og aktive NVE-varsler, grupperte mediepunkt og fullskjermvisning.
+- Fjernet den kunstige forskyvningen av mediepunkt og gjort usikre steder synlige som sådan i listen. Områdenavn og tvetydige stedsreferanser får ikke markør.
+- Viser NVE-varsler ved Kartverkets referansepunkt i den aktuelle kommunen når kommunen er kjent.
+
 ## v0.3.0 – til gjennomgang
 
 - Lagt til tidsfilter for mediesaker i kart og liste. Valget lagres i nettleseren og gjelder også områdetellerne.

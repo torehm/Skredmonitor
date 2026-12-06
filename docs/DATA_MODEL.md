@@ -19,7 +19,7 @@
 | `published`, `first_seen` | Tidligste kjente publisering og tidligste «først sett». Ved ukjent publisering brukes `first_seen` som sorterings- og historikktid. |
 | `publication_estimated` | `true` når publiseringstid mangler. Frontend viser «Publiseringstid ukjent» og tar bare med slike saker i hele historikken. Manglende felt i eldre data behandles som kjent tid fordi den tidligere RSS-reserven ikke var merket. |
 | `regions` | Sammenslått liste med `sf`, `ho` og/eller `annet`. Stedsnavn i overskrift har forrang over søkets standardregion. |
-| `places` | Sammenslåtte stedsnavn fra overskrifter. Nettleseren slår opp første navn i en fast koordinattabell. |
+| `places` | Sammenslåtte stedsnavn fra overskrifter. Nettleseren sammenligner konkrete navn mot en tabell med omtrentlige stedsreferanser. |
 | `also` | Eldre alternative lenker som `{source, url}`. De kan stamme fra tittelbasert gruppering. |
 | `observations` | Unike kombinasjoner av `{title, url, source, published}` observert for samme lenkenøkkel. Første migrering kan bare bevare variantene det eldre snapshotet faktisk inneholder. |
 | `trusted` | Markerer at oppslaget kom via en regional kildeoppgave. Dette påvirker om saker i `annet` beholdes mellom kjøringer. |
@@ -33,6 +33,12 @@ Gruppering bruker identisk lenke. For en Google Nyheter RSS-artikkellenke med ba
 Gamle `also`-lenker beholdes som kildereferanser. De brukes sammen med tidligere hovedlenker og ID-er for å unngå at allerede observerte lenker gir nytt pushvarsel ved migrering. De brukes ikke til å gruppere nye artikler. To forskjellige Google-ID-er med samme opprinnelige artikkel kan derfor fortsatt gi duplikater. Innhentingen løser ikke opp Google-videresendinger.
 
 NVE-poster inneholder `id`, `level`, `text`, `areas`, `regions`, `valid_from` og `valid_to`. Kommunenummer fra Vestland fordeles med en fast regel. Uten funn av kommunenummer vises varselet i begge regioner. Varslene har egne gyldighetsdatoer. Artikkeldata har ingen egne felt for hendelsestid, skredtype eller koordinater.
+
+## Kartreferanser fra v0.4.0
+
+Kartklassifiseringen beregnes i nettleseren fra `places` og to statiske tabeller i `docs/index.html`. Mediepunkt bruker den eksisterende tabellen med omtrentlige stedsreferanser. Saker med kun områdenavn, flere mulige steder eller uten brukbar posisjon vises i listen. Kartpunkter er stedsreferanser fra overskriften. Kildegrunnlaget oppgir sjelden selve skredpunktet.
+
+NVE bruker Kartverkets felt `punktIOmrade` for alle de 43 Vestland-kommunene. Oppslaget bruker kommunenavnet i `areas`. Punktet representerer kommunen og kan ligge langt fra området varselet gjelder. Varsler uten kjent kommune eller kartreferanse vises i varseldetaljene. Kilden er et statisk uttrekk 6. desember 2026. Ved oppdatering listes kommunenummer fra [Vestland i Kommuneinfo](https://ws.geonorge.no/kommuneinfo/v1/fylker/46) og hvert punkt hentes fra `/kommuner/{kommunenummer}`. Geonorge oppgir koordinater som lengdegrad og breddegrad. Tabellen bruker Leaflets rekkefølge, breddegrad og lengdegrad, avrundet til fem desimaler. © Kartverket, [CC BY 4.0](https://www.kartverket.no/api-og-data/vilkar-for-bruk).
 
 ## Videre modell
 
