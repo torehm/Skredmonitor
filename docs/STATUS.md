@@ -1,5 +1,17 @@
 # Prosjektstatus
 
+## v1.0.0-rc.1 – samlet verifisering, 6. desember 2026
+
+Utviklingsgren `dev/v1.0.0` bygger på [v0.9.0](https://github.com/torehm/Skredmonitor/pull/9). Se [utgivelsesplanen](RELEASE.md) for gjenstående verifisering og godkjenningsløp.
+
+- Den ordinære innhentingen er testet samlet med RSS, NVE, Regobs og DATEX fra lokale fixtures. Den bygger situasjonsdata, begrunnede koblingsforslag, indirekte posisjon og arkiv uten nettverk eller utsending av push.
+- Fullstendig medieutfall blokkerer ikke lenger NVE, Regobs eller DATEX. Mediene beholdes med feilmelding, og det går ingen nye medievarsler for den mislykkede innhentingen. Kartfeil får egen status.
+- 31 Python-tester og sju Node-tester bestod lokalt. Chromium bestod ved 320, 390, 768 og 1440 piksler med kildeposter, filtre, lokal vurdering, kart og tre nedlastinger. Feil i Leaflet, manglende mediekilde, ugyldig koblingspost og eldre datasnapshot ble også kontrollert.
+- GDAL åpnet 15 CSV-poster, ni punkt og én multilinje i de eksporterte filene. ArcGIS Pro ble ikke kjørt i testmiljøet.
+- Offentlige lesesøk ga to RSS-treff hos Google Nyheter, 73 Regobs-registreringer for 21 døgn og et gyldig NVE-svar med null varsler på nivå 2 eller høyere. DATEX svarte HTTP 401 uten konto. Autentisert DATEX og treffsikkerhet på reelle koblinger gjenstår.
+- Privat forhåndsvisning på `/v1.0.0/` er bygget fra lokale fixture-svar. Produksjonen krever egen godkjenning.
+
+
 ## v0.9.0 – historisk arkiv, statistikk og eksport, 6. desember 2026
 
 Utviklingsgren `dev/v0.9.0` bygger på [v0.8.0](https://github.com/torehm/Skredmonitor/pull/8).

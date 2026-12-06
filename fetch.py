@@ -186,6 +186,10 @@ def names_a_place(title):
     return bool(SF_RE.search(title) or HO_RE.search(title) or "Vestland" in title)
 
 
+class MediaSourcesUnavailable(RuntimeError):
+    """Innhentingen fikk ingen brukbare mediesvar."""
+
+
 def collect_articles(existing):
     now = dt.datetime.now(dt.timezone.utc)
     cutoff = now - dt.timedelta(days=CFG["keep_days"])
@@ -228,7 +232,7 @@ def collect_articles(existing):
         time.sleep(0.4)
     print(f"Kilder: {ok} ok, {failed} feilet")
     if ok == 0:
-        raise SystemExit("Ingen kilder svarte – avbryter uten å endre data.")
+        raise MediaSourcesUnavailable("Ingen mediekilder svarte")
     retained = []
     for article in groups.values():
         refine_publication(article)
@@ -402,7 +406,13 @@ def main():
     prev = {}
     if DATA.exists():
         prev = json.loads(DATA.read_text(encoding="utf-8"))
-    articles = collect_articles(prev.get("articles", []))
+    media_error = None
+    try:
+        articles = collect_articles(prev.get("articles", []))
+    except MediaSourcesUnavailable as error:
+        media_error = str(error)
+        articles = prev.get("articles", [])
+        print(f"Medier feilet: {error}", file=sys.stderr)
     warnings, warn_err = [], None
     try:
         warnings = fetch_nve()
@@ -424,10 +434,12 @@ def main():
         print(f"Regobs feilet: {error}", file=sys.stderr)
     traffic, traffic_status = fetch_traffic(prev.get("traffic", []))
     links, indirect = linkage.make_proposals(
-        articles, registrations if not regobs_error else [], traffic if traffic_status == "ready" else []
+        articles if not media_error else [], registrations if not regobs_error else [],
+        traffic if traffic_status == "ready" else []
     )
     new = {
-        "schema_version": 5, "articles": articles, "warnings": warnings, "warnings_error": warn_err,
+        "schema_version": 5, "articles": articles, "media_error": media_error,
+        "warnings": warnings, "warnings_error": warn_err,
         "regobs": registrations, "regobs_error": regobs_error,
         "traffic": traffic, "traffic_source_status": traffic_status,
         "incident_proposals": links, "indirect_positions": indirect,
@@ -446,7 +458,7 @@ def main():
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Skrev {len(articles)} saker og {len(warnings)} varsler.")
-    new_articles = find_new(prev, articles)
+    new_articles = [] if media_error else find_new(prev, articles)
     msgs = build_notifications(new_articles)
     if msgs:
         print(f"Sender {len(msgs)} varsel(er) via ntfy" if os.environ.get("NTFY_TOPIC") else "NTFY_TOPIC er ikke satt – sender ikke varsler")

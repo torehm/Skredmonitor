@@ -186,14 +186,26 @@ class FetchTests(unittest.TestCase):
     def fail_nve():
         raise OSError("Simulert NVE-feil")
 
-    def test_alle_mediekilder_nede_bevarer_datafilen(self):
-        self.responses.side_effect = OSError("Simulert kildefeil")
+    def test_alle_mediekilder_nede_bevarer_medier_og_oppdaterer_nve(self):
+        articles = fetch.collect_articles([])
+
+        def read(url, **kwargs):
+            if url == "https://example.invalid/rss":
+                raise OSError("Simulert medieutfall")
+            return self.fixture_response(url, **kwargs)
+
+        self.responses.side_effect = read
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "data.json"
-            path.write_text('{"articles":[]}', encoding="utf-8")
-            with patch.object(fetch, "DATA", path), self.assertRaises(SystemExit):
+            path.write_text(json.dumps({"articles": articles, "warnings": []}), encoding="utf-8")
+            with patch.object(fetch, "DATA", path), patch.object(fetch, "send_ntfy") as send:
                 fetch.main()
-            self.assertEqual(path.read_text(encoding="utf-8"), '{"articles":[]}')
+            snapshot = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(snapshot["media_error"], "Ingen mediekilder svarte")
+            self.assertEqual([article["id"] for article in snapshot["articles"]], [article["id"] for article in articles])
+            self.assertEqual(len(snapshot["warnings"]), 2)
+            self.assertEqual(len(snapshot["regobs"]), 3)
+            send.assert_not_called()
 
 
 if __name__ == "__main__":

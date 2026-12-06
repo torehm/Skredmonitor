@@ -8,6 +8,7 @@
 | --- | --- |
 | `schema_version` | Versjon av kontrakten, `5` fra v0.7.0 |
 | `articles` | Medieoppslag sortert synkende etter publiseringstid |
+| `media_error` | Feilstatus ved fullstendig medieutfall. Sist kjente medieposter beholdes. |
 | `warnings` | NVE-jordskredvarsler for Vestland fra nivå 2, sortert etter farenivå og starttid |
 | `warnings_error` | Feilmelding eller `null`. Ved NVE-feil beholdes tidligere varsler |
 | `regobs`, `regobs_error` | Regobs-hendelser og kildefeil. Siste kjente data beholdes ved feil. |
