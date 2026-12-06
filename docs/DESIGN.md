@@ -24,3 +24,9 @@ Publiseringstidsfilteret har valgene siste 24 timer, 7 døgn, 21 døgn og hele h
 - Fullskjerm bruker nettleserens fullskjermfunksjon når den er tilgjengelig. Ellers åpnes kartet i en dialog som dekker nettleservinduet. Kartlag, tegnforklaring og avslutningsknapp følger med.
 - Mediesaker får et omtrentlig punkt når konkrete navn fra tittelen kan knyttes entydig til samme punkt i tabellen. Brede områdenavn alene, flere mulige punkter og ukjente steder blir stående i listen. Ingen punkter forskyves for å skille treff.
 - Varselfeltet følger den valgte regionen og tidsperioden til varslene. Markørens nivå og plassering angir et referansepunkt i kommunen. Popupen lenker til Varsom for gjeldende varselområde.
+
+## v0.5.0
+
+Skredtypevelgeren støtter flere samtidige valg, med handlingene «Velg alle» og «Fjern alle». Vegtreff kan vises samlet eller begrenses til «Traff veg», «Traff ikke veg» eller «Ukjent vegtreff». Begge valg lagres lokalt og virker sammen med område-, kilde- og tidsfilteret på listen og sakspunktene. NVE-varsler følger sin egen status og det valgte området.
+
+Regobs har egen kilde og eget kartlag. Listekort og kartdetaljer lenker til registreringen og viser det offentlige observatørnavnet når API-et oppgir det. Tidsfilteret bruker hendelsestid når den finnes, ellers observasjonstid. Mediesaker bruker publiseringstid.

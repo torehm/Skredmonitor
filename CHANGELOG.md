@@ -1,5 +1,11 @@
 # Endringslogg
 
+## v0.5.0 – til gjennomgang
+
+- Legger til Regobs-registreringer for Vestland med originalkilde, kreditering og eget kartlag.
+- Legger til flervalg av skredtyper og vegtreffilter for mediesaker og Regobs i kart og liste.
+- Skiller registrerte løsne- og stoppunkt fra observasjonsposisjoner og bekreftet vegtreff fra ukjent vegtreff.
+
 ## v0.4.0 – til gjennomgang
 
 - Lagt til separate kartlag for mediesaker og aktive NVE-varsler, grupperte mediepunkt og fullskjermvisning.

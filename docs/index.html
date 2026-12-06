@@ -56,6 +56,14 @@ h1{font-size:clamp(1.3rem,2.3vw,1.85rem);font-weight:800;letter-spacing:-.04em;l
 main.wrap{padding-block:22px 32px}
 .toolbar{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .period-select{min-height:46px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:.85rem;font-weight:700}
+.filters{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:8px 12px;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.filters fieldset{border:0;margin:0;padding:0;min-width:0}
+.filters summary{font-weight:700;color:var(--accent)}
+.type-options{display:flex;gap:5px 14px;flex-wrap:wrap;margin-top:8px}
+.type-options label{display:inline-flex;gap:4px;align-items:center}
+.filters select{max-width:100%;min-height:36px}
+.regobs-credit{display:inline-flex;align-items:center;gap:5px}
+.pin-regobs{background:#8c4c1d}
 .control-label{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-bottom:5px}
 .segment{display:flex;flex-wrap:wrap;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
 .segment button{min-height:36px;border:0;border-radius:6px;background:transparent;color:var(--ink);padding:6px 11px;font-size:.85rem;font-weight:700}
@@ -171,7 +179,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
   <div class="wrap header-inner">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">◭</span>
-      <div><h1>Skredmonitor</h1><p class="header-sub">Mediesaker og jordskredvarsler i Vestland</p></div>
+      <div><h1>Skredmonitor</h1><p class="header-sub">Skredregistreringer, mediesaker og jordskredvarsler i Vestland</p></div>
     </div>
     <div class="header-actions">
       <label for="theme" class="theme-label">Tema</label>
@@ -190,7 +198,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
       <div class="segment tabs" role="group" aria-labelledby="tab-label" id="tabs"></div>
     </div>
     <div>
-      <label class="control-label" for="period">Publiseringstid for mediesaker</label>
+      <label class="control-label" for="period">Tidspunkt for saker</label>
       <select id="period" class="period-select">
         <option value="all">Hele historikken</option>
         <option value="24">Siste 24 timer</option>
@@ -205,6 +213,28 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
         <button type="button" data-view="kart">Kart</button>
         <button type="button" data-view="liste">Liste</button>
       </div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <details id="type-filter">
+      <summary id="type-summary">Skredtyper</summary>
+      <fieldset><legend class="control-label">Velg skredtyper</legend>
+        <button class="text-button" type="button" id="all-types">Velg alle</button>
+        <button class="text-button" type="button" id="no-types">Fjern alle</button>
+        <div id="type-options" class="type-options"></div>
+      </fieldset>
+    </details>
+    <label for="road-filter" class="control-label">Vegtreff</label>
+    <select id="road-filter" class="period-select">
+      <option value="all">Alle vegtreff</option>
+      <option value="yes">Traff veg</option>
+      <option value="no">Traff ikke veg</option>
+      <option value="unknown">Ukjent vegtreff</option>
+    </select>
+    <div id="regobs-source" class="panel-meta" hidden>
+      <a class="regobs-credit" href="https://www.regobs.no/"><img src="regobs.ico" width="16" height="16" alt="">Regobs.no</a>
+      <span id="regobs-status" role="status"></span>
     </div>
   </div>
 
@@ -229,18 +259,20 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
       <div class="map-tools" id="map-tools">
         <div class="map-layers" role="group" aria-label="Kartlag">
           <label><input type="checkbox" id="layer-media" checked> Mediesaker</label>
+          <label id="regobs-toggle" hidden><input type="checkbox" id="layer-regobs" checked> Regobs</label>
           <label><input type="checkbox" id="layer-warnings" checked> Aktive NVE-varsler</label>
         </div>
         <button type="button" class="text-button" id="map-fullscreen" aria-pressed="false">Fullskjerm</button>
       </div>
       <div id="map" role="group" aria-label="Kart over skredsaker og skredvarsler"></div>
-      <p class="err map-error" id="map-error" hidden>Kartet kunne ikke lastes. Mediesaker og varsler er tilgjengelige i listen.</p>
+      <p class="err map-error" id="map-error" hidden>Kartet kunne ikke lastes. Skredsaker og varsler er tilgjengelige i listen.</p>
       <div class="map-info">
         <div class="map-markers-info">
           <div class="maplegend" id="media-legend">
             <span><i style="background:var(--sf)"></i>Sogn og Fjordane</span>
             <span><i style="background:var(--ho)"></i>Hordaland</span>
             <span><i style="background:var(--geo-other)"></i>Flere eller ukjent region</span>
+            <span id="regobs-legend" hidden><i style="background:#8c4c1d"></i>Regobs</span>
             <span><i style="background:#244f4a"></i>Antall i gruppe</span>
           </div>
           <div class="maplegend" id="warning-legend">
@@ -249,14 +281,14 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
             <span><i style="background:var(--lvl4)"></i>Rødt varsel</span>
           </div>
         </div>
-        <p class="mapnote">Mediepunkt viser omtrentlige stedsreferanser. NVE-markører viser punkter i kommunen. Kommunepunkt © <a href="https://www.kartverket.no/api-og-data/grensedata">Kartverket</a>.</p>
+        <p class="mapnote">Mediepunkt viser omtrentlige stedsreferanser. Regobs viser registrerte stopp- eller løsnepunkt. NVE-markører viser punkter i kommunen. Kommunepunkt © <a href="https://www.kartverket.no/api-og-data/grensedata">Kartverket</a>.</p>
         <p class="mapnote" id="warning-coverage" hidden>Noen aktive varselområder mangler kartmarkør. Se varseldetaljer for hele utvalget.</p>
       </div>
     </section>
 
     <section class="panel" id="listview" aria-labelledby="list-title">
       <div class="panel-head">
-        <h2 id="list-title">Mediesaker</h2><p class="panel-meta" id="list-count" aria-live="polite"></p>
+        <h2 id="list-title">Skredsaker</h2><p class="panel-meta" id="list-count" aria-live="polite"></p>
       </div>
       <details class="source-filter" id="srcbox">
         <summary id="srcsum">Kilder</summary><div class="srcs" id="srcs"></div>
@@ -267,7 +299,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 
   <footer>
     <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
-    <button type="button" id="changes-open" class="text-button">v0.4.0 · Endringslogg</button>
+    <button type="button" id="changes-open" class="text-button">v0.5.0 · Endringslogg</button>
   </footer>
 </main>
 <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"></dialog>
@@ -276,6 +308,8 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <h2 id="changes-title">Endringslogg</h2>
     <form method="dialog"><button type="submit">Lukk</button></form>
   </div>
+  <h3>v0.5.0</h3>
+  <p>Regobs-registreringer og filtre for skredtype og vegtreff.</p>
   <h3>v0.4.0</h3>
   <p>Kartlag, grupperte mediepunkt, fullskjerm og bedre merking av usikre stedsreferanser.</p>
   <h3>v0.3.0</h3>
@@ -417,6 +451,14 @@ function placeCoordinates(place){
 }
 
 function articleReference(article){
+  if (article.regobs){
+    for (const [coords, label] of [[article.stop, "Registrert stoppunkt"], [article.start, "Registrert løsnepunkt"]]){
+      if (coords && coords[0] >= 59.4 && coords[0] <= 62.5 && coords[1] >= 4 && coords[1] <= 8.5){
+        return {coords,label};
+      }
+    }
+    return {label:"Ukjent skredposisjon"};
+  }
   const places = article.places || [];
   const local = places.filter(place => !broadPlaces.has(place));
   if (!local.length) return {label:places.length ? "Kun områdenavn" : "Ukjent kartposisjon"};
@@ -524,8 +566,74 @@ const articleTypes = [
   [/fjellskred|fjellras/i, "Fjellskred"],
   [/sørpeskred/i, "Sørpeskred"],
   [/flomskred|flaumskred/i, "Flomskred"],
-  [/isskred|isras/i, "Isskred"],
+  [/isskred|isras|isnedfall/i, "Isskred"],
+  [/utglidning|utrasing/i, "Utglidning"],
 ];
+
+const unknownType = "Ukjent skredtype";
+const availableTypes = [...articleTypes.map(([, name]) => name), unknownType];
+const savedTypes = store.get("slideTypes", null);
+const selectedTypes = new Set(Array.isArray(savedTypes) ? savedTypes : availableTypes);
+const typeOptions = document.getElementById("type-options");
+const roadFilter = document.getElementById("road-filter");
+roadFilter.value = store.get("roadFilter", "all");
+if (!roadFilter.value) roadFilter.value = "all";
+
+function slideTypes(article){
+  if (article.slide_type) return [article.slide_type];
+  const types = articleTypes.filter(([pattern]) => pattern.test(article.title)).map(([, name]) => name);
+  return types.length ? types : [unknownType];
+}
+
+function roadCategory(article){
+  if (article.road_hit === true) return "yes";
+  if (article.road_hit === false) return "no";
+  return "unknown";
+}
+
+function roadLabel(article){
+  if (article.road_hit === true) return "Traff veg";
+  if (article.road_hit === false) return "Traff ikke veg";
+  return article.road_affected ? "Veg berørt · treff ukjent" : "Vegtreff ukjent";
+}
+
+function updateTypeFilter(){
+  for (const input of typeOptions.querySelectorAll("input")){
+    input.checked = selectedTypes.has(input.value);
+  }
+  document.getElementById("type-summary").textContent = selectedTypes.size === availableTypes.length
+    ? "Alle skredtyper" : `Skredtyper (${selectedTypes.size} av ${availableTypes.length})`;
+}
+
+function applyTypeFilter(){
+  store.set("slideTypes", [...selectedTypes]);
+  updateTypeFilter();
+  render(false);
+}
+
+for (const type of availableTypes){
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.value = type;
+  input.onchange = () => {
+    if (input.checked) selectedTypes.add(type);
+    else selectedTypes.delete(type);
+    applyTypeFilter();
+  };
+  label.append(input,type);
+  typeOptions.append(label);
+}
+document.getElementById("all-types").onclick = () => {
+  availableTypes.forEach(type => selectedTypes.add(type));
+  applyTypeFilter();
+};
+document.getElementById("no-types").onclick = () => {
+  selectedTypes.clear();
+  applyTypeFilter();
+};
+updateTypeFilter();
+roadFilter.onchange = () => { store.set("roadFilter",roadFilter.value); render(false); };
 
 function linkUrl(value){
   try {
@@ -543,7 +651,8 @@ function filteredArticles(now = Date.now()){
   const hours = Number(periodSelect.value);
   const cutoff = now - hours * 3600000;
   return data.articles.filter(article => {
-    if (hidden.has(article.source)) return false;
+    if (hidden.has(article.source) || !slideTypes(article).some(type => selectedTypes.has(type))) return false;
+    if (roadFilter.value !== "all" && roadFilter.value !== roadCategory(article)) return false;
     if (periodSelect.value === "all") return true;
     const published = Date.parse(article.published);
     return knownPublication(article) && published >= cutoff && published <= now;
@@ -554,9 +663,9 @@ function renderList(items){
   const el = document.getElementById("list");
   document.getElementById("list-count").textContent = `${items.length} ${items.length === 1 ? "sak" : "saker"}`;
   if (!items.length){
-    const message = dataState === "error" ? "Mediesakene kunne ikke lastes."
-      : periodSelect.value === "all" ? "Ingen mediesaker for dette utvalget."
-      : "Ingen mediesaker i dette tidsrommet. Velg hele historikken for å se oppslag med ukjent publiseringstid.";
+    const message = dataState === "error" ? "Skredsakene kunne ikke lastes."
+      : periodSelect.value === "all" ? "Ingen skredsaker for dette utvalget."
+      : "Ingen skredsaker for valgte filtre og tidsrom.";
     el.innerHTML = `<p class="empty">${message}</p>`;
     return;
   }
@@ -567,19 +676,19 @@ function renderList(items){
     const k = known ? dayKey(a.published) : "unknown";
     if (k !== cur){
       if (cur) html += "</ul>";
-      html += `<h3 class="day">${known ? esc(dayLabel(a.published)) : "Ukjent publiseringsdato"}</h3><ul>`;
+      html += `<h3 class="day">${known ? esc(dayLabel(a.published)) : "Ukjent tidspunkt"}</h3><ul>`;
       cur = k;
     }
     const isNew = lastVisit && new Date(a.first_seen).getTime() > lastVisit;
     const place = a.places?.join(", ") || "Sted ukjent";
     const reference = articleReference(a);
-    const precision = reference.coords ? "Omtrentlig kartpunkt" : reference.label;
-    const types = articleTypes.filter(([pattern]) => pattern.test(a.title));
-    const type = types.length > 1 ? "Flere skredtyper" : types[0]?.[1] || "Type ukjent";
+    const precision = reference.coords && !a.regobs ? "Omtrentlig kartpunkt" : reference.label;
+    const type = slideTypes(a).join(" / ");
     const regions = tab === "alle" ? TABS.slice(1).filter(([id]) => a.regions.includes(id)).map(([, label]) => label) : [];
     const url = linkUrl(a.url);
     const headline = url ? `<a class="t" href="${url}" rel="noopener">${esc(a.title)}</a>` : `<strong>${esc(a.title)}</strong>`;
-    const publication = known ? `Publisert <time datetime="${esc(a.published)}">${fmtTime(a.published)}</time>` : "Publiseringstid ukjent";
+    const timeLabel = a.regobs ? (a.event_time ? "Hendelsestid" : "Observert") : "Publisert";
+    const publication = known ? `${timeLabel} <time datetime="${esc(a.published)}">${fmtTime(a.published)}</time>` : "Tidspunkt ukjent";
     const also = (a.also || []).filter(o => !hidden.has(o.source)).flatMap(o => {
       const link = linkUrl(o.url);
       return link ? [`<a href="${link}" rel="noopener">${esc(o.source)}</a>`] : [];
@@ -587,7 +696,7 @@ function renderList(items){
     html += `<li class="item"><div class="place-label">${esc(place)} <span class="type">${type}</span>
       ${isNew ? '<span class="badge">Ny</span>' : ""}
       <span class="geo-note">${esc(precision)}</span></div>${headline}
-      <div class="meta">${esc(a.source)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · ${publication}
+      <div class="meta">${esc(a.source)}${a.observer ? ` · ${esc(a.observer)}` : ""} · ${roadLabel(a)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · ${publication}
       ${also ? ` · også: ${also}` : ""}</div></li>`;
   }
   el.innerHTML = html + "</ul>";
@@ -597,6 +706,7 @@ const mapPanel = document.getElementById("mapview");
 const mapDialog = document.getElementById("map-dialog");
 const fullscreenButton = document.getElementById("map-fullscreen");
 const mediaControl = document.getElementById("layer-media");
+const regobsControl = document.getElementById("layer-regobs");
 const warningControl = document.getElementById("layer-warnings");
 const defaultCenter = [61, 6.2];
 
@@ -666,23 +776,27 @@ function ensureMap(){
 
 function syncMapLayers(){
   if (!map) return;
-  for (const [control, layer] of [[mediaControl, mediaLayer], [warningControl, warningLayer]]){
-    if (control.checked) layer.addTo(map);
-    else layer.remove();
-  }
-  document.getElementById("media-legend").hidden = !mediaControl.checked;
+  if (warningControl.checked) warningLayer.addTo(map);
+  else warningLayer.remove();
+  mediaLayer.addTo(map);
+  renderMediaLayer();
+  const hasRegobs = Array.isArray(data.regobs);
+  document.getElementById("regobs-toggle").hidden = !hasRegobs;
+  document.getElementById("regobs-legend").hidden = !hasRegobs || !regobsControl.checked;
+  document.getElementById("media-legend").hidden = !mediaControl.checked && (!hasRegobs || !regobsControl.checked);
   document.getElementById("warning-legend").hidden = !warningControl.checked;
-  document.getElementById("map-count").textContent = mediaControl.checked
-    ? mediaCount : "Medielaget er skjult";
+  document.getElementById("map-count").textContent = !mediaControl.checked && (!hasRegobs || !regobsControl.checked)
+    ? "Sakslagene er skjult" : mediaCount;
   document.getElementById("warning-coverage").hidden = !warningControl.checked || !unmappedWarnings;
 }
 
 const savedLayers = store.get("mapLayers", {});
 mediaControl.checked = savedLayers?.media !== false;
 warningControl.checked = savedLayers?.warnings !== false;
-for (const control of [mediaControl, warningControl]){
+regobsControl.checked = savedLayers?.regobs !== false;
+for (const control of [mediaControl, regobsControl, warningControl]){
   control.onchange = () => {
-    store.set("mapLayers", {media:mediaControl.checked, warnings:warningControl.checked});
+    store.set("mapLayers", {media:mediaControl.checked, regobs:regobsControl.checked, warnings:warningControl.checked});
     syncMapLayers();
   };
 }
@@ -709,7 +823,7 @@ function mapMarker(coords, label, style, size, text = "", zIndexOffset = 0){
 function mediaPopup({article, reference}){
   const url = linkUrl(article.url);
   return `<li><span class="popup-t">${esc(article.title)}</span>
-    <span class="popup-m">${esc(article.source)} · ${esc(reference.label)}</span>
+    <span class="popup-m">${esc(article.source)}${article.observer ? ` · ${esc(article.observer)}` : ""} · ${esc(reference.label)} · ${roadLabel(article)}</span>
     ${url ? `<a href="${url}" rel="noopener" target="_blank">Les saken</a>` : ""}</li>`;
 }
 
@@ -717,6 +831,7 @@ function renderMediaLayer(){
   mediaLayer.clearLayers();
   const clusters = [];
   for (const point of mediaPoints){
+    if (point.article.regobs ? !regobsControl.checked : !mediaControl.checked) continue;
     const pixel = map.project(point.reference.coords);
     const cluster = clusters.find(group => group.pixel.distanceTo(pixel) <= 34);
     if (cluster) cluster.points.push(point);
@@ -728,10 +843,10 @@ function renderMediaLayer(){
     const grouped = count > 1;
     const region = article.regions.includes("sf") && !article.regions.includes("ho") ? "sf"
       : article.regions.includes("ho") && !article.regions.includes("sf") ? "ho" : "other";
-    const label = grouped ? `${count} mediesaker i kartgruppen` : `${article.title} · ${reference.label}`;
-    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : `pin-${region}`,
+    const label = grouped ? `${count} skredsaker i kartgruppen` : `${article.title} · ${reference.label}`;
+    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : article.regobs ? "pin-regobs" : `pin-${region}`,
       grouped ? 34 : 18, grouped ? count : "", 100);
-    const header = grouped ? `<strong>${count} mediesaker i nærheten</strong>` : "";
+    const header = grouped ? `<strong>${count} skredsaker i nærheten</strong>` : "";
     marker.bindPopup(`${header}<ul class="map-popup-list">${points.map(mediaPopup).join("")}</ul>`, {maxHeight:250});
     marker.addTo(mediaLayer);
   }
@@ -781,7 +896,7 @@ function renderMap(items){
     const reference = articleReference(article);
     return reference.coords ? [{article,reference}] : [];
   });
-  mediaCount = `${mediaPoints.length} av ${items.length} ${items.length === 1 ? "mediesak" : "mediesaker"} på kartet`;
+  mediaCount = `${mediaPoints.length} av ${items.length} ${items.length === 1 ? "sak har kartposisjon" : "saker har kartposisjon"}`;
   const bounds = [
     ...mediaPoints.map(point => point.reference.coords),
     ...Array.from(warningPoints.values(), point => point.coords)
@@ -794,7 +909,6 @@ function renderMap(items){
     else map.setView(defaultCenter, 7, {animate:false});
   }
   renderWarningLayer(warningPoints);
-  renderMediaLayer();
   syncMapLayers();
 }
 
@@ -838,7 +952,19 @@ fetch("data.json", {cache:"no-store"}).then(r => {
   return r.json();
 }).then(d => {
   if (!Array.isArray(d?.articles) || (d.warnings != null && !Array.isArray(d.warnings))) throw new Error("Ugyldig dataformat");
-  data = d;
+  const registrations = Array.isArray(d.regobs) ? d.regobs : [];
+  data = {...d, articles:[
+    ...d.articles,
+    ...registrations.map(event => ({
+      ...event, regobs:true, published:event.event_time || event.observed,
+      places:[event.municipality].filter(Boolean)
+    }))
+  ].sort((a,b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0))};
+  const sourceStatus = document.getElementById("regobs-status");
+  document.getElementById("regobs-source").hidden = !Array.isArray(d.regobs);
+  sourceStatus.textContent = d.regobs_error
+    ? " · utilgjengelig. Viser eventuelle sist kjente registreringer."
+    : ` · ${registrations.length} registreringer`;
   dataState = "ready";
   const t = d.updated ? new Date(d.updated).toLocaleString("nb-NO",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone}) : "";
   document.getElementById("updated").textContent = t ? `Data sist endret ${t}` : "Oppdateringstid ukjent";

@@ -36,7 +36,9 @@ class FetchTests(unittest.TestCase):
             ("Testavis", "https://example.invalid/rss", "sf", False, False)
         ]))
 
-    def fixture_response(self, url):
+    def fixture_response(self, url, **kwargs):
+        if getattr(url, "full_url", "") == fetch.regobs.SEARCH:
+            return (FIXTURES / "regobs.json").read_bytes()
         if url == "https://example.invalid/rss":
             return self.media
         if url.startswith(fetch.NVE + "/Warning/County/46/1/"):
@@ -163,16 +165,19 @@ class FetchTests(unittest.TestCase):
             with patch.object(fetch, "DATA", path), patch.object(fetch, "send_ntfy") as send:
                 fetch.main()
                 baseline = json.loads(path.read_text(encoding="utf-8"))
-                self.assertEqual(baseline["schema_version"], 2)
+                self.assertEqual(baseline["schema_version"], 3)
                 self.assertIn("Årdal", path.read_text(encoding="utf-8"))
                 send.assert_called_once()
                 send.reset_mock()
-                self.responses.side_effect = lambda url: (
-                    self.media if url.endswith("/rss") else self.fail_nve()
+                self.responses.side_effect = lambda url, **kwargs: (
+                    self.media if isinstance(url, str) and url.endswith("/rss") else self.fail_nve()
                 )
                 fetch.main()
                 current = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(current["warnings"], baseline["warnings"])
+                self.assertEqual(len(baseline["regobs"]), 3)
+                self.assertEqual(current["regobs"], baseline["regobs"])
+                self.assertEqual(current["regobs_error"], "Kunne ikke hente Regobs")
                 self.assertEqual(current["warnings_error"], "Simulert NVE-feil")
                 send.assert_not_called()
 

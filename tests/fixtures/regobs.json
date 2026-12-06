@@ -1,0 +1,28 @@
+[
+  {
+    "RegId": 101,
+    "DtObsTime": "2026-12-05T10:00:00+01:00",
+    "Observer": {"NickName":"Testobservatør"},
+    "ObsLocation": {"MunicipalNo":"4647","MunicipalName":"Sunnfjord","Latitude":61.49,"Longitude":5.91},
+    "LandSlideObs": {
+      "LandSlideTID":6,"LandSlideName":"Steinsprang","ActivityInfluencedTID":220,
+      "Comment":"Stein på FV53. Blokkert veglengde: 10–50 m.",
+      "DtLandSlideTime":"2026-12-05T09:30:00+01:00","StopLat":61.45,"StopLong":5.86
+    }
+  },
+  {
+    "RegId": 102,
+    "DtObsTime":"2026-12-05T13:00:00+01:00",
+    "Observer":{"NickName":"Skal ikke vises"},
+    "Anonymous":true,
+    "ObsLocation":{"MunicipalNo":"4621","MunicipalName":"Voss","Latitude":60.64,"Longitude":6.44},
+    "AvalancheObs":{"AvalancheTID":22,"AvalancheName":"Tørt flakskred","Comment":"Skredet stoppa før vegen.","StartLat":60.63,"StartLong":6.42}
+  },
+  {
+    "RegId":103,
+    "DtObsTime":"2026-12-04T12:00:00+01:00",
+    "Observer":{"NickName":"Testobservatør"},
+    "ObsLocation":{"MunicipalNo":"4621","MunicipalName":"Voss","Latitude":60.64,"Longitude":6.44},
+    "LandSlideObs":{"LandSlideTID":2,"LandSlideName":"Jordskred","ActivityInfluencedTID":220,"Comment":"Vegen er stengt."}
+  }
+]
