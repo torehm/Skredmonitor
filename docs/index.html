@@ -32,6 +32,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,sans-serif}
 button,select,input{font:inherit}
@@ -63,6 +64,14 @@ main.wrap{padding-block:22px 32px}
 .type-options label{display:inline-flex;gap:4px;align-items:center}
 .filters select{max-width:100%;min-height:36px}
 .regobs-credit{display:inline-flex;align-items:center;gap:5px}
+.pin-reviewed{background:#57408d;color:#fff;border:2px solid white}
+.review-fields{display:grid;gap:10px;margin-top:12px}
+.review-fields label{display:grid;gap:3px;font-size:.85rem;font-weight:700}
+.review-fields :is(select,textarea,input){width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)}
+.review-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.review-fields [role="alert"]{color:var(--ink);background:var(--lvl4bg);padding:6px;border-radius:5px}
+.review-log li+li{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.review-dialog{max-height:calc(100dvh - 32px);overflow:auto}
 .pin-indirect{background:#fff;color:#804b16;border:2px dashed #804b16}
 .incident-links{margin-top:7px;color:var(--muted);font-size:.77rem}
 .incident-links summary{color:var(--accent);font-weight:700}
@@ -237,6 +246,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
       <option value="no">Traff ikke veg</option>
       <option value="unknown">Ukjent vegtreff</option>
     </select>
+    <button type="button" id="review-log-open" class="text-button">Lokal vurderingslogg</button>
     <p id="traffic-source" class="panel-meta" role="status" hidden></p>
     <div id="regobs-source" class="panel-meta" hidden>
       <a class="regobs-credit" href="https://www.regobs.no/"><img src="regobs.ico" width="16" height="16" alt="">Regobs.no</a>
@@ -280,6 +290,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
             <span><i style="background:var(--ho)"></i>Hordaland</span>
             <span><i style="background:var(--geo-other)"></i>Flere eller ukjent region</span>
             <span><i style="background:white;border:1px dashed #804b16"></i>Indirekte posisjon</span>
+            <span><i style="background:#57408d"></i>Manuelt kartpunkt</span>
             <span id="traffic-legend" hidden><i style="background:#235596"></i>Vegmelding</span>
             <span id="regobs-legend" hidden><i style="background:#8c4c1d"></i>Regobs</span>
             <span><i style="background:#244f4a"></i>Antall i gruppe</span>
@@ -308,7 +319,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 
   <footer>
     <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
-    <button type="button" id="changes-open" class="text-button">v0.7.0 · Endringslogg</button>
+    <button type="button" id="changes-open" class="text-button">v0.8.0 · Endringslogg</button>
   </footer>
 </main>
 <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"></dialog>
@@ -317,6 +328,8 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <h2 id="changes-title">Endringslogg</h2>
     <form method="dialog"><button type="submit">Lukk</button></form>
   </div>
+  <h3>v0.8.0</h3>
+  <p>Lokal gjennomgang av koblinger og kartpunkt med begrunnelse og vurderingslogg.</p>
   <h3>v0.7.0</h3>
   <p>Etterprøvbare koblingsforslag og markering av indirekte kartposisjoner.</p>
   <h3>v0.6.0</h3>
@@ -333,9 +346,36 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
   <p>Teknisk gjennomgang, lokalt testmiljø og automatiserte tester.</p>
 </dialog>
 
+<dialog id="review-dialog" class="dialog review-dialog" aria-labelledby="review-title">
+  <div class="dialog-head"><h2 id="review-title">Kvalitetssikring</h2>
+    <button type="button" data-close="review-dialog">Lukk</button>
+  </div>
+  <p id="review-item"></p>
+  <form id="review-form" class="review-fields">
+    <label>Handling<select id="review-action"></select></label>
+    <label id="review-replacement-label" hidden>Ny kildepost<select id="review-replacement"></select></label>
+    <p id="review-position-context" hidden></p>
+    <label id="review-lat-label" hidden>Breddegrad<input id="review-lat" inputmode="decimal" placeholder="61,45"></label>
+    <label id="review-lon-label" hidden>Lengdegrad<input id="review-lon" inputmode="decimal" placeholder="5,86"></label>
+    <label>Begrunnelse<textarea id="review-note" rows="3" maxlength="600" required></textarea></label>
+    <p id="review-error" role="alert" hidden></p>
+    <div class="review-actions"><button type="submit">Lagre lokalt</button></div>
+  </form>
+</dialog>
+<dialog id="review-log" class="dialog review-dialog" aria-labelledby="review-log-title">
+  <div class="dialog-head"><h2 id="review-log-title">Lokal vurderingslogg</h2>
+    <button type="button" data-close="review-log">Lukk</button>
+  </div>
+  <p>Vurderingene lagres i denne nettleseren og gjelder din visning.</p>
+  <ul class="review-log" id="review-entries"></ul>
+</dialog>
+<p id="review-status" role="status" class="sr-only"></p>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
+<script type="module">
+import {REVIEW_PREFIX, readReviewLog, writeReview, latestReviews, reviewBasis, positionBasis, parsePosition} from "./review.mjs";
+
 const TABS = [["alle","Hele Vestland"],["sf","Sogn og Fjordane"],["ho","Hordaland"]];
 const LEVEL = {2:["Gult nivå","l2"],3:["Oransje nivå","l3"],4:["Rødt nivå","l4"]};
 
@@ -418,7 +458,20 @@ const store = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 let data = {articles:[], warnings:[]};
-let sourceRecords = new Map(), linksByRecord = new Map();
+let sourceRecords = new Map(), linksByRecord = new Map(), proposalsById = new Map();
+let reviewLog = [], linkReviews = new Map(), positionReviews = new Map();
+let reviewContext;
+const reviewDialog = document.getElementById("review-dialog");
+const reviewForm = document.getElementById("review-form");
+const reviewAction = document.getElementById("review-action");
+const reviewReplacement = document.getElementById("review-replacement");
+const reviewError = document.getElementById("review-error");
+const reviewLat = document.getElementById("review-lat");
+const reviewLon = document.getElementById("review-lon");
+const reviewNote = document.getElementById("review-note");
+const decisionLabels = {approved:"Godkjent lokalt", rejected:"Avvist lokalt", pending:"Til vurdering",
+  replaced:"Korrigert lokalt", corrected:"Kartpunkt korrigert lokalt", reset:"Kartpunkt tilbakestilt"};
+
 const wide = matchMedia("(min-width:1050px)");
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 let tab = store.get("tab","alle");
@@ -498,14 +551,43 @@ function otherRecord(link, id){
   return other;
 }
 
-function articleReference(article){
+function automaticReference(article){
   const original = originalReference(article);
   if (original.coords || article.regobs || article.traffic) return original;
   const position = data.indirect_positions?.[article.id];
   const link = linksByRecord.get(article.id)?.find(candidate => candidate.id === position?.proposal_id);
-  const source = link && otherRecord(link, article.id);
+  const evaluation = link && currentLinkReview(link);
+  const source = link && !["rejected","replaced"].includes(evaluation?.decision) && otherRecord(link, article.id);
   if (!source || !Array.isArray(position.coordinates)) return original;
-  return {coords:position.coordinates, label:`Indirekte posisjon · forslag fra ${source.source}`, indirect:true, fromRegobs:source.regobs};
+  return {coords:position.coordinates, label:`Indirekte posisjon · ${evaluation?.decision === "approved" ? "kobling godkjent lokalt" : "forslag"} fra ${source.source}`, indirect:true, fromRegobs:source.regobs};
+}
+
+function articleReference(article){
+  const correction = positionReviews.get(article.id);
+  if (correction?.decision === "corrected" && correction.basis === positionBasis(article,originalReference(article))){
+    return {coords:correction.coordinates, label:"Manuelt korrigert kartpunkt", manual:true};
+  }
+  return automaticReference(article);
+}
+
+function currentLinkReview(link){
+  const entry = linkReviews.get(link.id);
+  if (!entry) return null;
+  const basis = reviewBasis(link,link.records.map(id => sourceRecords.get(id)));
+  return entry.basis === basis ? entry : null;
+}
+
+function manualConnections(article){
+  return [...linkReviews.values()].flatMap(entry => {
+    if (entry.decision !== "replaced" || !entry.replacement.includes(article.id)) return [];
+    const original = proposalsById.get(entry.target);
+    if (original && currentLinkReview(original) !== entry) return [];
+    const other = otherRecord({records:entry.replacement},article.id);
+    if (!other) return [];
+    const url = linkUrl(other.url);
+    return [`<li><strong>Manuelt koblet lokalt</strong> · ${url ?
+      `<a href="${url}" rel="noopener">${esc(other.source)} · ${esc(other.title)}</a>` : esc(other.title)} · ${esc(entry.reason)}</li>`];
+  });
 }
 
 const reasonLabels = {
@@ -517,24 +599,34 @@ const timeFieldLabels = {
   created:"meldingstid", valid_from:"gyldighetsstart"
 };
 
-function incidentDetails(article){
+function reasonText(reasons){
+  return reasons.map(reason => {
+      const value = Array.isArray(reason.value) ? reason.value.join(", ") : String(reason.value);
+      const unit = reason.rule === "time" ? " t" : reason.rule === "distance" ? " km" : "";
+      return `${reasonLabels[reason.rule] || reason.rule} ${value}${unit} (+${reason.points})`;
+  }).join(" · ");
+}
+
+function incidentDetails(article, editable = false){
   const matches = (linksByRecord.get(article.id) || []).flatMap(link => {
     const other = otherRecord(link,article.id);
     if (!other) return [];
     const url = linkUrl(other.url);
     const label = `${other.source} · ${other.title}`;
     const related = url ? `<a href="${url}" rel="noopener">${esc(label)}</a>` : esc(label);
-    const why = link.reasons.map(reason => {
-      const value = Array.isArray(reason.value) ? reason.value.join(", ") : String(reason.value);
-      const unit = reason.rule === "time" ? " t" : reason.rule === "distance" ? " km" : "";
-      return `${reasonLabels[reason.rule] || reason.rule} ${value}${unit} (+${reason.points})`;
-    }).join(" · ");
+    const why = reasonText(link.reasons);
     const times = (link.time_fields || []).map(field => timeFieldLabels[field] || field).join(" / ");
-    return [`<li>${related}<br>${esc(why)}<br>${esc(times)} · ${esc(link.score)} poeng · regelversjon ${esc(link.rule_version)}</li>`];
+    const review = currentLinkReview(link);
+    const stale = !review && linkReviews.has(link.id);
+    const status = review ? decisionLabels[review.decision] : stale ? "Grunnlaget er endret · vurder på nytt" : "Til vurdering";
+    const edit = editable ? `<button class="text-button" type="button" data-review-link="${esc(link.id)}" data-review-record="${esc(article.id)}">Vurder kobling</button>` : "";
+    return [`<li><strong>${status}</strong> · ${related}<br>${esc(why)}<br>${esc(times)} · ${esc(link.score)} poeng · regelversjon ${esc(link.rule_version)}
+      ${review ? `<br>Begrunnelse: ${esc(review.reason)}` : ""} ${edit}</li>`];
   });
+  matches.push(...manualConnections(article));
   if (!matches.length) return "";
   return `<details class="incident-links"><summary>Koblingsforslag (${matches.length})</summary>
-    <p>Mulig samme hendelse. Koblingen er ikke bekreftet.</p><ul>${matches.join("")}</ul></details>`;
+    <p>Koblingsgrunnlag og lokale vurderinger.</p><ul>${matches.join("")}</ul></details>`;
 }
 
 
@@ -749,7 +841,7 @@ function renderList(items){
     const isNew = lastVisit && new Date(a.first_seen).getTime() > lastVisit;
     const place = a.places?.join(", ") || "Sted ukjent";
     const reference = articleReference(a);
-    const precision = reference.coords && !reference.indirect && !a.regobs && !a.traffic ? "Omtrentlig kartpunkt" : reference.label;
+    const precision = reference.coords && !reference.indirect && !reference.manual && !a.regobs && !a.traffic ? "Omtrentlig kartpunkt" : reference.label;
     const type = slideTypes(a).join(" / ");
     const regions = tab === "alle" ? TABS.slice(1).filter(([id]) => a.regions.includes(id)).map(([, label]) => label) : [];
     const url = linkUrl(a.url);
@@ -761,12 +853,18 @@ function renderList(items){
       const link = linkUrl(o.url);
       return link ? [`<a href="${link}" rel="noopener">${esc(o.source)}</a>`] : [];
     }).join(", ");
-    const incident = incidentDetails(a);
+    const incident = incidentDetails(a,true);
+    const canReviewPoint = !(a.traffic && a.lines?.length);
+    const pointReview = positionReviews.get(a.id);
+    const positionAction = canReviewPoint ? `<button type="button" class="text-button" data-review-position="${esc(a.id)}">Vurder kartpunkt</button>` : "";
+    const positionReason = pointReview?.decision === "corrected"
+      ? (reference.manual ? `<p class="meta">Lokal begrunnelse: ${esc(pointReview.reason)}</p>`
+        : '<p class="meta">Kartgrunnlaget er endret. Vurder punktet på nytt.</p>') : "";
     html += `<li class="item"><div class="place-label">${esc(place)} <span class="type">${type}</span>
       ${isNew ? '<span class="badge">Ny</span>' : ""}
       <span class="geo-note">${esc(precision)}</span></div>${headline}
       <div class="meta">${esc(a.source)}${a.observer ? ` · ${esc(a.observer)}` : ""} · ${roadLabel(a)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · ${publication}
-      ${also ? ` · også: ${also}` : ""}</div>${roadDetails}${incident}</li>`;
+      ${also ? ` · også: ${also}` : ""}</div>${roadDetails}${positionReason}${incident}${positionAction}</li>`;
   }
   el.innerHTML = html + "</ul>";
 }
@@ -942,7 +1040,7 @@ function renderMediaLayer(){
     const region = article.regions.includes("sf") && !article.regions.includes("ho") ? "sf"
       : article.regions.includes("ho") && !article.regions.includes("sf") ? "ho" : "other";
     const label = grouped ? `${count} skredsaker i kartgruppen` : `${article.title} · ${reference.label}`;
-    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : reference.indirect ? "pin-indirect" : article.traffic ? "pin-traffic" : article.regobs ? "pin-regobs" : `pin-${region}`,
+    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : reference.manual ? "pin-reviewed" : reference.indirect ? "pin-indirect" : article.traffic ? "pin-traffic" : article.regobs ? "pin-regobs" : `pin-${region}`,
       grouped ? 34 : 18, grouped ? count : "", 100);
     const header = grouped ? `<strong>${count} skredsaker i nærheten</strong>` : "";
     marker.bindPopup(`${header}<ul class="map-popup-list">${points.map(mediaPopup).join("")}</ul>`, {maxHeight:250});
@@ -1031,6 +1129,190 @@ function render(all=true){
   applyView(visible);
 }
 
+function reloadReviews(){
+  try {
+    reviewLog = readReviewLog(localStorage);
+  } catch {
+    reviewLog = [];
+  }
+  linkReviews = latestReviews(reviewLog,"link");
+  positionReviews = latestReviews(reviewLog,"position");
+}
+
+function reviewKind(record){
+  return record.regobs ? "regobs" : record.traffic ? "traffic" : "media";
+}
+
+function setOptions(element, choices){
+  element.replaceChildren(...choices.map(([value,label]) => new Option(label,value)));
+}
+
+function showReviewFields(){
+  const replacement = reviewAction.value === "replaced";
+  const coordinates = reviewAction.value === "corrected";
+  document.getElementById("review-replacement-label").hidden = !replacement;
+  document.getElementById("review-lat-label").hidden = !coordinates;
+  document.getElementById("review-lon-label").hidden = !coordinates;
+  reviewReplacement.required = replacement;
+  reviewLat.required = coordinates;
+  reviewLon.required = coordinates;
+  reviewError.hidden = true;
+}
+
+function reviewSource(article){
+  return {id:article.id, source:article.source, title:article.title, url:article.url,
+    published:article.published, original:originalReference(article)};
+}
+
+function openReview(article, link = null){
+  reviewContext = {article,link};
+  reviewForm.reset();
+  const contextLine = document.getElementById("review-position-context");
+  contextLine.hidden = Boolean(link);
+  document.getElementById("review-item").textContent = link
+    ? link.records.map(id => sourceRecords.get(id).title).join(" / ") : article.title;
+  if (link){
+    const alternatives = [...sourceRecords.values()].filter(candidate =>
+      !link.records.includes(candidate.id) && reviewKind(candidate) !== reviewKind(article)
+      && !hidden.has(candidate.source) && !(candidate.traffic && Date.parse(candidate.valid_to) <= Date.now())
+    );
+    const choices = [["approved","Godkjenn koblingen"],["rejected","Avvis koblingen"],["pending","Sett til vurdering"]];
+    if (alternatives.length) choices.push(["replaced","Bytt til en annen kildepost"]);
+    setOptions(reviewAction,choices);
+    setOptions(reviewReplacement,[["","Velg ny kildepost"],...alternatives.map(record => [record.id,`${record.source} · ${record.title}`])]);
+    const current = currentLinkReview(link);
+    if (current && (current.decision !== "replaced" || alternatives.length)){
+      reviewAction.value = current.decision;
+      reviewNote.value = current.reason;
+      if (current.decision === "replaced"){
+        reviewReplacement.value = current.replacement.find(id => id !== article.id);
+      }
+    }
+  } else {
+    const original = originalReference(article);
+    const reference = articleReference(article);
+    const choices = [["corrected","Korriger kartpunkt"]];
+    if (positionReviews.get(article.id)?.decision === "corrected") choices.push(["reset","Tilbakestill kartpunkt"]);
+    setOptions(reviewAction,choices);
+    contextLine.textContent = "Original kartreferanse: " + original.label + (original.coords ? ` (${original.coords.join(", ")})` : "");
+    if (reference.coords) [reviewLat.value,reviewLon.value] = reference.coords;
+  }
+  showReviewFields();
+  reviewDialog.showModal();
+}
+
+function displayReviewError(message){
+  reviewError.textContent = message;
+  reviewError.hidden = false;
+}
+
+reviewAction.onchange = showReviewFields;
+reviewForm.onsubmit = event => {
+  event.preventDefault();
+  const {article,link} = reviewContext;
+  const reason = reviewNote.value.trim();
+  const decision = reviewAction.value;
+  if (!reason){
+    displayReviewError("Skriv en begrunnelse før du lagrer.");
+    return;
+  }
+  const entry = {
+    id:crypto.randomUUID(), at:new Date().toISOString(), reason, decision,
+    kind:link ? "link" : "position", target:link?.id || article.id,
+    title:link ? link.records.map(id => sourceRecords.get(id).title).join(" / ") : article.title
+  };
+  if (link){
+    entry.basis = reviewBasis(link,link.records.map(id => sourceRecords.get(id)));
+    entry.proposal = link;
+    entry.sources = link.records.map(id => reviewSource(sourceRecords.get(id)));
+    if (decision === "replaced"){
+      const replacement = sourceRecords.get(reviewReplacement.value);
+      if (!replacement || link.records.includes(replacement.id) || reviewKind(article) === reviewKind(replacement)){
+        displayReviewError("Velg en annen kildepost fra en annen kildetype.");
+        return;
+      }
+      entry.replacement = [article.id,replacement.id];
+      entry.replacement_title = replacement.title;
+      entry.replacement_source = reviewSource(replacement);
+    }
+  } else {
+    entry.original = originalReference(article);
+    entry.basis = positionBasis(article,entry.original);
+    entry.sources = [reviewSource(article)];
+    entry.previous = articleReference(article);
+    if (decision === "corrected"){
+      const point = parsePosition(reviewLat.value,reviewLon.value);
+      if (!point){
+        displayReviewError("Oppgi et kartpunkt i Vestland med breddegrad 59,4–62,5 og lengdegrad 4–8,5.");
+        return;
+      }
+      entry.coordinates = point;
+    }
+  }
+
+  try {
+    writeReview(localStorage,entry);
+  } catch {
+    displayReviewError("Nettleseren kunne ikke lagre vurderingen. Opplysningene er fortsatt i skjemaet.");
+    return;
+  }
+  reloadReviews();
+  reviewDialog.close();
+  render(false);
+  const button = link
+    ? [...document.querySelectorAll("[data-review-link]")].find(item => item.dataset.reviewLink === link.id && item.dataset.reviewRecord === article.id)
+    : [...document.querySelectorAll("[data-review-position]")].find(item => item.dataset.reviewPosition === article.id);
+  if (button){
+    const details = button.closest("details");
+    if (details) details.open = true;
+    button.focus();
+  }
+  document.getElementById("review-status").textContent = decisionLabels[decision];
+};
+
+document.getElementById("list").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.reviewLink){
+    const article = sourceRecords.get(button.dataset.reviewRecord);
+    const link = proposalsById.get(button.dataset.reviewLink);
+    if (article && link) openReview(article,link);
+  } else if (button.dataset.reviewPosition){
+    const article = sourceRecords.get(button.dataset.reviewPosition);
+    if (article) openReview(article);
+  }
+});
+
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.onclick = () => document.getElementById(button.dataset.close).close();
+});
+document.getElementById("review-log-open").onclick = () => {
+  const history = document.getElementById("review-entries");
+  history.innerHTML = [...reviewLog].reverse().map(entry => {
+    const date = new Date(entry.at).toLocaleString("nb-NO",{timeZone});
+    const extra = entry.replacement_title ? `<br>Ny kildepost: ${esc(entry.replacement_title)}`
+      : entry.coordinates ? `<br>Kartpunkt: ${esc(entry.coordinates.join(", "))}` : "";
+    const original = entry.original?.coords ? `<br>Original kartreferanse: ${esc(entry.original.coords.join(", "))}` : "";
+    const sources = [...(entry.sources || []), ...(entry.replacement_source ? [entry.replacement_source] : [])].map(source => {
+      const url = linkUrl(source.url);
+      const label = esc(`${source.source} · ${source.title}`);
+      return url ? `<a href="${url}" rel="noopener">${label}</a>` : label;
+    }).join("<br>");
+    const evidence = entry.proposal ? `<br>${esc(reasonText(entry.proposal.reasons))} · regelversjon ${esc(entry.proposal.rule_version)}` : "";
+    const audit = sources || evidence ? `<details><summary>Kilder og grunnlag</summary>${sources}${evidence}</details>` : "";
+    return `<li><strong>${esc(decisionLabels[entry.decision] || entry.decision)}</strong> · ${esc(date)}
+      <br>${esc(entry.title)}<br>${esc(entry.reason)}${extra}${original}${audit}</li>`;
+  }).join("") || "<li>Ingen lokale vurderinger ennå.</li>";
+  document.getElementById("review-log").showModal();
+};
+
+window.addEventListener("storage", event => {
+  if (event.key && !event.key.startsWith(REVIEW_PREFIX)) return;
+  reloadReviews();
+  if (dataState === "ready") render(false);
+});
+reloadReviews();
+
 document.getElementById("changes-open").onclick = () => document.getElementById("changes").showModal();
 const themeSelect = document.getElementById("theme");
 themeSelect.value = theme;
@@ -1065,8 +1347,10 @@ fetch("data.json", {cache:"no-store"}).then(r => {
   ].sort((a,b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0))};
   sourceRecords = new Map(data.articles.map(article => [article.id,article]));
   linksByRecord = new Map();
+  proposalsById = new Map();
   for (const candidate of d.incident_proposals || []){
     if (candidate.status !== "proposed" || !candidate.records.every(id => sourceRecords.has(id))) continue;
+    proposalsById.set(candidate.id,candidate);
     for (const id of candidate.records){
       if (!linksByRecord.has(id)) linksByRecord.set(id,[]);
       linksByRecord.get(id).push(candidate);
