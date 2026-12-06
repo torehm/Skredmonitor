@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+import datex
 import regobs
 
 ROOT = Path(__file__).parent
@@ -376,6 +377,25 @@ def find_new(prev, articles):
     return new_articles
 
 
+def fetch_traffic(previous):
+    username = os.environ.get("DATEX_USERNAME")
+    password = os.environ.get("DATEX_PASSWORD")
+    if not username or not password:
+        return [], "disabled"
+    try:
+        xml = datex.get_snapshot(username, password)
+        def locate(coords):
+            return datex.find_municipality(lambda url: http_get(url, tries=1, timeout=4), coords)
+        messages = datex.parse_snapshot(xml, locate, dt.datetime.now(dt.timezone.utc))
+        for message in messages:
+            message["road_hit"] = regobs.road_impact(message["title"])
+        return messages, "ready"
+    except (OSError, ValueError, ET.ParseError) as error:
+        # Enkelte nettverksfeil kan inneholde forespørselsdetaljer.
+        print(f"DATEX feilet: {type(error).__name__}", file=sys.stderr)
+        return previous, "error"
+
+
 def main():
     prev = {}
     if DATA.exists():
@@ -400,9 +420,11 @@ def main():
         regobs_error = "Kunne ikke hente Regobs"
         registrations = prev.get("regobs", [])
         print(f"Regobs feilet: {error}", file=sys.stderr)
+    traffic, traffic_status = fetch_traffic(prev.get("traffic", []))
     new = {
-        "schema_version": 3, "articles": articles, "warnings": warnings, "warnings_error": warn_err,
+        "schema_version": 4, "articles": articles, "warnings": warnings, "warnings_error": warn_err,
         "regobs": registrations, "regobs_error": regobs_error,
+        "traffic": traffic, "traffic_source_status": traffic_status,
     }
     old_cmp = {k: prev.get(k) for k in new}
     if old_cmp == new:

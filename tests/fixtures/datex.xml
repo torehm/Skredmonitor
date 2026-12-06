@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<messageContainer xmlns="http://datex2.eu/schema/3/messageContainer"
+    xmlns:s="http://datex2.eu/schema/3/situation"
+    xmlns:l="http://datex2.eu/schema/3/locationReferencing"
+    xmlns:c="http://datex2.eu/schema/3/common"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <payload xsi:type="s:SituationPublication" lang="no" modelBaseVersion="3">
+    <s:situation id="test-situation-1">
+      <s:situationRecord id="test-line" version="3" xsi:type="s:EnvironmentalObstruction">
+        <s:situationRecordCreationTime>2026-12-06T08:00:00+01:00</s:situationRecordCreationTime>
+        <s:situationRecordVersionTime>2026-12-06T08:15:00+01:00</s:situationRecordVersionTime>
+        <s:validity><c:validityStatus>active</c:validityStatus><c:validityTimeSpecification>
+          <c:overallStartTime>2026-12-06T08:00:00+01:00</c:overallStartTime>
+          <c:overallEndTime>2026-12-09T13:00:00+01:00</c:overallEndTime>
+        </c:validityTimeSpecification></s:validity>
+        <s:generalPublicComment><s:comment><c:values>
+          <c:value lang="no">TEST: Steinsprang traff vegen på E16</c:value>
+          <c:value lang="en">English duplicate</c:value>
+        </c:values></s:comment></s:generalPublicComment>
+        <s:locationReference xsi:type="l:LinearLocation">
+          <l:supplementaryPositionalDescription><l:roadInformation><l:roadName>Voss – Vaksdal</l:roadName><l:roadNumber>E16</l:roadNumber></l:roadInformation></l:supplementaryPositionalDescription>
+          <l:gmlLineString srsDimension="2" srsName="urn:ogc:def:crs:EPSG::4326"><l:posList>60.629 6.420 60.618 6.365 60.603 6.310</l:posList></l:gmlLineString>
+        </s:locationReference>
+        <s:environmentalObstructionType>rockfalls</s:environmentalObstructionType>
+      </s:situationRecord>
+      <s:situationRecord id="test-line" version="2" xsi:type="s:EnvironmentalObstruction">
+        <s:situationRecordVersionTime>2026-12-06T07:15:00+01:00</s:situationRecordVersionTime>
+        <s:locationReference xsi:type="l:PointLocation"><l:coordinatesForDisplay><l:latitude>60.629</l:latitude><l:longitude>6.420</l:longitude></l:coordinatesForDisplay></s:locationReference>
+        <s:environmentalObstructionType>rockfalls</s:environmentalObstructionType>
+      </s:situationRecord>
+    </s:situation>
+    <s:situation id="test-situation-2">
+      <s:situationRecord id="test-risk" version="1" xsi:type="s:RoadOrCarriagewayOrLanesManagement">
+        <s:situationRecordCreationTime>2026-12-06T09:00:00+01:00</s:situationRecordCreationTime>
+        <s:validity><c:validityStatus>active</c:validityStatus><c:validityTimeSpecification>
+          <c:overallStartTime>2026-12-06T09:00:00+01:00</c:overallStartTime>
+        </c:validityTimeSpecification></s:validity>
+        <s:generalPublicComment><s:comment><c:values><c:value lang="nb">TEST: Fv 53 stengt på grunn av skredfare</c:value></c:values></s:comment></s:generalPublicComment>
+        <s:locationReference xsi:type="l:PointLocation"><l:coordinatesForDisplay><l:latitude>61.30</l:latitude><l:longitude>7.80</l:longitude></l:coordinatesForDisplay></s:locationReference>
+        <s:roadOrCarriagewayOrLaneManagementType>roadClosed</s:roadOrCarriagewayOrLaneManagementType>
+      </s:situationRecord>
+      <s:situationRecord id="test-expired" xsi:type="s:EnvironmentalObstruction">
+        <s:validity><c:validityTimeSpecification><c:overallEndTime>2026-12-06T02:00:00Z</c:overallEndTime></c:validityTimeSpecification></s:validity>
+        <s:environmentalObstructionType>avalanches</s:environmentalObstructionType>
+      </s:situationRecord>
+      <s:situationRecord id="test-outside" xsi:type="s:EnvironmentalObstruction">
+        <s:locationReference><l:coordinatesForDisplay><l:latitude>60.8</l:latitude><l:longitude>8.0</l:longitude></l:coordinatesForDisplay></s:locationReference>
+        <s:environmentalObstructionType>avalanches</s:environmentalObstructionType>
+      </s:situationRecord>
+      <s:situationRecord id="test-works" xsi:type="s:MaintenanceWorks">
+        <s:generalPublicComment><s:comment><c:values><c:value lang="no">Vegarbeid etter steinsprang</c:value></c:values></s:comment></s:generalPublicComment>
+      </s:situationRecord>
+      <s:situationRecord id="test-internal" xsi:type="s:EnvironmentalObstruction">
+        <s:confidentialityOverride>internalUse</s:confidentialityOverride>
+        <s:environmentalObstructionType>rockfalls</s:environmentalObstructionType>
+      </s:situationRecord>
+    </s:situation>
+  </payload>
+</messageContainer>

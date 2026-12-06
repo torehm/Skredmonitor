@@ -1,5 +1,11 @@
 # Endringslogg
 
+## v0.6.0 – til gjennomgang
+
+- Legger til skredrelaterte vegmeldinger fra Statens vegvesens DATEX II-tjeneste, med eget kartlag og kilde i listen.
+- Bevarer vegnummer, strekning, geometri og gyldighet når kilden oppgir dem.
+- Viser tydelig når DATEX-tilgang mangler eller kilden er utilgjengelig.
+
 ## v0.5.0 – til gjennomgang
 
 - Legger til Regobs-registreringer for Vestland med originalkilde, kreditering og eget kartlag.

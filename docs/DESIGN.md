@@ -30,3 +30,9 @@ Publiseringstidsfilteret har valgene siste 24 timer, 7 døgn, 21 døgn og hele h
 Skredtypevelgeren støtter flere samtidige valg, med handlingene «Velg alle» og «Fjern alle». Vegtreff kan vises samlet eller begrenses til «Traff veg», «Traff ikke veg» eller «Ukjent vegtreff». Begge valg lagres lokalt og virker sammen med område-, kilde- og tidsfilteret på listen og sakspunktene. NVE-varsler følger sin egen status og det valgte området.
 
 Regobs har egen kilde og eget kartlag. Listekort og kartdetaljer lenker til registreringen og viser det offentlige observatørnavnet når API-et oppgir det. Tidsfilteret bruker hendelsestid når den finnes, ellers observasjonstid. Mediesaker bruker publiseringstid.
+
+## v0.6.0
+
+Vegmeldinger har eget kartlag og kildevalg. Oppgitt strekning vises som blå linje med klikkbar melding. Punktmeldinger vises på oppgitte punkt. Kortet viser vegnummer, strekning, gyldighet og eventuell stengingsstatus. Tidsfilteret bruker meldingstid, med oppdateringstid og gyldighetsstart som reserver. Aktive NVE-varsler følger fortsatt sin egen gyldighet.
+
+Kildestatus vises ved manglende tilgang og ved innhentingsfeil. Ved feil kan sist kjente, fortsatt gyldige vegmeldinger vises. Trafikkoversikten hos Statens vegvesen er kilden for gjeldende trafikkstatus.

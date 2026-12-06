@@ -63,6 +63,7 @@ main.wrap{padding-block:22px 32px}
 .type-options label{display:inline-flex;gap:4px;align-items:center}
 .filters select{max-width:100%;min-height:36px}
 .regobs-credit{display:inline-flex;align-items:center;gap:5px}
+.pin-traffic{background:#235596}
 .pin-regobs{background:#8c4c1d}
 .control-label{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-bottom:5px}
 .segment{display:flex;flex-wrap:wrap;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
@@ -232,6 +233,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
       <option value="no">Traff ikke veg</option>
       <option value="unknown">Ukjent vegtreff</option>
     </select>
+    <p id="traffic-source" class="panel-meta" role="status" hidden></p>
     <div id="regobs-source" class="panel-meta" hidden>
       <a class="regobs-credit" href="https://www.regobs.no/"><img src="regobs.ico" width="16" height="16" alt="">Regobs.no</a>
       <span id="regobs-status" role="status"></span>
@@ -259,6 +261,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
       <div class="map-tools" id="map-tools">
         <div class="map-layers" role="group" aria-label="Kartlag">
           <label><input type="checkbox" id="layer-media" checked> Mediesaker</label>
+          <label id="traffic-toggle" hidden><input type="checkbox" id="layer-traffic" checked> Vegmeldinger</label>
           <label id="regobs-toggle" hidden><input type="checkbox" id="layer-regobs" checked> Regobs</label>
           <label><input type="checkbox" id="layer-warnings" checked> Aktive NVE-varsler</label>
         </div>
@@ -272,6 +275,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
             <span><i style="background:var(--sf)"></i>Sogn og Fjordane</span>
             <span><i style="background:var(--ho)"></i>Hordaland</span>
             <span><i style="background:var(--geo-other)"></i>Flere eller ukjent region</span>
+            <span id="traffic-legend" hidden><i style="background:#235596"></i>Vegmelding</span>
             <span id="regobs-legend" hidden><i style="background:#8c4c1d"></i>Regobs</span>
             <span><i style="background:#244f4a"></i>Antall i gruppe</span>
           </div>
@@ -299,7 +303,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 
   <footer>
     <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
-    <button type="button" id="changes-open" class="text-button">v0.5.0 · Endringslogg</button>
+    <button type="button" id="changes-open" class="text-button">v0.6.0 · Endringslogg</button>
   </footer>
 </main>
 <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"></dialog>
@@ -308,6 +312,8 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <h2 id="changes-title">Endringslogg</h2>
     <form method="dialog"><button type="submit">Lukk</button></form>
   </div>
+  <h3>v0.6.0</h3>
+  <p>Skredrelaterte vegmeldinger fra Statens vegvesen med vegstrekning og meldingsgyldighet.</p>
   <h3>v0.5.0</h3>
   <p>Regobs-registreringer og filtre for skredtype og vegtreff.</p>
   <h3>v0.4.0</h3>
@@ -451,6 +457,12 @@ function placeCoordinates(place){
 }
 
 function articleReference(article){
+  if (article.traffic){
+    const line = article.lines?.[0];
+    if (line?.length) return {coords:line[Math.floor(line.length/2)], label:"Meldt vegstrekning"};
+    if (article.position) return {coords:article.position, label:"Punkt for vegmelding"};
+    return {label:"Kartposisjon ukjent"};
+  }
   if (article.regobs){
     for (const [coords, label] of [[article.stop, "Registrert stoppunkt"], [article.start, "Registrert løsnepunkt"]]){
       if (coords && coords[0] >= 59.4 && coords[0] <= 62.5 && coords[1] >= 4 && coords[1] <= 8.5){
@@ -651,6 +663,7 @@ function filteredArticles(now = Date.now()){
   const hours = Number(periodSelect.value);
   const cutoff = now - hours * 3600000;
   return data.articles.filter(article => {
+    if (article.traffic && Date.parse(article.valid_to) <= now) return false;
     if (hidden.has(article.source) || !slideTypes(article).some(type => selectedTypes.has(type))) return false;
     if (roadFilter.value !== "all" && roadFilter.value !== roadCategory(article)) return false;
     if (periodSelect.value === "all") return true;
@@ -682,13 +695,14 @@ function renderList(items){
     const isNew = lastVisit && new Date(a.first_seen).getTime() > lastVisit;
     const place = a.places?.join(", ") || "Sted ukjent";
     const reference = articleReference(a);
-    const precision = reference.coords && !a.regobs ? "Omtrentlig kartpunkt" : reference.label;
+    const precision = reference.coords && !a.regobs && !a.traffic ? "Omtrentlig kartpunkt" : reference.label;
     const type = slideTypes(a).join(" / ");
     const regions = tab === "alle" ? TABS.slice(1).filter(([id]) => a.regions.includes(id)).map(([, label]) => label) : [];
     const url = linkUrl(a.url);
     const headline = url ? `<a class="t" href="${url}" rel="noopener">${esc(a.title)}</a>` : `<strong>${esc(a.title)}</strong>`;
-    const timeLabel = a.regobs ? (a.event_time ? "Hendelsestid" : "Observert") : "Publisert";
+    const timeLabel = a.traffic ? (a.created ? "Meldt" : a.version_time ? "Oppdatert" : "Gyldig fra") : a.regobs ? (a.event_time ? "Hendelsestid" : "Observert") : "Publisert";
     const publication = known ? `${timeLabel} <time datetime="${esc(a.published)}">${fmtTime(a.published)}</time>` : "Tidspunkt ukjent";
+    const roadDetails = a.traffic ? trafficDetails(a) : "";
     const also = (a.also || []).filter(o => !hidden.has(o.source)).flatMap(o => {
       const link = linkUrl(o.url);
       return link ? [`<a href="${link}" rel="noopener">${esc(o.source)}</a>`] : [];
@@ -697,7 +711,7 @@ function renderList(items){
       ${isNew ? '<span class="badge">Ny</span>' : ""}
       <span class="geo-note">${esc(precision)}</span></div>${headline}
       <div class="meta">${esc(a.source)}${a.observer ? ` · ${esc(a.observer)}` : ""} · ${roadLabel(a)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · ${publication}
-      ${also ? ` · også: ${also}` : ""}</div></li>`;
+      ${also ? ` · også: ${also}` : ""}</div>${roadDetails}</li>`;
   }
   el.innerHTML = html + "</ul>";
 }
@@ -706,6 +720,7 @@ const mapPanel = document.getElementById("mapview");
 const mapDialog = document.getElementById("map-dialog");
 const fullscreenButton = document.getElementById("map-fullscreen");
 const mediaControl = document.getElementById("layer-media");
+const trafficControl = document.getElementById("layer-traffic");
 const regobsControl = document.getElementById("layer-regobs");
 const warningControl = document.getElementById("layer-warnings");
 const defaultCenter = [61, 6.2];
@@ -781,11 +796,15 @@ function syncMapLayers(){
   mediaLayer.addTo(map);
   renderMediaLayer();
   const hasRegobs = Array.isArray(data.regobs);
+  const hasTraffic = data.traffic_source_status === "ready"
+    || (data.traffic_source_status === "error" && data.traffic?.length > 0);
+  document.getElementById("traffic-toggle").hidden = !hasTraffic;
+  document.getElementById("traffic-legend").hidden = !hasTraffic || !trafficControl.checked;
   document.getElementById("regobs-toggle").hidden = !hasRegobs;
   document.getElementById("regobs-legend").hidden = !hasRegobs || !regobsControl.checked;
-  document.getElementById("media-legend").hidden = !mediaControl.checked && (!hasRegobs || !regobsControl.checked);
+  document.getElementById("media-legend").hidden = !mediaControl.checked && (!hasRegobs || !regobsControl.checked) && (!hasTraffic || !trafficControl.checked);
   document.getElementById("warning-legend").hidden = !warningControl.checked;
-  document.getElementById("map-count").textContent = !mediaControl.checked && (!hasRegobs || !regobsControl.checked)
+  document.getElementById("map-count").textContent = !mediaControl.checked && (!hasRegobs || !regobsControl.checked) && (!hasTraffic || !trafficControl.checked)
     ? "Sakslagene er skjult" : mediaCount;
   document.getElementById("warning-coverage").hidden = !warningControl.checked || !unmappedWarnings;
 }
@@ -794,9 +813,10 @@ const savedLayers = store.get("mapLayers", {});
 mediaControl.checked = savedLayers?.media !== false;
 warningControl.checked = savedLayers?.warnings !== false;
 regobsControl.checked = savedLayers?.regobs !== false;
-for (const control of [mediaControl, regobsControl, warningControl]){
+trafficControl.checked = savedLayers?.traffic !== false;
+for (const control of [mediaControl, regobsControl, trafficControl, warningControl]){
   control.onchange = () => {
-    store.set("mapLayers", {media:mediaControl.checked, regobs:regobsControl.checked, warnings:warningControl.checked});
+    store.set("mapLayers", {media:mediaControl.checked, regobs:regobsControl.checked, traffic:trafficControl.checked, warnings:warningControl.checked});
     syncMapLayers();
   };
 }
@@ -820,18 +840,39 @@ function mapMarker(coords, label, style, size, text = "", zIndexOffset = 0){
   return marker;
 }
 
+function trafficDetails(article){
+  const road = [...(article.road_numbers || []), article.road_name].filter(Boolean).join(" · ");
+  const start = Date.parse(article.valid_from);
+  const scheduled = Number.isFinite(start) && start > Date.now();
+  const validity = fmtValid(article);
+  const impacts = {roadClosed:"Stengt veg", carriagewayClosures:"Kjørebane stengt",
+    laneClosures:"Stengt kjørefelt", singleAlternateLineTraffic:"Vekselvis trafikk"};
+  const impact = Object.hasOwn(impacts,article.traffic_status) ? impacts[article.traffic_status] : null;
+  const status = scheduled ? "Planlagt" : "Vegmelding";
+  const end = article.valid_to ? "" : " · uten oppgitt sluttid";
+  return `<p class="meta">${esc([road, status, impact, validity].filter(Boolean).join(" · "))}${end}</p>`;
+}
+
 function mediaPopup({article, reference}){
   const url = linkUrl(article.url);
   return `<li><span class="popup-t">${esc(article.title)}</span>
     <span class="popup-m">${esc(article.source)}${article.observer ? ` · ${esc(article.observer)}` : ""} · ${esc(reference.label)} · ${roadLabel(article)}</span>
-    ${url ? `<a href="${url}" rel="noopener" target="_blank">Les saken</a>` : ""}</li>`;
+    ${article.traffic ? trafficDetails(article) : ""}
+    ${url ? `<a href="${url}" rel="noopener" target="_blank">${article.traffic ? "Se trafikkmeldinger hos Vegvesenet" : "Les saken"}</a>` : ""}</li>`;
 }
 
 function renderMediaLayer(){
   mediaLayer.clearLayers();
   const clusters = [];
   for (const point of mediaPoints){
-    if (point.article.regobs ? !regobsControl.checked : !mediaControl.checked) continue;
+    if (point.article.traffic){
+      if (!trafficControl.checked) continue;
+      for (const line of point.article.lines || []){
+        L.polyline(line, {color:"#235596", weight:5, opacity:0.85}).bindPopup(
+          `<ul class="map-popup-list">${mediaPopup(point)}</ul>`
+        ).addTo(mediaLayer);
+      }
+    } else if (point.article.regobs ? !regobsControl.checked : !mediaControl.checked) continue;
     const pixel = map.project(point.reference.coords);
     const cluster = clusters.find(group => group.pixel.distanceTo(pixel) <= 34);
     if (cluster) cluster.points.push(point);
@@ -844,7 +885,7 @@ function renderMediaLayer(){
     const region = article.regions.includes("sf") && !article.regions.includes("ho") ? "sf"
       : article.regions.includes("ho") && !article.regions.includes("sf") ? "ho" : "other";
     const label = grouped ? `${count} skredsaker i kartgruppen` : `${article.title} · ${reference.label}`;
-    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : article.regobs ? "pin-regobs" : `pin-${region}`,
+    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : article.traffic ? "pin-traffic" : article.regobs ? "pin-regobs" : `pin-${region}`,
       grouped ? 34 : 18, grouped ? count : "", 100);
     const header = grouped ? `<strong>${count} skredsaker i nærheten</strong>` : "";
     marker.bindPopup(`${header}<ul class="map-popup-list">${points.map(mediaPopup).join("")}</ul>`, {maxHeight:250});
@@ -898,7 +939,7 @@ function renderMap(items){
   });
   mediaCount = `${mediaPoints.length} av ${items.length} ${items.length === 1 ? "sak har kartposisjon" : "saker har kartposisjon"}`;
   const bounds = [
-    ...mediaPoints.map(point => point.reference.coords),
+    ...mediaPoints.flatMap(point => [point.reference.coords, ...(point.article.lines || []).flat()]),
     ...Array.from(warningPoints.values(), point => point.coords)
   ];
   const signature = JSON.stringify(bounds);
@@ -953,8 +994,13 @@ fetch("data.json", {cache:"no-store"}).then(r => {
 }).then(d => {
   if (!Array.isArray(d?.articles) || (d.warnings != null && !Array.isArray(d.warnings))) throw new Error("Ugyldig dataformat");
   const registrations = Array.isArray(d.regobs) ? d.regobs : [];
+  const traffic = Array.isArray(d.traffic) ? d.traffic : [];
   data = {...d, articles:[
     ...d.articles,
+    ...traffic.map(message => ({
+      ...message, traffic:true, published:message.created || message.version_time || message.valid_from,
+      places:[message.municipality].filter(Boolean)
+    })),
     ...registrations.map(event => ({
       ...event, regobs:true, published:event.event_time || event.observed,
       places:[event.municipality].filter(Boolean)
@@ -965,6 +1011,11 @@ fetch("data.json", {cache:"no-store"}).then(r => {
   sourceStatus.textContent = d.regobs_error
     ? " · utilgjengelig. Viser eventuelle sist kjente registreringer."
     : ` · ${registrations.length} registreringer`;
+  const trafficSource = document.getElementById("traffic-source");
+  trafficSource.hidden = !d.traffic_source_status;
+  if (d.traffic_source_status === "disabled") trafficSource.textContent = "Vegmeldinger avventer DATEX-tilgang.";
+  else if (d.traffic_source_status === "error") trafficSource.textContent = "Vegvesenets kilde er utilgjengelig. Eventuelle meldinger er sist kjente.";
+  else if (d.traffic_source_status === "ready") trafficSource.textContent = "Vegmeldinger fra Statens vegvesen.";
   dataState = "ready";
   const t = d.updated ? new Date(d.updated).toLocaleString("nb-NO",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone}) : "";
   document.getElementById("updated").textContent = t ? `Data sist endret ${t}` : "Oppdateringstid ukjent";
