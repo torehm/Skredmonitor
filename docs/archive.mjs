@@ -1,5 +1,10 @@
 const sourceLabels = {media:"Medier", regobs:"Regobs", traffic:"Vegmeldinger"};
 
+export function useIndirectMediaPoint(original, indirect){
+  return validPoint(indirect?.coordinates)
+    && (!validPoint(original.coords) || indirect.source_record_id?.startsWith("regobs-"));
+}
+
 export function archiveRows(entries, originalReference, slideTypes, dayKey){
   return entries.map(entry => {
     const category = entry.category;
@@ -15,14 +20,14 @@ export function archiveRows(entries, originalReference, slideTypes, dayKey){
     if (lines.length){
       quality = "vegstrekning";
       basis = article.source;
+    } else if (category === "media" && useIndirectMediaPoint(reference,entry.indirect)){
+      point = entry.indirect.coordinates;
+      quality = "indirekte forslag";
+      basis = entry.indirect.source_record_id;
     } else if (validPoint(article.traffic ? article.position : reference.coords)){
       point = article.traffic ? article.position : reference.coords;
       quality = article.traffic ? "meldingspunkt" : article.regobs ? "registrert" : "omtrentlig";
       basis = article.traffic ? "Punkt for vegmelding" : reference.label;
-    } else if (category === "media" && validPoint(entry.indirect?.coordinates)){
-      point = entry.indirect.coordinates;
-      quality = "indirekte forslag";
-      basis = entry.indirect.source_record_id;
     }
     return {
       id:article.id, category, kind:sourceLabels[category] || category,

@@ -77,7 +77,7 @@ Regel 1 vurderer bare poster fra ulike kildetyper. Kjente, motstridende vegnumre
 
 Et forslag krever en lokal forankring, minst åtte poeng og at begge poster er hverandres beste kandidat for det aktuelle kildeparet. Forskjellen til nest beste kandidat må være minst to poeng. Poengsummen er et regelresultat uten statistisk tolkning.
 
-`indirect_positions` kan inneholde et forslag per mediesak med `kind`, `coordinates`, `source_record_id` og `proposal_id`. Ved flere egnede punktkilder foretrekkes Regobs. Avvik over to kilometer mellom to kildepunkter, eller over fem kilometer fra punkt til tilknyttet vegstrekning, stanser utledning. Observatørposisjoner og midtpunkt på vegstrekningen kan ikke gi et indirekte skredpunkt. Frontend bruker utledet kartpunkt kun når medieoppslaget mangler en brukbar egen stedsreferanse, og merker det som et forslag.
+`indirect_positions` kan inneholde et forslag per mediesak med `kind`, `coordinates`, `source_record_id` og `proposal_id`. Ved flere egnede punktkilder foretrekkes Regobs. Avvik over to kilometer mellom to kildepunkter, eller over fem kilometer fra punkt til tilknyttet vegstrekning, stanser utledning. Observatørposisjoner og midtpunkt på vegstrekningen kan ikke gi et indirekte skredpunkt. Et registrert løsne- eller stoppunkt fra Regobs prioriteres foran en omtrentlig mediereferanse i kart og eksport når koblingsreglene har gitt et entydig forslag. Andre utledede punkt brukes når mediet mangler kartreferanse. Mediepunktet merkes som indirekte, mens den opprinnelige stedsreferansen beholdes. Lokalt avviste koblinger brukes ikke på situasjonskartet.
 
 ## Lokal vurderingslogg fra v0.8.0
 

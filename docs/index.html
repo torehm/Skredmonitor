@@ -426,7 +426,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script type="module">
 import {REVIEW_PREFIX, readReviewLog, writeReview, latestReviews, reviewBasis, positionBasis, parsePosition} from "./review.mjs";
-import {archiveRows,selectRows,counts,toCsv,toGeoJson} from "./archive.mjs";
+import {archiveRows,selectRows,counts,toCsv,toGeoJson,useIndirectMediaPoint} from "./archive.mjs";
 
 const TABS = [["alle","Hele Vestland"],["sf","Sogn og Fjordane"],["ho","Hordaland"]];
 const LEVEL = {2:["Gult nivå","l2"],3:["Oransje nivå","l3"],4:["Rødt nivå","l4"]};
@@ -605,12 +605,12 @@ function otherRecord(link, id){
 
 function automaticReference(article){
   const original = originalReference(article);
-  if (original.coords || article.regobs || article.traffic) return original;
+  if (article.regobs || article.traffic) return original;
   const position = data.indirect_positions?.[article.id];
   const link = linksByRecord.get(article.id)?.find(candidate => candidate.id === position?.proposal_id);
   const evaluation = link && currentLinkReview(link);
   const source = link && !["rejected","replaced"].includes(evaluation?.decision) && otherRecord(link, article.id);
-  if (!source || !Array.isArray(position.coordinates)) return original;
+  if (!source || source.id !== position.source_record_id || !useIndirectMediaPoint(original,position)) return original;
   return {coords:position.coordinates, label:`Indirekte posisjon · ${evaluation?.decision === "approved" ? "kobling godkjent lokalt" : "forslag"} fra ${source.source}`, indirect:true, fromRegobs:source.regobs};
 }
 

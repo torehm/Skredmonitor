@@ -37,3 +37,17 @@ test("GeoJSON skiller vegstrekning fra punkt og bruker lengdegrad først", () =>
   assert.deepEqual(lines.features.map(feature => feature.id),["v"]);
   assert.deepEqual(lines.features[0].geometry,{type:"MultiLineString",coordinates:[[[6,61],[6.2,61.1]]]});
 });
+
+test("Regobs kan erstatte omtrentlig mediepunkt, mens vegmeldinger ikke gjør det", () => {
+  const indirect = {coordinates:[61.9264519976,5.543330052],source_record_id:"regobs-471412"};
+  const original = {coords:[61.9087,6],label:"Omtrentlig · Stad"};
+  const article = {id:"stad",title:"Ras i tunnel på riksvei 15 i Stad kommune"};
+  const [regobs,traffic] = archiveRows([
+    {category:"media",record:article,indirect},
+    {category:"media",record:{...article,id:"veg"},indirect:{...indirect,source_record_id:"datex-15"}}
+  ], () => original, () => ["Ukjent skredtype"], () => "");
+  assert.deepEqual(regobs.point,indirect.coordinates);
+  assert.equal(regobs.quality,"indirekte forslag");
+  assert.deepEqual(traffic.point,original.coords);
+  assert.deepEqual(original.coords,[61.9087,6]);
+});

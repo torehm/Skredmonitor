@@ -8,7 +8,7 @@ Utviklingsgren `dev/v1.0.0` bygger på [v0.9.0](https://github.com/torehm/Skredm
 - Fullstendig medieutfall blokkerer ikke lenger NVE, Regobs eller DATEX. Mediene beholdes med feilmelding, og det går ingen nye medievarsler for den mislykkede innhentingen. Kartfeil får egen status.
 - 31 Python-tester og sju Node-tester bestod lokalt. Chromium bestod ved 320, 390, 768 og 1440 piksler med kildeposter, filtre, lokal vurdering, kart og tre nedlastinger. Feil i Leaflet, manglende mediekilde, ugyldig koblingspost og eldre datasnapshot ble også kontrollert.
 - GDAL åpnet 15 CSV-poster, ni punkt og én multilinje i de eksporterte filene. ArcGIS Pro ble ikke kjørt i testmiljøet.
-- Offentlige lesesøk ga to RSS-treff hos Google Nyheter, 73 Regobs-registreringer for 21 døgn og et gyldig NVE-svar med null varsler på nivå 2 eller høyere. DATEX svarte HTTP 401 uten konto. DATEX utsettes til en senere utgivelse. Kontroll av reelle koblinger mellom medier og Regobs gjenstår.
+- Offentlige lesesøk ga to RSS-treff hos Google Nyheter, 73 Regobs-registreringer for 21 døgn og et gyldig NVE-svar med null varsler på nivå 2 eller høyere. DATEX svarte HTTP 401 uten konto. DATEX utsettes til en senere utgivelse. En kontroll med 39 mediesaker og 73 Regobs-registreringer ga ett bekreftet forslag for Vindfylletunnelen. Retest i nettleseren bekreftet at Regobs-punktet prioriteres foran omtrentlig stedsreferanse for Stad, og at lokal avvisning gjenoppretter denne referansen. Utvalget gir begrenset grunnlag for å vurdere samlet treffsikkerhet.
 - Privat forhåndsvisning på `/v1.0.0/` er bygget fra lokale fixture-svar. Produksjonen krever egen godkjenning.
 
 
