@@ -55,6 +55,7 @@ h1{font-size:clamp(1.3rem,2.3vw,1.85rem);font-weight:800;letter-spacing:-.04em;l
 @media (max-width:700px){#updated{flex-basis:100%}}
 main.wrap{padding-block:22px 32px}
 .toolbar{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.period-select{min-height:46px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:.85rem;font-weight:700}
 .control-label{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-bottom:5px}
 .segment{display:flex;flex-wrap:wrap;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
 .segment button{min-height:36px;border:0;border-radius:6px;background:transparent;color:var(--ink);padding:6px 11px;font-size:.85rem;font-weight:700}
@@ -167,6 +168,15 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
       <div class="segment tabs" role="group" aria-labelledby="tab-label" id="tabs"></div>
     </div>
     <div>
+      <label class="control-label" for="period">Publiseringstid for mediesaker</label>
+      <select id="period" class="period-select">
+        <option value="all">Hele historikken</option>
+        <option value="24">Siste 24 timer</option>
+        <option value="168">Siste 7 døgn</option>
+        <option value="504">Siste 21 døgn</option>
+      </select>
+    </div>
+    <div>
       <span class="control-label" id="view-label">Visning</span>
       <div class="segment" role="group" aria-labelledby="view-label" id="viewtoggle">
         <button type="button" id="both-button" data-view="begge">Kart og liste</button>
@@ -221,7 +231,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 
   <footer>
     <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
-    <button type="button" id="changes-open" class="text-button">v0.2.0 · Endringslogg</button>
+    <button type="button" id="changes-open" class="text-button">v0.3.0 · Endringslogg</button>
   </footer>
 </main>
 <dialog id="changes" class="dialog" aria-labelledby="changes-title">
@@ -229,6 +239,8 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <h2 id="changes-title">Endringslogg</h2>
     <form method="dialog"><button type="submit">Lukk</button></form>
   </div>
+  <h3>v0.3.0</h3>
+  <p>Tidsfilter for mediesaker og færre duplikater ved endrede overskrifter.</p>
   <h3>v0.2.0</h3>
   <p>Responsivt dashbord med kart og liste, temavalg, nye mediekort og tydeligere NVE-status.</p>
   <h3>v0.1.0</h3>
@@ -281,6 +293,9 @@ const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 let tab = store.get("tab","alle");
 let view = store.get("view","begge");
 let theme = store.get("theme","auto");
+const periodSelect = document.getElementById("period");
+periodSelect.value = store.get("period","all");
+if (!periodSelect.value) periodSelect.value = "all";
 let dataState = "loading";
 let hidden = new Set(store.get("hidden",[]));
 const lastVisit = store.get("lastVisit", 0);
@@ -321,7 +336,7 @@ function applyTheme(){
   document.documentElement.dataset.theme = theme === "auto" ? (systemTheme.matches ? "dark" : "light") : theme;
 }
 
-function renderTabs(){
+function renderTabs(articles){
   const el = document.getElementById("tabs");
   if (!el.children.length){
     for (const [id,label] of TABS){
@@ -338,7 +353,7 @@ function renderTabs(){
   }
   for (const button of el.children){
     const id = button.dataset.tab;
-    const n = data.articles.filter(a => !hidden.has(a.source) && (id === "alle" || a.regions.includes(id))).length;
+    const n = articles.filter(a => id === "alle" || a.regions.includes(id)).length;
     button.setAttribute("aria-pressed", id === tab);
     button.lastElementChild.textContent = n;
   }
@@ -422,25 +437,39 @@ function linkUrl(value){
   return "";
 }
 
-function visibleArticles(){
-  return data.articles.filter(a => !hidden.has(a.source) && inTab(a.regions));
+function knownPublication(article){
+  return !article.publication_estimated && Number.isFinite(Date.parse(article.published));
 }
 
-function renderList(){
+function filteredArticles(now = Date.now()){
+  const hours = Number(periodSelect.value);
+  const cutoff = now - hours * 3600000;
+  return data.articles.filter(article => {
+    if (hidden.has(article.source)) return false;
+    if (periodSelect.value === "all") return true;
+    const published = Date.parse(article.published);
+    return knownPublication(article) && published >= cutoff && published <= now;
+  });
+}
+
+function renderList(items){
   const el = document.getElementById("list");
-  const items = visibleArticles();
   document.getElementById("list-count").textContent = `${items.length} ${items.length === 1 ? "sak" : "saker"}`;
   if (!items.length){
-    const message = dataState === "error" ? "Mediesakene kunne ikke lastes." : "Ingen mediesaker for dette utvalget.";
+    const message = dataState === "error" ? "Mediesakene kunne ikke lastes."
+      : periodSelect.value === "all" ? "Ingen mediesaker for dette utvalget."
+      : "Ingen mediesaker i dette tidsrommet. Velg hele historikken for å se oppslag med ukjent publiseringstid.";
     el.innerHTML = `<p class="empty">${message}</p>`;
     return;
   }
   let html = "", cur = "";
-  for (const a of items){
-    const k = dayKey(a.published);
+  const ordered = [...items.filter(knownPublication), ...items.filter(a => !knownPublication(a))];
+  for (const a of ordered){
+    const known = knownPublication(a);
+    const k = known ? dayKey(a.published) : "unknown";
     if (k !== cur){
       if (cur) html += "</ul>";
-      html += `<h3 class="day">${esc(dayLabel(a.published))}</h3><ul>`;
+      html += `<h3 class="day">${known ? esc(dayLabel(a.published)) : "Ukjent publiseringsdato"}</h3><ul>`;
       cur = k;
     }
     const isNew = lastVisit && new Date(a.first_seen).getTime() > lastVisit;
@@ -450,13 +479,14 @@ function renderList(){
     const regions = tab === "alle" ? TABS.slice(1).filter(([id]) => a.regions.includes(id)).map(([, label]) => label) : [];
     const url = linkUrl(a.url);
     const headline = url ? `<a class="t" href="${url}" rel="noopener">${esc(a.title)}</a>` : `<strong>${esc(a.title)}</strong>`;
+    const publication = known ? `Publisert <time datetime="${esc(a.published)}">${fmtTime(a.published)}</time>` : "Publiseringstid ukjent";
     const also = (a.also || []).filter(o => !hidden.has(o.source)).flatMap(o => {
       const link = linkUrl(o.url);
       return link ? [`<a href="${link}" rel="noopener">${esc(o.source)}</a>`] : [];
     }).join(", ");
     html += `<li class="item"><div class="place-label">${esc(place)} <span class="type">${type}</span>
       ${isNew ? '<span class="badge">Ny</span>' : ""}</div>${headline}
-      <div class="meta">${esc(a.source)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · Publisert <time datetime="${esc(a.published)}">${fmtTime(a.published)}</time>
+      <div class="meta">${esc(a.source)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · ${publication}
       ${also ? ` · også: ${also}` : ""}</div></li>`;
   }
   el.innerHTML = html + "</ul>";
@@ -473,7 +503,7 @@ function ensureMap(){
 
 function warnColor(level){ return level >= 4 ? "#D6322B" : level >= 3 ? "#F28A1B" : "#F5C400"; }
 
-function renderMap(){
+function renderMap(items){
   if (typeof L === "undefined"){
     document.getElementById("map").hidden = true;
     document.getElementById("map-error").hidden = false;
@@ -501,7 +531,7 @@ function renderMap(){
   });
 
   let mediaPoints = 0;
-  visibleArticles().forEach(a => {
+  items.forEach(a => {
     const place = (a.places || [])[0];
     const base = place && Object.hasOwn(COORDS,place) && COORDS[place];
     if (!base) return;
@@ -525,7 +555,7 @@ function renderMap(){
   else map.setView([61.0,6.2], 7);
 }
 
-function applyView(){
+function applyView(items = filteredArticles().filter(a => inTab(a.regions))){
   const visibleView = view === "begge" && !wide.matches ? "liste" : view;
   document.getElementById("dashboard").dataset.view = visibleView;
   document.getElementById("listview").hidden = visibleView === "kart";
@@ -533,15 +563,17 @@ function applyView(){
   document.querySelectorAll("#viewtoggle button").forEach(button => {
     button.setAttribute("aria-pressed", button.dataset.view === visibleView);
   });
-  if (visibleView !== "liste" && dataState !== "loading") renderMap();
+  if (visibleView !== "liste" && dataState !== "loading") renderMap(items);
 }
 
 function render(all=true){
-  renderTabs();
+  const articles = filteredArticles();
+  const visible = articles.filter(a => inTab(a.regions));
+  renderTabs(articles);
   renderWarnings();
-  renderList();
+  renderList(visible);
   if (all) renderSources();
-  applyView();
+  applyView(visible);
 }
 
 document.getElementById("changes-open").onclick = () => document.getElementById("changes").showModal();
@@ -553,8 +585,9 @@ applyTheme();
 document.querySelectorAll("#viewtoggle button").forEach(button => {
   button.onclick = () => { view = button.dataset.view; store.set("view",view); applyView(); };
 });
-wide.addEventListener("change", applyView);
-renderTabs();
+periodSelect.onchange = () => { store.set("period",periodSelect.value); render(false); };
+wide.addEventListener("change", () => applyView());
+renderTabs([]);
 applyView();
 
 fetch("data.json", {cache:"no-store"}).then(r => {

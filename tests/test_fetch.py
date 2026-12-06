@@ -59,22 +59,84 @@ class FetchTests(unittest.TestCase):
         rows = fetch.parse_feed(xml, "Testavis")
         self.assertIn("FÃ¸rde", rows[0]["title"])
 
-    def test_filtrering_og_sammenslaaing_av_like_titler(self):
+    def test_filtrering_beholder_ulike_lenker_med_lik_tittel(self):
         articles = fetch.collect_articles([])
-        self.assertEqual(len(articles), 3)
-        earliest = articles[-1]
-        self.assertEqual(earliest["places"], ["Førde"])
-        self.assertEqual(earliest["regions"], ["sf"])
-        self.assertEqual(earliest["also"], [
-            {"source": "Eksempelavis", "url": "https://example.invalid/forde-andre-kilde"}
-        ])
+        self.assertEqual(len(articles), 4)
+        matches = [a for a in articles if a["title"].startswith("Steinsprang stengjer")]
+        self.assertEqual(len(matches), 3)
+        self.assertEqual({a["source"] for a in matches}, {"Testavis", "Eksempelavis"})
+        self.assertTrue(all(a["places"] == ["Førde"] and a["regions"] == ["sf"] for a in matches))
         self.assertEqual(fetch.detect_regions("Steinsprang mellom Førde og Voss", "annet"), {"sf", "ho"})
 
-    @unittest.expectedFailure
-    def test_endrede_titler_paa_samme_url_bor_telle_som_en_sak(self):
+    def test_endrede_titler_paa_samme_url_bevarer_begge_observasjoner(self):
         articles = fetch.collect_articles([])
-        urls = [article["url"] for article in articles]
-        self.assertEqual(len(urls), len(set(urls)))
+        matching = [a for a in articles if a["url"] == "https://example.invalid/forde"]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual([item["title"] for item in matching[0]["observations"]], [
+            "Steinsprang stengjer vegen i Førde – køyr forsiktig",
+            "Vegen i Førde er open etter steinsprang",
+        ])
+        self.assertEqual(matching[0]["published"], "2026-12-05T08:00:00+00:00")
+        self.assertEqual(fetch.collect_articles(articles), articles)
+
+    def test_google_lenke_uten_visningsparameter_har_samme_nokkel(self):
+        url = "https://news.google.com/rss/articles/ABC-123"
+        self.assertEqual(fetch.article_key(url + "?oc=5"), fetch.article_key(url))
+        self.assertNotEqual(fetch.article_key(url + "?id=1"), fetch.article_key(url + "?id=2"))
+        original = "https://example.invalid/forde"
+        self.assertNotEqual(fetch.article_key(original + "?id=1"), fetch.article_key(original + "?id=2"))
+
+    def test_migrering_bevarer_id_eldste_observasjon_og_varslingshistorikk(self):
+        url = "https://example.invalid/forde"
+        old = {
+            "id": "legacy", "title": "Steinsprang i Førde", "url": url, "source": "Testavis",
+            "published": "2026-12-05T08:00:00+00:00", "first_seen": "2026-12-05T08:20:00+00:00",
+            "regions": ["sf"], "places": ["Førde"], "also": [
+                {"source": "Eksempelavis", "url": "https://example.invalid/forde-andre-kilde"}
+            ],
+        }
+        revision = {
+            **old, "id": "legacy-revision", "title": "Vegen opna att i Førde",
+            "published": "2026-12-05T09:00:00+00:00", "first_seen": "2026-12-05T09:20:00+00:00",
+            "regions": ["ho"], "places": ["Voss"], "also": [],
+        }
+        previous = [revision, old]
+        articles = fetch.collect_articles(previous)
+        article = next(a for a in articles if a["url"] == url)
+        self.assertEqual(article["id"], "legacy")
+        self.assertEqual(article["first_seen"], old["first_seen"])
+        self.assertEqual(article["regions"], ["ho", "sf"])
+        self.assertEqual(article["places"], ["Førde", "Voss"])
+        self.assertEqual(article["also"], old["also"])
+        self.assertEqual(len(article["observations"]), 4)
+        self.assertNotIn("observations", old)
+        notified = {a["url"] for a in fetch.find_new({"articles": previous}, articles)}
+        self.assertEqual(notified, {"https://example.invalid/ardal", "https://example.invalid/forde-ny-lenke"})
+
+    def test_ukjent_publiseringstid_bevares_ved_ny_innhenting(self):
+        self.media = self.media.replace(b"Sat, 05 Dec 2026 11:00:00 +0100", b"ukjent")
+        articles = fetch.collect_articles([])
+        article = next(a for a in articles if a["url"].endswith("/ardal"))
+        self.assertTrue(article["publication_estimated"])
+        self.assertEqual(article["published"], article["first_seen"])
+        self.assertIsNone(article["observations"][0]["published"])
+        with patch(__name__ + ".NOW", NOW + dt.timedelta(hours=1)):
+            self.assertEqual(fetch.collect_articles(articles), articles)
+            self.media = self.media.replace(b"<pubDate>ukjent</pubDate>", b"<pubDate>Sat, 05 Dec 2026 11:00:00 +0100</pubDate>")
+            refreshed = fetch.collect_articles(articles)
+        known = next(a for a in refreshed if a["id"] == article["id"])
+        self.assertFalse(known["publication_estimated"])
+        self.assertEqual(known["published"], "2026-12-05T10:00:00+00:00")
+        self.assertEqual(fetch.find_new({"articles": articles}, refreshed), [])
+
+    def test_datering_av_udatert_sak_utenfor_historikken_fjerner_saken(self):
+        original_date = b"Sat, 05 Dec 2026 11:00:00 +0100"
+        self.media = self.media.replace(original_date, b"ukjent")
+        articles = fetch.collect_articles([])
+        self.assertTrue(any(a["url"].endswith("/ardal") for a in articles))
+        self.media = self.media.replace(b"<pubDate>ukjent</pubDate>", b"<pubDate>Sun, 01 Nov 2026 08:00:00 +0000</pubDate>")
+        refreshed = fetch.collect_articles(articles)
+        self.assertFalse(any(a["url"].endswith("/ardal") for a in refreshed))
 
     def test_nve_filtrerer_nivaa_og_fordeler_kommuner(self):
         warnings = fetch.fetch_nve()
@@ -87,7 +149,7 @@ class FetchTests(unittest.TestCase):
         articles = fetch.collect_articles([])
         previous = {"articles": [articles[0]]}
         new_articles = fetch.find_new(previous, articles)
-        self.assertEqual(len(new_articles), 2)
+        self.assertEqual(len(new_articles), 3)
         self.assertEqual(fetch.build_notifications(new_articles)[0]["title"], "Skred: Testavis")
         self.assertEqual(len(fetch.build_notifications(new_articles * 3)), 1)
 
@@ -101,6 +163,7 @@ class FetchTests(unittest.TestCase):
             with patch.object(fetch, "DATA", path), patch.object(fetch, "send_ntfy") as send:
                 fetch.main()
                 baseline = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(baseline["schema_version"], 2)
                 self.assertIn("Årdal", path.read_text(encoding="utf-8"))
                 send.assert_called_once()
                 send.reset_mock()

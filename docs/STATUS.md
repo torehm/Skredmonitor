@@ -1,5 +1,17 @@
 # Prosjektstatus
 
+## v0.3.0 – tidsfilter, datamodell og medieduplikater, 6. desember 2026
+
+Utviklingsgren `dev/v0.3.0` bygger på `dev/v0.2.0` mens [v0.2.0 er til gjennomgang](https://github.com/torehm/Skredmonitor/pull/2).
+
+- Tidsfilteret bruker publiseringstid og virker sammen med kilde- og områdefiltrene i liste og kart. NVE-varsler følger egne gyldighetsperioder.
+- Datakontrakt 2 bevarer kjente RSS-observasjoner, merker ukjent publiseringstid og grupperer sikre lenketreff. Gjenkjente lenker fra tidligere snapshots unngår nytt pushvarsel ved migrering.
+- Det lokale snapshotet med 45 rader ga 40 mediesaker og 45 bevarte kildeobservasjoner ved fast testtid. Migreringen ga ingen nye varsler og en ny kjøring ga identisk resultat. Kilder med forskjellige Google-ID-er må fortsatt verifiseres separat, og den tidligere observerte tegnkodingsfeilen er ikke rettet.
+- Tretten Python-tester bestod, inkludert den tidligere forventede duplikatfeilen. Chromium med Playwright dekket tidsgrenser, region- og kildevalg, kart, NVE-status, lagret valg og eldre datakontrakt ved 320–1440 piksler. Hodeløs Chromium ignorerte sertifikatfeil fra testmiljøets proxy.
+- Testmiljøet på `/v0.3.0/` bruker syntetiske data. Publisering til GitHub Pages og produksjonsvarsler inngår ikke i testløpet.
+
+Neste steg i veikartet er v0.4.0 med kartforbedringer og geografisk nøyaktighet.
+
 ## v0.2.0 – visuell modernisering, 6. desember 2026
 
 Utviklingsgren `dev/v0.2.0` bygger på `dev/v0.1.0` mens [v0.1.0 er til gjennomgang](https://github.com/torehm/Skredmonitor/pull/1).
