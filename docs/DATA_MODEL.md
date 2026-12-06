@@ -1,16 +1,17 @@
 # Datamodell
 
-## Datakontrakt 3
+## Datakontrakt 4
 
 `fetch.py` leser og skriver `docs/data.json` i UTF-8. Nettleseren leser samme fil. Eldre snapshots uten versjonsfelt og kildeobservasjoner kan fortsatt leses. Innhentingen fyller inn de nye feltene ved neste vellykkede kjøring.
 
 | Felt | Betydning |
 | --- | --- |
-| `schema_version` | Versjon av kontrakten, `3` fra v0.5.0 |
+| `schema_version` | Versjon av kontrakten, `4` fra v0.6.0 |
 | `articles` | Medieoppslag sortert synkende etter publiseringstid |
 | `warnings` | NVE-jordskredvarsler for Vestland fra nivå 2, sortert etter farenivå og starttid |
 | `warnings_error` | Feilmelding eller `null`. Ved NVE-feil beholdes tidligere varsler |
 | `regobs`, `regobs_error` | Regobs-hendelser og kildefeil. Siste kjente data beholdes ved feil. |
+| `traffic`, `traffic_source_status` | Vegmeldinger fra DATEX II og kildestatus (`ready`, `disabled` eller `error`). |
 | `updated` | Sist innholdet endret seg. Uendret innhold gir ingen ny tidsstempelverdi |
 
 | Artikkelfelt | Betydning |
@@ -47,6 +48,14 @@ NVE bruker Kartverkets felt `punktIOmrade` for alle de 43 Vestland-kommunene. Op
 Registreringer forblir separate fra mediesaker med ID `regobs-<RegId>`, originaladresse, kilde, eventuelt offentlig observatørnavn og skredtype. `observed` er observasjonstid, mens `event_time`, `earliest_event_time` og `event_end` er tider fra selve hendelsesskjemaet når de finnes. `municipality` og `municipality_id` gjelder registreringens oppgitte kommune. `start`, `stop` og `observation_position` lagrer egne koordinatpar som breddegrad og lengdegrad. Kartet bruker et registrert stoppunkt, eventuelt et registrert løsnepunkt. Observasjonsposisjonen brukes aldri som skredpunkt. Kartpunkt utenfor en grov Vestland-ramme vises ikke.
 
 `road_hit` har verdiene `true` for eksplisitt treff, `false` for eksplisitt avkreftelse og `null` når grunnlaget er uavklart. Regelen undersøker medietittelen eller Regobs-hendelsens kommentar. En stengt veg eller Regobs-kode 120/220 betyr ikke i seg selv at skredmassene traff vegen. Koden angis separat som `road_affected`. Motstridende, hypotetisk eller utydelig omtale kan gi ukjent treff. Bruk originalkilden ved behov for verifisering.
+
+## Vegmeldinger fra v0.6.0
+
+Listen `traffic` inneholder egne kildeposter med `id` (prefiks `datex-`), `situation_id`, `record_id`, `version` og `version_time`. Den nyeste versjonen per meldings-ID brukes. `created`, `valid_from` og `valid_to` bevares separat. Kilden er et snapshot. Meldinger som forsvinner fra et nytt snapshot forsvinner også fra modellen. Utløpte og suspenderte meldinger tas ikke med, og frontend utelater utløpte meldinger også ved kildefeil.
+
+Vegnummer og stedsbeskrivelse lagres i `road_numbers` og `road_name`. `position` er oppgitt meldingspunkt. `lines` er oppgitte vegstrekninger i breddegrad/lengdegrad. DATEX der bare en stedreferanse (for eksempel OpenLR) er tilgjengelig, tegnes ikke som en gjettet strekning. En registrering kan vises uten markør hvis den oppgir Vestland på annen måte. Ved tilgjengelige koordinater brukes [Kartverkets Kommuneinfo](https://ws.geonorge.no/kommuneinfo/v1/) til å bekrefte kommunen for minst ett referansepunkt. Strekningen lagres i sin helhet, også der den krysser en fylkesgrense. Hvis bare fylket er kjent, vises meldingen under Hele Vestland. © Kartverket.
+
+Skredrelevans kommer fra DATEX-kode eller tydelig offentlig meldingstekst. `road_hit` beregnes med samme konservative tekstregel som for Regobs. Vegstenging og varslet skredfare gir ukjent vegtreff uten tekst om fysisk treff. `traffic_status` bevarer kildens eventuelle stengings- eller trafikkode. Originalkilden er en Vegvesen-lenke når den finnes i meldingen, ellers Vegvesenets trafikkoversikt.
 
 ## Videre modell
 

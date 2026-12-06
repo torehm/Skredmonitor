@@ -1,5 +1,16 @@
 # Prosjektstatus
 
+## v0.6.0 – vegmeldinger, 6. desember 2026
+
+Utviklingsgren `dev/v0.6.0` bygger på [v0.5.0](https://github.com/torehm/Skredmonitor/pull/5).
+
+- Integrasjonen leser situasjonssnapshot fra Statens vegvesen via DATEX II v3.1. Endepunktet svarte HTTP 401 uten konto. Det krever registrert konto og Basic Authentication over HTTPS. Skjemaet ble kontrollert mot den offentlige WSDL-utgaven og med lokale XML-fixturer. Reelle snapshot og feltvariasjoner må verifiseres med godkjent konto. [Dataportalen og NLOD](https://dataut.vegvesen.no/nb/dataservice/trafikkmeldinger-api)
+- Bruk GitHub Secrets `DATEX_USERNAME` og `DATEX_PASSWORD` når prosjekteier har opprettet en DATEX-konto og godkjent aktivering. Arbeidsflytendringen på utviklingsgrenen binder disse til innhentingen. Uten begge verdier er DATEX deaktivert. Ingen DATEX-legitimasjon ble brukt i denne runden.
+- Testmiljøet på `/v0.6.0/` viser syntetiske vegmeldinger med oppgitt punkt og strekning, skredtypefilter, vegtreffilter og eget kartlag. Vegmeldinger inngår ikke i medienes pushvarsler.
+- Tjueén Python-tester bestod. Chromium bestod ved 320, 390, 768 og 1440 piksler med vegstrekning, kartlag, filtre, utløp og kildeutfall. De dekker blant annet snapshot, nyeste meldingsversjon, utløp, versjoner, posisjon, geografisk filtrering, deaktivert kilde og kildefeil.
+
+Neste steg i veikartet er v0.7.0 med etterprøvbar hendelseskobling.
+
 ## v0.5.0 – Regobs, skredtyper og vegtreff, 6. desember 2026
 
 Utviklingsgren `dev/v0.5.0` bygger på [v0.4.0](https://github.com/torehm/Skredmonitor/pull/4). Filtrene for skredtyper og vegtreff gjelder mediesaker og Regobs i kart og liste. NVE-varslene følger fortsatt område og egen gyldighet.
