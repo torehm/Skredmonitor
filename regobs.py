@@ -4,6 +4,8 @@ import json
 import re
 from urllib.request import Request
 
+from linkage import road_numbers
+
 SEARCH = "https://api.regobs.no/v5/Search"
 PAGE_SIZE = 100
 MAX_PAGES = 10
@@ -71,6 +73,7 @@ def normalize(row):
         "title": event.get("LandSlideName") or event.get("AvalancheName") or slide_type,
         "slide_type": slide_type,
         "road_hit": road_hit,
+        "road_numbers": road_numbers(event.get("Comment") or ""),
         "road_affected": impact in (120, 220),
         "event_time": event_time,
         "earliest_event_time": event.get("DtEarliestAvalancheTime"),

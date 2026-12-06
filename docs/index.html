@@ -63,6 +63,10 @@ main.wrap{padding-block:22px 32px}
 .type-options label{display:inline-flex;gap:4px;align-items:center}
 .filters select{max-width:100%;min-height:36px}
 .regobs-credit{display:inline-flex;align-items:center;gap:5px}
+.pin-indirect{background:#fff;color:#804b16;border:2px dashed #804b16}
+.incident-links{margin-top:7px;color:var(--muted);font-size:.77rem}
+.incident-links summary{color:var(--accent);font-weight:700}
+.incident-links li{margin-top:6px}
 .pin-traffic{background:#235596}
 .pin-regobs{background:#8c4c1d}
 .control-label{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-bottom:5px}
@@ -275,6 +279,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
             <span><i style="background:var(--sf)"></i>Sogn og Fjordane</span>
             <span><i style="background:var(--ho)"></i>Hordaland</span>
             <span><i style="background:var(--geo-other)"></i>Flere eller ukjent region</span>
+            <span><i style="background:white;border:1px dashed #804b16"></i>Indirekte posisjon</span>
             <span id="traffic-legend" hidden><i style="background:#235596"></i>Vegmelding</span>
             <span id="regobs-legend" hidden><i style="background:#8c4c1d"></i>Regobs</span>
             <span><i style="background:#244f4a"></i>Antall i gruppe</span>
@@ -303,7 +308,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 
   <footer>
     <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
-    <button type="button" id="changes-open" class="text-button">v0.6.0 · Endringslogg</button>
+    <button type="button" id="changes-open" class="text-button">v0.7.0 · Endringslogg</button>
   </footer>
 </main>
 <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"></dialog>
@@ -312,6 +317,8 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <h2 id="changes-title">Endringslogg</h2>
     <form method="dialog"><button type="submit">Lukk</button></form>
   </div>
+  <h3>v0.7.0</h3>
+  <p>Etterprøvbare koblingsforslag og markering av indirekte kartposisjoner.</p>
   <h3>v0.6.0</h3>
   <p>Skredrelaterte vegmeldinger fra Statens vegvesen med vegstrekning og meldingsgyldighet.</p>
   <h3>v0.5.0</h3>
@@ -411,6 +418,7 @@ const store = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 let data = {articles:[], warnings:[]};
+let sourceRecords = new Map(), linksByRecord = new Map();
 const wide = matchMedia("(min-width:1050px)");
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 let tab = store.get("tab","alle");
@@ -456,7 +464,7 @@ function placeCoordinates(place){
   return Object.hasOwn(COORDS,place) ? COORDS[place] : null;
 }
 
-function articleReference(article){
+function originalReference(article){
   if (article.traffic){
     const line = article.lines?.[0];
     if (line?.length) return {coords:line[Math.floor(line.length/2)], label:"Meldt vegstrekning"};
@@ -483,6 +491,52 @@ function articleReference(article){
   }
   return {coords, label:`Omtrentlig · ${local.join(", ")}`};
 }
+
+function otherRecord(link, id){
+  const other = sourceRecords.get(link.records.find(recordId => recordId !== id));
+  if (!other || hidden.has(other.source) || (other.traffic && Date.parse(other.valid_to) <= Date.now())) return null;
+  return other;
+}
+
+function articleReference(article){
+  const original = originalReference(article);
+  if (original.coords || article.regobs || article.traffic) return original;
+  const position = data.indirect_positions?.[article.id];
+  const link = linksByRecord.get(article.id)?.find(candidate => candidate.id === position?.proposal_id);
+  const source = link && otherRecord(link, article.id);
+  if (!source || !Array.isArray(position.coordinates)) return original;
+  return {coords:position.coordinates, label:`Indirekte posisjon · forslag fra ${source.source}`, indirect:true, fromRegobs:source.regobs};
+}
+
+const reasonLabels = {
+  time:"Tidsforskjell", road:"Vegnummer", segment:"Vegstrekning", place:"Stedsnavn",
+  municipality:"Kommune", type:"Skredtype", distance:"Avstand til skredpunkt eller vegstrekning", text:"Felles ord"
+};
+const timeFieldLabels = {
+  published:"publisering", event_time:"hendelsestid", observed:"observasjon",
+  created:"meldingstid", valid_from:"gyldighetsstart"
+};
+
+function incidentDetails(article){
+  const matches = (linksByRecord.get(article.id) || []).flatMap(link => {
+    const other = otherRecord(link,article.id);
+    if (!other) return [];
+    const url = linkUrl(other.url);
+    const label = `${other.source} · ${other.title}`;
+    const related = url ? `<a href="${url}" rel="noopener">${esc(label)}</a>` : esc(label);
+    const why = link.reasons.map(reason => {
+      const value = Array.isArray(reason.value) ? reason.value.join(", ") : String(reason.value);
+      const unit = reason.rule === "time" ? " t" : reason.rule === "distance" ? " km" : "";
+      return `${reasonLabels[reason.rule] || reason.rule} ${value}${unit} (+${reason.points})`;
+    }).join(" · ");
+    const times = (link.time_fields || []).map(field => timeFieldLabels[field] || field).join(" / ");
+    return [`<li>${related}<br>${esc(why)}<br>${esc(times)} · ${esc(link.score)} poeng · regelversjon ${esc(link.rule_version)}</li>`];
+  });
+  if (!matches.length) return "";
+  return `<details class="incident-links"><summary>Koblingsforslag (${matches.length})</summary>
+    <p>Mulig samme hendelse. Koblingen er ikke bekreftet.</p><ul>${matches.join("")}</ul></details>`;
+}
+
 
 function applyTheme(){
   document.documentElement.dataset.theme = theme === "auto" ? (systemTheme.matches ? "dark" : "light") : theme;
@@ -695,7 +749,7 @@ function renderList(items){
     const isNew = lastVisit && new Date(a.first_seen).getTime() > lastVisit;
     const place = a.places?.join(", ") || "Sted ukjent";
     const reference = articleReference(a);
-    const precision = reference.coords && !a.regobs && !a.traffic ? "Omtrentlig kartpunkt" : reference.label;
+    const precision = reference.coords && !reference.indirect && !a.regobs && !a.traffic ? "Omtrentlig kartpunkt" : reference.label;
     const type = slideTypes(a).join(" / ");
     const regions = tab === "alle" ? TABS.slice(1).filter(([id]) => a.regions.includes(id)).map(([, label]) => label) : [];
     const url = linkUrl(a.url);
@@ -707,11 +761,12 @@ function renderList(items){
       const link = linkUrl(o.url);
       return link ? [`<a href="${link}" rel="noopener">${esc(o.source)}</a>`] : [];
     }).join(", ");
+    const incident = incidentDetails(a);
     html += `<li class="item"><div class="place-label">${esc(place)} <span class="type">${type}</span>
       ${isNew ? '<span class="badge">Ny</span>' : ""}
       <span class="geo-note">${esc(precision)}</span></div>${headline}
       <div class="meta">${esc(a.source)}${a.observer ? ` · ${esc(a.observer)}` : ""} · ${roadLabel(a)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · ${publication}
-      ${also ? ` · også: ${also}` : ""}</div>${roadDetails}</li>`;
+      ${also ? ` · også: ${also}` : ""}</div>${roadDetails}${incident}</li>`;
   }
   el.innerHTML = html + "</ul>";
 }
@@ -858,6 +913,7 @@ function mediaPopup({article, reference}){
   return `<li><span class="popup-t">${esc(article.title)}</span>
     <span class="popup-m">${esc(article.source)}${article.observer ? ` · ${esc(article.observer)}` : ""} · ${esc(reference.label)} · ${roadLabel(article)}</span>
     ${article.traffic ? trafficDetails(article) : ""}
+    ${incidentDetails(article)}
     ${url ? `<a href="${url}" rel="noopener" target="_blank">${article.traffic ? "Se trafikkmeldinger hos Vegvesenet" : "Les saken"}</a>` : ""}</li>`;
 }
 
@@ -865,6 +921,7 @@ function renderMediaLayer(){
   mediaLayer.clearLayers();
   const clusters = [];
   for (const point of mediaPoints){
+    if (point.reference.indirect && !(point.reference.fromRegobs ? regobsControl.checked : trafficControl.checked)) continue;
     if (point.article.traffic){
       if (!trafficControl.checked) continue;
       for (const line of point.article.lines || []){
@@ -885,7 +942,7 @@ function renderMediaLayer(){
     const region = article.regions.includes("sf") && !article.regions.includes("ho") ? "sf"
       : article.regions.includes("ho") && !article.regions.includes("sf") ? "ho" : "other";
     const label = grouped ? `${count} skredsaker i kartgruppen` : `${article.title} · ${reference.label}`;
-    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : article.traffic ? "pin-traffic" : article.regobs ? "pin-regobs" : `pin-${region}`,
+    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : reference.indirect ? "pin-indirect" : article.traffic ? "pin-traffic" : article.regobs ? "pin-regobs" : `pin-${region}`,
       grouped ? 34 : 18, grouped ? count : "", 100);
     const header = grouped ? `<strong>${count} skredsaker i nærheten</strong>` : "";
     marker.bindPopup(`${header}<ul class="map-popup-list">${points.map(mediaPopup).join("")}</ul>`, {maxHeight:250});
@@ -1006,6 +1063,15 @@ fetch("data.json", {cache:"no-store"}).then(r => {
       places:[event.municipality].filter(Boolean)
     }))
   ].sort((a,b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0))};
+  sourceRecords = new Map(data.articles.map(article => [article.id,article]));
+  linksByRecord = new Map();
+  for (const candidate of d.incident_proposals || []){
+    if (candidate.status !== "proposed" || !candidate.records.every(id => sourceRecords.has(id))) continue;
+    for (const id of candidate.records){
+      if (!linksByRecord.has(id)) linksByRecord.set(id,[]);
+      linksByRecord.get(id).push(candidate);
+    }
+  }
   const sourceStatus = document.getElementById("regobs-status");
   document.getElementById("regobs-source").hidden = !Array.isArray(d.regobs);
   sourceStatus.textContent = d.regobs_error

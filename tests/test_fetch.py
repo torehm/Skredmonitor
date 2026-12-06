@@ -166,7 +166,7 @@ class FetchTests(unittest.TestCase):
             with patch.object(fetch, "DATA", path), patch.object(fetch, "send_ntfy") as send:
                 fetch.main()
                 baseline = json.loads(path.read_text(encoding="utf-8"))
-                self.assertEqual(baseline["schema_version"], 4)
+                self.assertEqual(baseline["schema_version"], 5)
                 self.assertIn("Årdal", path.read_text(encoding="utf-8"))
                 send.assert_called_once()
                 send.reset_mock()
