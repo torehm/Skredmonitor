@@ -78,6 +78,14 @@ Et forslag krever en lokal forankring, minst åtte poeng og at begge poster er h
 
 `indirect_positions` kan inneholde et forslag per mediesak med `kind`, `coordinates`, `source_record_id` og `proposal_id`. Ved flere egnede punktkilder foretrekkes Regobs. Avvik over to kilometer mellom to kildepunkter, eller over fem kilometer fra punkt til tilknyttet vegstrekning, stanser utledning. Observatørposisjoner og midtpunkt på vegstrekningen kan ikke gi et indirekte skredpunkt. Frontend bruker utledet kartpunkt kun når medieoppslaget mangler en brukbar egen stedsreferanse, og merker det som et forslag.
 
+## Lokal vurderingslogg fra v0.8.0
+
+Manuelle vurderinger lagres separat i nettleseren under `skredmonitor.review.v1.`, én oppføring per handling. Hver oppføring har unik ID, tidsstempel, begrunnelse, type, mål, avgjørelse og kildesnapshot. Det lagres ingen vurderinger i `data.json`. Siste oppføring per mål styrer visningen, mens eldre oppføringer beholdes i loggen.
+
+Koblingsvurderinger lagrer forslag, regelgrunnlag og evt. erstatningspost. Nytt kildegrunnlag eller endret regel gjør den lokale avgjørelsen utdatert. Avvisning eller bytte til en annen kildepost skjuler indirekte punkt som var avledet fra det aktuelle forslaget. En manuelt korrigert kobling gir ikke automatisk ny kartposisjon.
+
+Punktvurderinger lagrer originalreferansen, forrige viste posisjon og eventuelt et manuelt punkt. Ved endret originalgrunnlag vises kildepunktet igjen, og den lokale korrigeringen ligger fortsatt i loggen. En DATEX-linje kan følges opp gjennom koblinger, mens punktkorrigering er tilgjengelig for saker som kan vises som punkt. Rå kildedata, varsler og innhentingsregler påvirkes ikke.
+
 ## Videre modell
 
 Skill en fysisk hendelse fra kildeposter. Behold hver medieartikkel, Regobs-registrering og vegmelding med kildeidentitet, originaladresse, opprinnelig tidsinformasjon og eventuelle originalkoordinater. Skill publiserings-, observasjons- og hendelsestid, og bevar tidsoppløsning når tidspunktet er omtrentlig. Bevar eventuell vegstrekning som strekning.

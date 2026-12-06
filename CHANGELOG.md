@@ -1,5 +1,11 @@
 # Endringslogg
 
+## v0.8.0 – til gjennomgang
+
+- Legger til lokal godkjenning, avvisning og korrigering av koblingsforslag med begrunnelse.
+- Lar brukeren korrigere eller tilbakestille kartpunkt uten å endre originalreferansen.
+- Bevarer vurderingshistorikk og markerer vurderinger som utdaterte når grunnlaget endres.
+
 ## v0.7.0 – til gjennomgang
 
 - Foreslår etterprøvbare koblinger mellom mediesaker, Regobs-registreringer og vegmeldinger.

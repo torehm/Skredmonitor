@@ -1,5 +1,16 @@
 # Prosjektstatus
 
+## v0.8.0 – manuell kvalitetssikring, 6. desember 2026
+
+Utviklingsgren `dev/v0.8.0` bygger på [v0.7.0](https://github.com/torehm/Skredmonitor/pull/7).
+
+- Lokale avgjørelser kan godkjenne, avvise, gjenåpne og korrigere en kobling. Korrigering kan velge en annen kildepost. Et kartpunkt kan justeres eller tilbakestilles, og vurderinger med endret kildegrunnlag markeres som utdaterte.
+- Begrunnelse, tidspunkt, kildesnapshot og avgjørelse bevares i en lokal vurderingslogg. Kildedata og varsling endres ikke. Denne versjonen har ingen delt lagring av vurderinger.
+- 28 Python-tester og fire Node-tester bestod lokalt. Chromium ble kjørt fra 320 til 1440 piksler med vurdering, kildebytte, korrigering og tilbakestilling av punkt, oppdatering av siden og vurderingslogg.
+- Testmiljøet på `/v0.8.0/` viser syntetiske kilder. Produksjon og DATEX-tilgang inngår ikke i testløpet.
+
+Neste steg er v0.9.0 med historisk arkiv, statistikk og eksport.
+
 ## v0.7.0 – hendelseskobling, 6. desember 2026
 
 Utviklingsgren `dev/v0.7.0` bygger på [v0.6.0](https://github.com/torehm/Skredmonitor/pull/6).
