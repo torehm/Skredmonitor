@@ -1,5 +1,17 @@
 # Prosjektstatus
 
+## v0.2.0 – visuell modernisering, 6. desember 2026
+
+Utviklingsgren `dev/v0.2.0` bygger på `dev/v0.1.0` mens [v0.1.0 er til gjennomgang](https://github.com/torehm/Skredmonitor/pull/1).
+
+- Dashbordet gir kart og liste samtidig på brede skjermer, egne visninger, kompakte mediekort, temavalg og en endringslogg. Region- og kildefiltre virker i alle visninger.
+- NVE-sammendraget skiller mellom aktive og kommende varsler, ukjent gyldighet og kildefeil. Utløpte varsler kan leses under varseldetaljer. Kartet viser bare aktive NVE-markører. Gyldighet vurderes mot nettleserens klokke når visningen oppdateres.
+- Skredtype er avledet fra medietittelen. Kartposisjoner og stedsnavn er omtrentlige. Publiseringstid for oppslag kan avvike fra skredtidspunktet.
+- Testmiljøet på `/v0.2.0/` serverer syntetiske artikler og varsler. Produksjonens data, innhentingsjobb og Pages-konfigurasjon inngår ikke i utviklingsmiljøet.
+- Python 3.12 ga åtte beståtte tester og én forventet feil som gjenskaper duplikater. Chromium med Playwright bestod ved 1440, 768, 390 og 320 piksler bredde. Kontrollene omfattet kartfliser og markører, region- og kildefilter, visningsvalg, lyst og mørkt tema, lagrede valg, endringslogg og NVE-status. Simulerte tilfeller dekket kommende, utløpte og manglende varsler, ukjent gyldighet, kildefeil, utilgjengelig datafil og manglende Leaflet. Hodeløs Chromium ignorerte sertifikatfeil fra testmiljøets proxy.
+
+Neste steg i veikartet er v0.3.0 med tidsfilter, datamodell og duplikathåndtering.
+
 ## v0.1.0 – teknisk gjennomgang, 6. desember 2026
 
 Gjennomgått alle seks versjonerte kildefiler ved startpunkt `309389a` i `torehm/Skredmonitor`. Utviklingsgren er `dev/v0.1.0`. Produksjon er [Skredmonitor på GitHub Pages](https://torehm.github.io/Skredmonitor/).

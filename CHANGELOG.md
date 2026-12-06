@@ -1,5 +1,11 @@
 # Endringslogg
 
+## v0.2.0 – til gjennomgang
+
+- Lagt til et responsivt dashbord med kombinert kart og liste på store skjermer og egne visninger for kart og liste.
+- Gjort NVE-status synlig over kart og liste. Varseldetaljene viser gyldighet og skiller aktive, kommende og utløpte varsler fra ukjent status.
+- Lagt til kompakte mediekort, tydeligere oppdateringsstatus, temavalg og en tilgjengelig endringslogg i grensesnittet.
+
 ## v0.1.0 – til gjennomgang
 
 - Kartlagt innhenting, datakontrakt, frontend, kart, varslinger, GitHub Actions og Pages.
