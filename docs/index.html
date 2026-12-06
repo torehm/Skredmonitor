@@ -66,6 +66,10 @@ main.wrap{padding-block:22px 32px}
 .regobs-credit{display:inline-flex;align-items:center;gap:5px}
 .pin-reviewed{background:#57408d;color:#fff;border:2px solid white}
 .review-fields{display:grid;gap:10px;margin-top:12px}
+.review-coordinates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#review-point-map{height:clamp(200px,38dvh,360px);margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--soft);isolation:isolate}
+#review-point-map.leaflet-container{cursor:crosshair}
+#review-map-feedback{font-size:.78rem;color:var(--muted)}
 .review-fields label{display:grid;gap:3px;font-size:.85rem;font-weight:700}
 .review-fields :is(select,textarea,input){width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)}
 .review-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -406,8 +410,15 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <label>Handling<select id="review-action"></select></label>
     <label id="review-replacement-label" hidden>Ny kildepost<select id="review-replacement"></select></label>
     <p id="review-position-context" hidden></p>
-    <label id="review-lat-label" hidden>Breddegrad<input id="review-lat" inputmode="decimal" placeholder="61,45"></label>
-    <label id="review-lon-label" hidden>Lengdegrad<input id="review-lon" inputmode="decimal" placeholder="5,86"></label>
+    <div id="review-point-picker" hidden>
+      <p id="review-map-help">Trykk på riktig sted i kartet. Du kan også skrive inn koordinatene under.</p>
+      <div id="review-point-map" role="region" aria-label="Kart for korrigering av kartpunkt" aria-describedby="review-map-help"></div>
+      <p id="review-map-feedback" role="status"></p>
+    </div>
+    <div id="review-coordinates" class="review-coordinates" hidden>
+      <label>Breddegrad<input id="review-lat" inputmode="decimal" placeholder="61,45"></label>
+      <label>Lengdegrad<input id="review-lon" inputmode="decimal" placeholder="5,86"></label>
+    </div>
     <label>Begrunnelse<textarea id="review-note" rows="3" maxlength="600" required></textarea></label>
     <p id="review-error" role="alert" hidden></p>
     <div class="review-actions"><button type="submit">Lagre lokalt</button></div>
@@ -521,6 +532,9 @@ const reviewError = document.getElementById("review-error");
 const reviewLat = document.getElementById("review-lat");
 const reviewLon = document.getElementById("review-lon");
 const reviewNote = document.getElementById("review-note");
+const reviewMapElement = document.getElementById("review-point-map");
+const reviewMapFeedback = document.getElementById("review-map-feedback");
+let reviewMap, reviewMarker;
 const decisionLabels = {approved:"Godkjent lokalt", rejected:"Avvist lokalt", pending:"Til vurdering",
   replaced:"Korrigert lokalt", corrected:"Kartpunkt korrigert lokalt", reset:"Kartpunkt tilbakestilt"};
 
@@ -973,6 +987,12 @@ mapDialog.addEventListener("close", () => {
   if (!mapPanel.hidden) fullscreenButton.focus();
 });
 
+function addBaseMap(target){
+  return L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>'
+  }).addTo(target);
+}
+
 function ensureMap(){
   if (map) return;
   const container = document.getElementById("map");
@@ -981,9 +1001,7 @@ function ensureMap(){
   map.on("popupopen", event => {
     event.popup.getElement().querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label","Lukk kartdetaljer");
   });
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>'
-  }).addTo(map);
+  addBaseMap(map);
   warningLayer = L.layerGroup();
   mediaLayer = L.layerGroup();
   map.on("zoomend", renderMediaLayer);
@@ -1217,14 +1235,84 @@ function showReviewFields(){
   const replacement = reviewAction.value === "replaced";
   const coordinates = reviewAction.value === "corrected";
   document.getElementById("review-replacement-label").hidden = !replacement;
-  document.getElementById("review-lat-label").hidden = !coordinates;
-  document.getElementById("review-lon-label").hidden = !coordinates;
+  document.getElementById("review-coordinates").hidden = !coordinates;
+  document.getElementById("review-point-picker").hidden = !coordinates;
   reviewReplacement.required = replacement;
   reviewLat.required = coordinates;
   reviewLon.required = coordinates;
   reviewError.hidden = true;
+  if (coordinates && reviewDialog.open) showPositionPicker();
 }
 
+function syncReviewMarker(){
+  if (!reviewMap) return;
+  const point = parsePosition(reviewLat.value,reviewLon.value);
+  if (!point){
+    reviewMarker?.remove();
+    reviewMarker = null;
+    return;
+  }
+  if (!reviewMarker){
+    reviewMarker = L.circleMarker(point, {
+      interactive:false, radius:8, weight:2, color:"#fff", fillColor:"#57408d", fillOpacity:1
+    }).addTo(reviewMap);
+  } else {
+    reviewMarker.setLatLng(point);
+  }
+}
+
+function showPositionPicker(resetView = false){
+  if (typeof L === "undefined"){
+    reviewMapElement.hidden = true;
+    document.getElementById("review-map-help").hidden = true;
+    reviewMapFeedback.textContent = "Kartet er utilgjengelig. Du kan skrive inn koordinatene under.";
+    return;
+  }
+  reviewMapElement.hidden = false;
+  document.getElementById("review-map-help").hidden = false;
+  const point = parsePosition(reviewLat.value,reviewLon.value);
+  const article = reviewContext.article;
+  const reference = articleReference(article);
+  const approximate = !article.regobs && !article.traffic && !reference.indirect && !reference.manual;
+  const zoom = point ? (approximate ? 10 : 13) : 7;
+  if (reviewMap){
+    reviewMap.invalidateSize({pan:false});
+    if (resetView){
+      reviewMapFeedback.textContent = "";
+      reviewMap.setView(point || defaultCenter,zoom,{animate:false});
+    }
+    syncReviewMarker();
+    return;
+  }
+
+  reviewMapFeedback.textContent = "";
+  reviewMap = L.map(reviewMapElement,{zoomControl:false,scrollWheelZoom:false,zoomAnimation:false})
+    .setView(point || defaultCenter,zoom);
+  L.control.zoom({zoomInTitle:"Zoom inn",zoomOutTitle:"Zoom ut"}).addTo(reviewMap);
+  const tiles = addBaseMap(reviewMap);
+  let loadedTile = false;
+  tiles.on("tileload", () => { loadedTile = true; });
+  tiles.on("load", () => {
+    if (!loadedTile) reviewMapFeedback.textContent = "Kartgrunnlaget kunne ikke lastes. Du kan skrive inn koordinatene under.";
+    loadedTile = false;
+  });
+  reviewMap.on("click", ({latlng}) => {
+    const lat = latlng.lat.toFixed(6);
+    const lon = latlng.lng.toFixed(6);
+    if (!parsePosition(lat,lon)){
+      reviewMapFeedback.textContent = "Velg et punkt innenfor kartområdet for Vestland.";
+      return;
+    }
+    reviewLat.value = lat;
+    reviewLon.value = lon;
+    reviewError.hidden = true;
+    syncReviewMarker();
+    reviewMapFeedback.textContent = "Nytt kartpunkt valgt. Lagre vurderingen for å bruke det.";
+  });
+  syncReviewMarker();
+}
+
+for (const field of [reviewLat,reviewLon]) field.addEventListener("input",syncReviewMarker);
 function reviewSource(article){
   return {id:article.id, source:article.source, title:article.title, url:article.url,
     published:article.published, original:originalReference(article)};
@@ -1265,6 +1353,7 @@ function openReview(article, link = null){
   }
   showReviewFields();
   reviewDialog.showModal();
+  if (reviewAction.value === "corrected") showPositionPicker(true);
 }
 
 function displayReviewError(message){

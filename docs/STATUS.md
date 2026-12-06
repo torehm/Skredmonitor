@@ -1,5 +1,9 @@
 # Prosjektstatus
 
+## Kartvalg for manuell posisjonskorrigering – til gjennomgang
+
+«Vurder kartpunkt» inneholder et kart der klikk og trykk fyller inn koordinatene. Vurderingen lagres med eksisterende begrunnelse og historikk. Koordinatfeltene er fortsatt tilgjengelige når kartet feiler. Chromium bestod ved 320, 390, 768 og 1440 piksler med klikk eller trykk, lagring, avbryt og gjenåpning. Manuell reserve ble kontrollert med Leaflet sperret.
+
 ## v1.0.0 – produksjonsutgivelse, 6. desember 2026
 
 Prosjekteier godkjente produksjonssetting med mediesaker, NVE og Regobs. DATEX er deaktivert i produksjonens innhentingsjobb.
