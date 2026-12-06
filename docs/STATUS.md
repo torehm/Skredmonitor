@@ -40,6 +40,6 @@ Gjennomgått alle seks versjonerte kildefiler ved startpunkt `309389a` i `torehm
 - Testmiljøet bruker en separat dokumentrot med uendret HTML og syntetisk `data.json`. Ingen innhentingsjobb eller NTFY-innstillinger inngår.
 - Publisert HTML og JSON samsvarte byte for byte med snapshotet etter arbeidet. GitHub viste fortsatt `main:/docs` som Pages-kilde og `309389a` som spiss for `main`.
 
-Utviklingsgrenen er klar lokalt. GitHub avviste push med HTTP 403 fordi Codex-koblingen mangler tilgang til repositoryet. Pull request og GitHub-testkjøring avventer tilgang.
+Utviklingsgrenen er publisert på GitHub for gjennomgang. Testjobben «Lokale tester» kjører ved pull request.
 
 Neste godkjente steg etter gjennomgang av v0.1.0 er den responsive dashbordstrukturen i v0.2.0, med tydelig NVE-status og bevarte region-, kilde- og visningsvalg.
