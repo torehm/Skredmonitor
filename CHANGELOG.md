@@ -1,5 +1,11 @@
 # Endringslogg
 
+## v0.7.0 – til gjennomgang
+
+- Foreslår etterprøvbare koblinger mellom mediesaker, Regobs-registreringer og vegmeldinger.
+- Viser grunnlaget i liste og kartpopup, med poeng, regelversjon og lenker til kildene.
+- Kan vise et indirekte kartpunkt for en mediesak uten brukbar stedsreferanse når en annen kilde har en egnet posisjon.
+
 ## v0.6.0 – til gjennomgang
 
 - Legger til skredrelaterte vegmeldinger fra Statens vegvesens DATEX II-tjeneste, med eget kartlag og kilde i listen.

@@ -15,6 +15,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import datex
+import linkage
 import regobs
 
 ROOT = Path(__file__).parent
@@ -421,10 +422,14 @@ def main():
         registrations = prev.get("regobs", [])
         print(f"Regobs feilet: {error}", file=sys.stderr)
     traffic, traffic_status = fetch_traffic(prev.get("traffic", []))
+    links, indirect = linkage.make_proposals(
+        articles, registrations if not regobs_error else [], traffic if traffic_status == "ready" else []
+    )
     new = {
-        "schema_version": 4, "articles": articles, "warnings": warnings, "warnings_error": warn_err,
+        "schema_version": 5, "articles": articles, "warnings": warnings, "warnings_error": warn_err,
         "regobs": registrations, "regobs_error": regobs_error,
         "traffic": traffic, "traffic_source_status": traffic_status,
+        "incident_proposals": links, "indirect_positions": indirect,
     }
     old_cmp = {k: prev.get(k) for k in new}
     if old_cmp == new:

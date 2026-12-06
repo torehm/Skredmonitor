@@ -1,17 +1,18 @@
 # Datamodell
 
-## Datakontrakt 4
+## Datakontrakt 5
 
 `fetch.py` leser og skriver `docs/data.json` i UTF-8. Nettleseren leser samme fil. Eldre snapshots uten versjonsfelt og kildeobservasjoner kan fortsatt leses. Innhentingen fyller inn de nye feltene ved neste vellykkede kjøring.
 
 | Felt | Betydning |
 | --- | --- |
-| `schema_version` | Versjon av kontrakten, `4` fra v0.6.0 |
+| `schema_version` | Versjon av kontrakten, `5` fra v0.7.0 |
 | `articles` | Medieoppslag sortert synkende etter publiseringstid |
 | `warnings` | NVE-jordskredvarsler for Vestland fra nivå 2, sortert etter farenivå og starttid |
 | `warnings_error` | Feilmelding eller `null`. Ved NVE-feil beholdes tidligere varsler |
 | `regobs`, `regobs_error` | Regobs-hendelser og kildefeil. Siste kjente data beholdes ved feil. |
 | `traffic`, `traffic_source_status` | Vegmeldinger fra DATEX II og kildestatus (`ready`, `disabled` eller `error`). |
+| `incident_proposals`, `indirect_positions` | Parvise koblingsforslag og separate, utledede kartposisjoner. |
 | `updated` | Sist innholdet endret seg. Uendret innhold gir ingen ny tidsstempelverdi |
 
 | Artikkelfelt | Betydning |
@@ -56,6 +57,26 @@ Listen `traffic` inneholder egne kildeposter med `id` (prefiks `datex-`), `situa
 Vegnummer og stedsbeskrivelse lagres i `road_numbers` og `road_name`. `position` er oppgitt meldingspunkt. `lines` er oppgitte vegstrekninger i breddegrad/lengdegrad. DATEX der bare en stedreferanse (for eksempel OpenLR) er tilgjengelig, tegnes ikke som en gjettet strekning. En registrering kan vises uten markør hvis den oppgir Vestland på annen måte. Ved tilgjengelige koordinater brukes [Kartverkets Kommuneinfo](https://ws.geonorge.no/kommuneinfo/v1/) til å bekrefte kommunen for minst ett referansepunkt. Strekningen lagres i sin helhet, også der den krysser en fylkesgrense. Hvis bare fylket er kjent, vises meldingen under Hele Vestland. © Kartverket.
 
 Skredrelevans kommer fra DATEX-kode eller tydelig offentlig meldingstekst. `road_hit` beregnes med samme konservative tekstregel som for Regobs. Vegstenging og varslet skredfare gir ukjent vegtreff uten tekst om fysisk treff. `traffic_status` bevarer kildens eventuelle stengings- eller trafikkode. Originalkilden er en Vegvesen-lenke når den finnes i meldingen, ellers Vegvesenets trafikkoversikt.
+
+## Automatiske koblingsforslag fra v0.7.0
+
+`incident_proposals` inneholder forslag med stabil `id`, to kilde-ID-er i `records`, status `proposed`, kildekategorier, `rule_version`, `time_fields`, `score` og `reasons`. Hver begrunnelse har regelnavn, observert verdi og poengbidrag. Kildepostene beholdes separat. Tre kildepar kan peke mot samme mulige hendelse, men forslaget i ett par overføres ikke automatisk til andre par. Ved kildefeil utelates den berørte kilden fra beregningen av nye forslag.
+
+Regel 1 vurderer bare poster fra ulike kildetyper. Kjente, motstridende vegnumre, kommunekoder, skredtyper eller vegtreff avviser en kandidat. Beregnet geografisk avstand over 12 km og tidsforskjell over 36 timer avviser også. Medietid mer enn to timer før uttrykkelig hendelsestid i Regobs avvises. Ukjent publiseringstid og rene farevarsler gir ikke kandidater.
+
+| Grunnlag | Poeng |
+| --- | --- |
+| Tidsforskjell | 2 til og med 12 timer, ellers 1 innenfor 36 timer |
+| Samme normaliserte vegnummer | 4 |
+| Samme beskrevne vegstrekning | 3 |
+| Felles konkret stedsreferanse eller lik kommunekode | 3 |
+| Sammenfallende skredtype | 2 |
+| Avstand til registrert skredpunkt eller oppgitt vegstrekning | 4 til og med 2 km, 2 til og med 5 km |
+| Tekstlikhet | 1 ved minst to felles innholdsord og minst 35 prosent Jaccard-likhet, etter at kjente steds- og typeord er fjernet |
+
+Et forslag krever en lokal forankring, minst åtte poeng og at begge poster er hverandres beste kandidat for det aktuelle kildeparet. Forskjellen til nest beste kandidat må være minst to poeng. Poengsummen er et regelresultat uten statistisk tolkning.
+
+`indirect_positions` kan inneholde et forslag per mediesak med `kind`, `coordinates`, `source_record_id` og `proposal_id`. Ved flere egnede punktkilder foretrekkes Regobs. Avvik over to kilometer mellom to kildepunkter, eller over fem kilometer fra punkt til tilknyttet vegstrekning, stanser utledning. Observatørposisjoner og midtpunkt på vegstrekningen kan ikke gi et indirekte skredpunkt. Frontend bruker utledet kartpunkt kun når medieoppslaget mangler en brukbar egen stedsreferanse, og merker det som et forslag.
 
 ## Videre modell
 

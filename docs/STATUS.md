@@ -1,5 +1,16 @@
 # Prosjektstatus
 
+## v0.7.0 – hendelseskobling, 6. desember 2026
+
+Utviklingsgren `dev/v0.7.0` bygger på [v0.6.0](https://github.com/torehm/Skredmonitor/pull/6).
+
+- Koblingsforslag beregnes mellom to kildetyper av gangen. Regler, terskler og poeng er dokumentert i [datamodellen](DATA_MODEL.md). Forslagene endrer ikke kildedata eller grunnlaget for NTFY-varsling.
+- Syntetisk testmiljø på `/v0.7.0/` viser Fv 53 i tre kilder og en separat mediesak på Fv 50. Fv 53 gir begrunnede forslag og et indirekte mediepunkt. Motstridende vegnummer på Fv 50 gir ingen kobling.
+- 28 Python-tester bestod lokalt. Nye kontroller omfatter lik veg med ulik skrivemåte, motstridende data, tvetydige kandidater, geometrisk avstand, ukjent publiseringstid og vern mot bruk av observatørposisjon som skredpunkt. Chromium bestod ved 320, 390, 768 og 1440 piksler med begrunnelse, indirekte markør og lagvalg.
+- Autentisert DATEX er fortsatt uverifisert. Kvaliteten på koblingsforslagene må vurderes med levende data før bruk i produksjon.
+
+Neste steg i veikartet er v0.8.0 med manuell kvalitetssikring av forslag og posisjoner.
+
 ## v0.6.0 – vegmeldinger, 6. desember 2026
 
 Utviklingsgren `dev/v0.6.0` bygger på [v0.5.0](https://github.com/torehm/Skredmonitor/pull/5).

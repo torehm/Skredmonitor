@@ -36,3 +36,7 @@ Regobs har egen kilde og eget kartlag. Listekort og kartdetaljer lenker til regi
 Vegmeldinger har eget kartlag og kildevalg. Oppgitt strekning vises som blå linje med klikkbar melding. Punktmeldinger vises på oppgitte punkt. Kortet viser vegnummer, strekning, gyldighet og eventuell stengingsstatus. Tidsfilteret bruker meldingstid, med oppdateringstid og gyldighetsstart som reserver. Aktive NVE-varsler følger fortsatt sin egen gyldighet.
 
 Kildestatus vises ved manglende tilgang og ved innhentingsfeil. Ved feil kan sist kjente, fortsatt gyldige vegmeldinger vises. Trafikkoversikten hos Statens vegvesen er kilden for gjeldende trafikkstatus.
+
+## v0.7.0
+
+«Koblingsforslag» på listekort og i kartpopup åpner begrunnelsen for et mulig kildepar. Begge kildepostene beholder egne lenker, tid og posisjonsopplysninger. Regelversjon og poeng vises for gjennomgang. Indirekte posisjoner har egen markør og tegnforklaring. Skjules kildelaget, skjules også kartpunkt som bygger på den kilden.
