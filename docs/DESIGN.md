@@ -46,3 +46,9 @@ Kildestatus vises ved manglende tilgang og ved innhentingsfeil. Ved feil kan sis
 Åpne «Koblingsforslag» på et listekort og velg «Vurder kobling». Der kan du godkjenne, avvise, sette forslaget tilbake til vurdering eller bytte til en annen tilgjengelig kildepost. «Vurder kartpunkt» åpner et skjema der originalreferansen er synlig og et nytt punkt kan registreres med bredde- og lengdegrad. Bruk desimalpunktum eller desimalkomma. Brukeren må skrive en begrunnelse for hver handling.
 
 «Lokal vurderingslogg» viser avgjørelser, tidspunkt, begrunnelse og kildesnapshot. Vurderingene gjelder nettleseren der de registreres. De deles ikke med andre brukere, og nettleserens sletting av nettsteddata fjerner dem.
+
+## v0.9.0
+
+«Arkiv og eksport» åpner et historisk utvalg med dato, kildetype, område, skredtype og vegtreff. Filtrene her velges separat fra situasjonskartet. Datoene er inklusive i norsk tid. Poster med ukjent tidspunkt blir med når datofeltene er tomme.
+
+Statistikk, liste og eksport bruker samme utvalg. Statistikken teller kildeposter, og en post kan inngå under flere skredtyper. Listen viser 25 rader per side. Eksportknappene laster ned hele utvalget for valgt format og geometritype.

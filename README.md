@@ -60,6 +60,14 @@ python -m http.server 8765 --bind 127.0.0.1 --directory "$testmappe"
 
 Se [utviklingsreglene](AGENTS.md), [veikartet](ROADMAP.md), [endringsloggen](CHANGELOG.md) og [teknisk status](docs/STATUS.md).
 
+## Historisk arkiv og GIS-eksport
+
+Velg «Arkiv og eksport» og avgrens utvalget. Første vellykkede datakjøring lager arkivfilen. Arkivet vokser fra snapshotet som da er tilgjengelig. Ordinær lokal innhenting skriver både `docs/data.json` og `docs/archive.json`.
+
+- I ArcGIS Pro kan du importere GeoJSON via «JSON To Features». Velg punktfilen for skredsaker med punktgeometri, eller vegstrekningsfilen for linjegeometri.
+- For koordinatfestede CSV-poster kan du bruke «XY Table To Point» med `lengdegrad` som X, `breddegrad` som Y og WGS 1984. Hele CSV-tabellen inkluderer også poster uten punktgeometri.
+- Bruk `posisjonskvalitet` og `posisjonsgrunnlag` ved videre kartarbeid. En post merket «indirekte forslag» er en utledet stedsreferanse.
+
 ## Kjente begrensninger
 
 - Mediesakene hentes via Google Nyheter. Lenkene går via Google og videresender til artikkelen.

@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+import archive_store
 import datex
 import linkage
 import regobs
@@ -431,11 +432,17 @@ def main():
         "traffic": traffic, "traffic_source_status": traffic_status,
         "incident_proposals": links, "indirect_positions": indirect,
     }
+    updated = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    try:
+        if archive_store.update_archive(DATA.with_name("archive.json"), prev, new, updated, article_key):
+            print("Historisk kildearkiv oppdatert.")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"Historisk arkiv kunne ikke oppdateres: {type(error).__name__}", file=sys.stderr)
     old_cmp = {k: prev.get(k) for k in new}
     if old_cmp == new:
         print("Ingen endringer.")
         return
-    new["updated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    new["updated"] = updated
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Skrev {len(articles)} saker og {len(warnings)} varsler.")

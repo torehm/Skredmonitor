@@ -86,6 +86,14 @@ Koblingsvurderinger lagrer forslag, regelgrunnlag og evt. erstatningspost. Nytt 
 
 Punktvurderinger lagrer originalreferansen, forrige viste posisjon og eventuelt et manuelt punkt. Ved endret originalgrunnlag vises kildepunktet igjen, og den lokale korrigeringen ligger fortsatt i loggen. En DATEX-linje kan følges opp gjennom koblinger, mens punktkorrigering er tilgjengelig for saker som kan vises som punkt. Rå kildedata, varsler og innhentingsregler påvirkes ikke.
 
+## Historisk kildearkiv fra v0.9.0
+
+`docs/archive.json` har kontrakt `version: 1`, oppstartstid `started` og `records`. Hver arkivpost har `category`, stabil `key` og siste tilgjengelige kildepost i `record`. Medier bruker samme lenkenøkkel som ved deduplisering. Regobs og DATEX bruker kilde-ID. Et indirekte posisjonsforslag fra datakjøringen ligger separat i `indirect` med kildereferanse.
+
+Arkiveringen starter med forrige og nytt situasjonssnapshot ved første vellykkede kjøring. Kildeposter beholdes når de faller ut av de løpende datasettene. Historiske revisjoner av samme post lagres ikke som egne rader. Eldre data utover startgrunnlaget blir ikke tilbakefylt. Arkivet inneholder kildeposter, så kilder om samme skred kan gi flere rader. NVE-varsler og lokale vurderinger ligger utenfor kildearkivet. Arkivfilen oppdateres bare ved endret innhold. Ved en arkivfeil bevares forrige fil, og situasjonssiden kan fortsatt oppdateres.
+
+CSV bruker UTF-8 med BOM. Den inkluderer også poster uten kartgeometri og har egne felt for breddegrad, lengdegrad, posisjonskvalitet og posisjonsgrunnlag. Vegstrekninger har tomme koordinatfelt i CSV. GeoJSON har separate FeatureCollections for Point og MultiLineString i WGS 84 med lengdegrad først. En vegstrekning beholdes som linje. Utledede mediepunkt er merket «indirekte forslag» og har kilde-ID som grunnlag.
+
 ## Videre modell
 
 Skill en fysisk hendelse fra kildeposter. Behold hver medieartikkel, Regobs-registrering og vegmelding med kildeidentitet, originaladresse, opprinnelig tidsinformasjon og eventuelle originalkoordinater. Skill publiserings-, observasjons- og hendelsestid, og bevar tidsoppløsning når tidspunktet er omtrentlig. Bevar eventuell vegstrekning som strekning.

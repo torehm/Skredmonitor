@@ -1,5 +1,16 @@
 # Prosjektstatus
 
+## v0.9.0 – historisk arkiv, statistikk og eksport, 6. desember 2026
+
+Utviklingsgren `dev/v0.9.0` bygger på [v0.8.0](https://github.com/torehm/Skredmonitor/pull/8).
+
+- Innhentingen oppdaterer en separat arkivfil som beholder poster etter at de faller ut av den løpende historikken. Arkivet starter med tilgjengelige snapshots, uten tilbakefylling av eldre kilder.
+- Arkivvisningen gir filtrert liste, statistikk og CSV- og GeoJSON-eksport. GeoJSON skiller punkter fra vegstrekninger. Lokale vurderinger og NVE-varsler inngår ikke i kildearkivet.
+- 30 Python-tester og sju Node-tester bestod lokalt. Det private testmiljøet på `/v0.9.0/` inneholder syntetiske poster fra flere måneder. Chromium bestod på 320, 390, 768 og 1440 piksler. GDAL åpnet CSV samt de separate GeoJSON-filene og identifiserte punkt og vegstrekninger i WGS 84.
+- Arkivet er én statisk JSON-fil som lastes ved åpning. Filstørrelse og lagring må vurderes dersom datamengden blir stor.
+
+Neste steg er v1.0.0 med samlet testing og klargjøring for godkjenning.
+
 ## v0.8.0 – manuell kvalitetssikring, 6. desember 2026
 
 Utviklingsgren `dev/v0.8.0` bygger på [v0.7.0](https://github.com/torehm/Skredmonitor/pull/7).

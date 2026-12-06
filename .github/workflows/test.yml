@@ -20,5 +20,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Test lokal kvalitetssikring
-        run: node --test tests/test_review.mjs
+      - name: Test nettlesermoduler
+        run: node --test tests/test_review.mjs tests/test_archive.mjs
