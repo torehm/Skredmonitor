@@ -13,4 +13,8 @@ Fra 1050 piksler bredde vises kart og liste sammen som standard. Brukeren kan og
 - Leaflet og OpenStreetMap viser eksisterende artikkelmarkører og aktive varselmarkører med tegnforklaring og kartkreditering. Punktplassering for mediesaker er omtrentlig, og varselmarkørene viser kommunesentre. Mediesaker og varseldetaljer er tilgjengelige når Leaflet ikke kan lastes.
 - Siste endring av data vises i toppfeltet. Bunnfeltet har versjon og en endringslogg som kan åpnes på siden. Regobs og vegmeldinger står som senere leveranser i veikartet.
 
-Tidsfilter og datamodell hører til v0.3.0. Kartlag, gruppering av overlappende punkter, fullskjerm og bedre geografisk nøyaktighet hører til v0.4.0. Angi posisjonens kvalitet når denne vises, særlig for indirekte eller omtrentlige treff.
+## v0.3.0
+
+Publiseringstidsfilteret har valgene siste 24 timer, 7 døgn, 21 døgn og hele historikken. Det gjelder mediesaker, områdeantall og artikkelmarkører. NVE-status følger varselets egen gyldighet. Filteret tar med begge tidsgrensene i valgte perioder helt frem til nå. Oppslag med ukjent publiseringstid er tilgjengelige under hele historikken og merkes i listen. Valget lagres lokalt i nettleseren.
+
+Kartlag, gruppering av overlappende punkter, fullskjerm og bedre geografisk nøyaktighet hører til v0.4.0. Angi posisjonens kvalitet når denne vises, særlig for indirekte eller omtrentlige treff.

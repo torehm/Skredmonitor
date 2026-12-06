@@ -60,7 +60,7 @@ def google_news_url(query):
 
 
 def parse_feed(xml_bytes, fallback_source):
-    """Returnerer liste med dicts: title, url, source, published (ISO, UTC)."""
+    """Les medieoppslag. Publiseringstid er ISO 8601 i UTC eller None."""
     root = ET.fromstring(xml_bytes)
     out = []
     for item in root.iter("item"):
@@ -75,10 +75,11 @@ def parse_feed(xml_bytes, fallback_source):
             title = title[: -len(suffix)].strip()
         pub = item.findtext("pubDate")
         try:
-            d = parsedate_to_datetime(pub).astimezone(dt.timezone.utc)
-        except Exception:  # noqa: BLE001
-            d = dt.datetime.now(dt.timezone.utc)
-        out.append({"title": title, "url": link, "source": source, "published": d.isoformat(timespec="seconds")})
+            date = parsedate_to_datetime(pub)
+            published = date.astimezone(dt.timezone.utc).isoformat(timespec="seconds") if date.tzinfo else None
+        except (ValueError, TypeError, OverflowError):
+            published = None
+        out.append({"title": title, "url": link, "source": source, "published": published})
     return out
 
 
@@ -98,8 +99,52 @@ def detect_places(text):
     return {m.group(0) for m in SF_RE.finditer(text)} | {m.group(0) for m in HO_RE.finditer(text)}
 
 
-def norm_key(title):
-    return re.sub(r"[^0-9a-zæøå]", "", title.lower())[:70]
+def article_key(url):
+    """Behold hele lenken, med unntak av visningsparameter på Google RSS-lenker."""
+    google = re.fullmatch(r"(https://news\.google\.com/rss/articles/[A-Za-z0-9_-]+)(?:\?oc=\d+)?", url)
+    return google.group(1) if google else url
+
+
+def article_observation(article):
+    return {
+        "title": article["title"],
+        "url": article["url"],
+        "source": article["source"],
+        "published": None if article.get("publication_estimated") else article["published"],
+    }
+
+
+def merge_article(group, article):
+    group["regions"] = sorted(set(group["regions"]) | set(article["regions"]))
+    group["places"] = sorted(set(group.get("places", [])) | set(article.get("places", [])))
+    group["trusted"] = bool(group.get("trusted") or article.get("trusted"))
+    for field in ("also", "observations"):
+        for entry in article.get(field, []):
+            if entry not in group[field]:
+                group[field].append(entry)
+
+
+def refine_publication(article):
+    times = [entry["published"] for entry in article["observations"] if entry["published"]]
+    article["publication_estimated"] = not times
+    article["published"] = min(times, key=dt.datetime.fromisoformat) if times else article["first_seen"]
+
+
+def group_existing_articles(existing):
+    """Grupper like hovedlenker og bevar ID, hovedoppslag og tidligste først sett."""
+    groups = {}
+    for original in sorted(existing, key=lambda a: (dt.datetime.fromisoformat(a["first_seen"]), a["id"])):
+        key = article_key(original["url"])
+        article = {
+            **original,
+            "also": list(original.get("also", [])),
+            "observations": list(original.get("observations") or [article_observation(original)]),
+        }
+        if key in groups:
+            merge_article(groups[key], article)
+        else:
+            groups[key] = article
+    return groups
 
 
 def build_tasks():
@@ -137,11 +182,13 @@ def names_a_place(title):
 def collect_articles(existing):
     now = dt.datetime.now(dt.timezone.utc)
     cutoff = now - dt.timedelta(days=CFG["keep_days"])
-    # Rydd bort gamle saker fra blokkerte kilder, og nasjonale saker uten stedstilknytning
-    by_id = {
-        a["id"]: a for a in existing
+    # Grupper historikken først, slik at senere treff beholder opprinnelige ID-er.
+    groups = group_existing_articles(
+        a for a in existing
         if not is_blocked(a["source"]) and (a["regions"] != ["annet"] or a.get("trusted"))
-    }
+        and dt.datetime.fromisoformat(a["published"]) >= cutoff
+    )
+    seen = now.isoformat(timespec="seconds")
     ok = failed = 0
     for name, url, default, strict, trusted in build_tasks():
         try:
@@ -156,31 +203,34 @@ def collect_articles(existing):
                 continue
             if strict and not names_a_place(it["title"]):
                 continue
-            if dt.datetime.fromisoformat(it["published"]) < cutoff:
-                continue
-            aid = hashlib.sha1(norm_key(it["title"]).encode()).hexdigest()[:12]
-            regions = detect_regions(it["title"], default)
-            places = detect_places(it["title"])
-            if aid in by_id:
-                a = by_id[aid]
-                a["regions"] = sorted(set(a["regions"]) | regions)
-                a["places"] = sorted(set(a.get("places", [])) | places)
-                a["trusted"] = bool(a.get("trusted") or trusted)
-                if it["source"] != a["source"] and all(o["source"] != it["source"] for o in a.get("also", [])):
-                    a.setdefault("also", []).append({"source": it["source"], "url": it["url"]})
+            key = article_key(it["url"])
+            article = {
+                **it,
+                "id": "url-" + hashlib.sha256(key.encode()).hexdigest()[:20],
+                "first_seen": seen,
+                "regions": sorted(detect_regions(it["title"], default)),
+                "places": sorted(detect_places(it["title"])),
+                "also": [],
+                "trusted": trusted,
+                "observations": [article_observation(it)],
+            }
+            if key in groups:
+                merge_article(groups[key], article)
             else:
-                by_id[aid] = {
-                    "id": aid, "title": it["title"], "url": it["url"], "source": it["source"],
-                    "published": it["published"], "first_seen": now.isoformat(timespec="seconds"),
-                    "regions": sorted(regions), "places": sorted(places), "also": [], "trusted": trusted,
-                }
+                groups[key] = article
         time.sleep(0.4)
     print(f"Kilder: {ok} ok, {failed} feilet")
     if ok == 0:
         raise SystemExit("Ingen kilder svarte – avbryter uten å endre data.")
-    kept = [a for a in by_id.values() if dt.datetime.fromisoformat(a["published"]) >= cutoff]
-    kept.sort(key=lambda a: a["published"], reverse=True)
-    return kept
+    retained = []
+    for article in groups.values():
+        refine_publication(article)
+        # En senere kildeobservasjon kan datere et tidligere udatert oppslag.
+        if dt.datetime.fromisoformat(article["published"]) >= cutoff:
+            retained.append(article)
+    return sorted(
+        retained, key=lambda a: (dt.datetime.fromisoformat(a["published"]), a["id"]), reverse=True
+    )
 
 
 def collect_ids(obj, found):
@@ -301,12 +351,21 @@ def notify_regions():
 
 
 def find_new(prev, articles):
-    prev_ids = {a["id"] for a in prev.get("articles", [])}
+    previous = prev.get("articles", [])
+    prev_ids = {a["id"] for a in previous}
+    # Eldre tittelgrupper kunne ha egne lenker i also. De er sett tidligere,
+    # selv om de nå blir egne mediesaker når de dukker opp på nytt.
+    prev_links = {
+        article_key(entry["url"])
+        for a in previous
+        for entry in (a, *a.get("also", []))
+    }
     recent = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
     want = notify_regions()
     new_articles = [
         a for a in articles
-        if a["id"] not in prev_ids and want & set(a["regions"])
+        if a["id"] not in prev_ids and article_key(a["url"]) not in prev_links
+        and want & set(a["regions"])
         and dt.datetime.fromisoformat(a["published"]) >= recent
     ]
     new_articles.sort(key=lambda a: a["published"])
@@ -325,7 +384,7 @@ def main():
         warn_err = str(e)[:200]
         warnings = prev.get("warnings", [])
         print(f"NVE feilet: {e}", file=sys.stderr)
-    new = {"articles": articles, "warnings": warnings, "warnings_error": warn_err}
+    new = {"schema_version": 2, "articles": articles, "warnings": warnings, "warnings_error": warn_err}
     old_cmp = {k: prev.get(k) for k in new}
     if old_cmp == new:
         print("Ingen endringer.")

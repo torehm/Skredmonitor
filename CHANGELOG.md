@@ -1,5 +1,11 @@
 # Endringslogg
 
+## v0.3.0 – til gjennomgang
+
+- Lagt til tidsfilter for mediesaker i kart og liste. Valget lagres i nettleseren og gjelder også områdetellerne.
+- Innført datakontrakt 2 med kildeobservasjoner og eksplisitt merking av ukjent publiseringstid.
+- Slår sammen oppslag med samme lenke selv når overskriften endres. Bevarer tidligere ID-er og hvilke lenker som allerede er sett.
+
 ## v0.2.0 – til gjennomgang
 
 - Lagt til et responsivt dashbord med kombinert kart og liste på store skjermer og egne visninger for kart og liste.
