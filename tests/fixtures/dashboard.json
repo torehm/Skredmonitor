@@ -1,0 +1,62 @@
+{
+  "updated": "2026-12-06T09:00:00+01:00",
+  "warnings_error": null,
+  "warnings": [
+    {
+      "id": "test-ho",
+      "level": 3,
+      "text": "Syntetisk jordskredvarsel for Voss.",
+      "areas": ["Voss"],
+      "regions": ["ho"],
+      "valid_from": "2026-12-06T00:00:00+01:00",
+      "valid_to": "2026-12-08T00:00:00+01:00"
+    },
+    {
+      "id": "test-sf",
+      "level": 2,
+      "text": "Syntetisk jordskredvarsel for Sunnfjord.",
+      "areas": ["Sunnfjord"],
+      "regions": ["sf"],
+      "valid_from": "2026-12-06T00:00:00+01:00",
+      "valid_to": "2026-12-07T00:00:00+01:00"
+    }
+  ],
+  "articles": [
+    {
+      "id": "test-ho",
+      "title": "TEST: Steinsprang ved Voss",
+      "url": "https://example.invalid/voss",
+      "source": "Testavis Hordaland",
+      "published": "2026-12-05T13:00:00+01:00",
+      "first_seen": "2026-12-05T13:10:00+01:00",
+      "regions": ["ho"],
+      "places": ["Voss"],
+      "also": [],
+      "trusted": false
+    },
+    {
+      "id": "test-sf",
+      "title": "TEST: Steinsprang stengjer vegen i Førde – køyr forsiktig",
+      "url": "https://example.invalid/forde",
+      "source": "Testavis Sogn og Fjordane",
+      "published": "2026-12-05T12:00:00+01:00",
+      "first_seen": "2026-12-05T12:10:00+01:00",
+      "regions": ["sf"],
+      "places": ["Førde"],
+      "also": [],
+      "trusted": false
+    },
+    {
+      "id": "test-annet",
+      "title": "TEST: Snøskred omtalt utan kjent posisjon",
+      "url": "https://example.invalid/skred",
+      "source": "Testavis Vestland",
+      "published": "2026-12-05T11:00:00+01:00",
+      "first_seen": "2026-12-05T11:10:00+01:00",
+      "regions": ["annet"],
+      "places": [],
+      "also": [],
+      "trusted": true
+    }
+  ]
+}

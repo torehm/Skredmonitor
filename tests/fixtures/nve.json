@@ -1,0 +1,19 @@
+[
+  {
+    "Id": 100,
+    "ActivityLevel": 2,
+    "MainText": "Syntetisk observasjon av jordskredfare ved Førde.",
+    "MunicipalityList": [{"Id": 4647, "Name": "Sunnfjord"}],
+    "ValidFrom": "2026-12-06T00:00:00+01:00",
+    "ValidTo": "2026-12-07T00:00:00+01:00"
+  },
+  {
+    "MasterId": 101,
+    "DangerLevel": "3",
+    "WarningText": "Syntetisk jordskredvarsel for Voss.",
+    "MunicipalityList": [{"Id": 4621, "Name": "Voss"}, {"Id": 301, "Name": "Oslo"}],
+    "ValidFrom": "2026-12-06T00:00:00+01:00",
+    "ValidTo": "2026-12-08T00:00:00+01:00"
+  },
+  {"Id": 102, "ActivityLevel": 1}
+]

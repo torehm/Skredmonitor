@@ -1,0 +1,45 @@
+# Prosjektstatus
+
+## v0.1.0 – teknisk gjennomgang, 6. desember 2026
+
+Gjennomgått alle seks versjonerte kildefiler ved startpunkt `309389a` i `torehm/Skredmonitor`. Utviklingsgren er `dev/v0.1.0`. Produksjon er [Skredmonitor på GitHub Pages](https://torehm.github.io/Skredmonitor/).
+
+### Arkitektur og drift
+
+- `fetch.py` bruker Python-standardbiblioteket. `config.json` styrer 69 medieoppgaver, hvorav 68 går til Google Nyheter og én til den direkte NRK-strømmen. Innhentingen går serielt med pauser, opptil to forsøk, 25 sekunders tidsavbrudd per forsøk og filtrering på tittel, kilde og region. Mediehistorikken er satt til 21 dager.
+- NVE/Varsom hentes via jordskred-API-et for Vestland, for inneværende dato og to dager frem. Varsler fra nivå 2 tas med. Tidligere varsler beholdes ved feil. Hvis alle mediekildene feiler, stopper kjøringen før NVE og før data skrives.
+- `docs/index.html` leser `docs/data.json` og viser separat liste og Leaflet-kart. Les [design](DESIGN.md) og [datamodell](DATA_MODEL.md).
+- NTFY sender nye mediesaker publisert siste døgn når `NTFY_TOPIC` er satt. Sogn og Fjordane inngår alltid i regionfilteret, mens den konfigurerte perioden for Hordaland utløp 12. november 2026 kl. 16.00. Over fem nye saker gir ett samlevarsel. NVE-varsler sendes ikke som push.
+- Produksjonsjobben `oppdater.yml` har cron hvert 15. minutt, manuell start, global samtidighetsgruppe, åtte minutters grense og `contents: write`. Den sender eventuell push før datacommit og presser data tilbake til grenen jobben kjører på. Pages er konfigurert med `main:/docs`. De fem siste observerte produksjonskjøringene hadde status «success», som bare bekrefter at jobben fullførte.
+
+### Bekreftede funn
+
+| Funn | Observasjon og konsekvens |
+| --- | --- |
+| Duplikater | Snapshotet inneholder 45 artikler og 45 unike ID-er. Fem eksakte hovedlenker forekommer to ganger. For eksempel har NRK-oppslagene `9ddb2c4f2cd0` og `52cc7e26dab7` samme lenke med ulike titler. Sogn Avis har i tillegg to sannsynlige varianter av «Ras stengjer Undredalsvegen» med ulike Google-lenker. Sistnevnte krever originalkilde for sikker verifisering. |
+| Feilkoding | Firda-oppslaget `8c602873f9aa` inneholder «Meldt om steinsprang pÃ¥ E39: â€“â Â KÃ¸yr forsiktig - Firda». Feilen ligger allerede i JSON fra `054bcd8`. HTML, konfigurasjon og JSON er gyldig UTF-8. RSS-parseren bevarer både korrekte norske tegn og allerede ødelagt tekst når XML-kodingen er gyldig. Nøyaktig ledd der Firda-teksten ble ødelagt, er ukjent. |
+| Kart | 23 av 45 oppslag mangler stedsnavn og vises bare i listen. Regionfallback fra søk kan gi misvisende region. Stedsnavn kan være del av et kildenavn, og kartets forskyvning flytter artikkelpunktet ytterligere fra det faktiske skredpunktet. |
+| NVE-status | Frontend viser «aktive» basert på region, uten å sammenligne gyldighet med nåtid. Fremtidige varsler og gamle varsler beholdt ved kildefeil kan dermed se aktive ut. Ved tom liste og kildefeil vil statusknappen fortsatt si «Ingen aktive varsel». Feilmeldingen finnes i detaljene. |
+| Oppdateringsstatus | Tidsstempelet angir siste endring av data. Delvis mediesvikt og kjøringer uten endringer kan ikke leses ut fra tidsstempelet. Frontend laster data én gang ved sideåpning. |
+| Kildetilgang | Ett målrettet Google Nyheter-søk og NVE for 6.–8. desember svarte med HTTP 200. NVE-svaret inneholdt 129 poster på nivå 1. Direkte NRK RSS svarte HTTP 403 fra testmiljøet med samme klient som innhentingen. Begrensningen er bekreftet fra denne kjøremaskinen. |
+
+### Teknisk gjeld og sikkerhetsrisikoer
+
+- Tittelbasert deduplisering overser endrede overskrifter og kan slå sammen separate artikler som har samme normaliserte tittel eller samme innledning på 70 tegn. Kildealiaser og Google-videresendinger gjør kildeidentitet usikker. Ved migrering av ID-er må tidligere observasjoner bevares slik at de ikke utløser nye varsler.
+- Feil tegnkoding kan påvirke regiontreff, stedsnavn og deduplisering. Undersøk rå RSS-bytes, XML-deklarasjon og kildeoverskrift før en eventuell målrettet reparasjon.
+- Serielle kildetidsavbrudd kan overskride grensen i Actions. En helt mislykket medieinnhenting stopper også varseloppdatering fra NVE. En manglende eller ugyldig publiseringsdato kan få en gammel sak til å fremstå som ny.
+- Tekst interpolert i HTML blir escaped. Artikkel- og alternativlenker fra eksterne kilder mangler en eksplisitt HTTP(S)-kontroll før de brukes i liste og kart. Kontroller URL-skjema ved neste endring som berører datavalidering.
+- Automatisk commit og push med skrivetilgang bør vurderes sammen med produksjonens grenregler. Manuell kjøring av produksjonsjobben kan velge gren og bruke produksjonens emne. Testjobben har separat trigger, lesetilgang og lokale data. Push før vellykket datacommit kan gi duplikat ved ny kjøring.
+- NTFY bruker et emne fra GitHub Secrets og sender artikkeltittel og lenke til konfigurert server. Eksisterende tilgangsregler på serveren ble ikke inspisert. Tilgang til abonnement og publisering bør inngå i gjennomgang av varslingsoppsettet.
+- Leaflet bruker integritetssjekk. Kart og skrifter avhenger av eksterne tjenester. Manglende Leaflet kan gi kartfeil og misvisende melding om manglende data. Kombinert visning, tidsfilter, kartlag, gruppering og fullskjerm ligger i veikartet.
+
+### Verifisering
+
+- Python 3.12 ga åtte beståtte tester og én forventet feil. Kjøringen bruker lokale RSS- og NVE-svar, fast testtid og midlertidige datafiler. Testene dekker blant annet normalisering av tid, tegnkoding, regioner, filtrering, duplikatsymptom, NVE-fallback, varselutvalg og sperret nettverk. Duplikatkontrollen er markert som forventet feil fram til retting.
+- Chromium med Playwright bestod ved 1440 × 900, 768 × 1024 og 390 × 844. Kontrollene dekket regionbytte, kildefilter, liste, kartmarkører og kartfliser, varselvisning, tegn, oppdateringstid, lagrede valg og systemtema. Hodeløs Chromium krevde at sertifikatfeil fra miljøets proxy ble ignorert i den lokale testkjøringen.
+- Testmiljøet bruker en separat dokumentrot med uendret HTML og syntetisk `data.json`. Ingen innhentingsjobb eller NTFY-innstillinger inngår.
+- Publisert HTML og JSON samsvarte byte for byte med snapshotet etter arbeidet. GitHub viste fortsatt `main:/docs` som Pages-kilde og `309389a` som spiss for `main`.
+
+Utviklingsgrenen er klar lokalt. GitHub avviste push med HTTP 403 fordi Codex-koblingen mangler tilgang til repositoryet. Pull request og GitHub-testkjøring avventer tilgang.
+
+Neste godkjente steg etter gjennomgang av v0.1.0 er den responsive dashbordstrukturen i v0.2.0, med tydelig NVE-status og bevarte region-, kilde- og visningsvalg.

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Lokale testdata</title>
+    <item>
+      <title>Steinsprang stengjer vegen i Førde – køyr forsiktig - Testavis</title>
+      <link>https://example.invalid/forde</link>
+      <source>Testavis</source>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Steinsprang stengjer vegen i Førde – køyr forsiktig</title>
+      <link>https://example.invalid/forde-ny-lenke</link>
+      <source>Testavis</source>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Steinsprang stengjer vegen i Førde – køyr forsiktig</title>
+      <link>https://example.invalid/forde-andre-kilde</link>
+      <source>Eksempelavis</source>
+      <pubDate>Sat, 05 Dec 2026 09:01:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Vegen i Førde er open etter steinsprang</title>
+      <link>https://example.invalid/forde</link>
+      <source>Testavis</source>
+      <pubDate>Sat, 05 Dec 2026 10:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Snøskred ved Årdal og Sørfjorden – æ, ø og å</title>
+      <link>https://example.invalid/ardal</link>
+      <pubDate>Sat, 05 Dec 2026 11:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Ny tursti i Førde</title>
+      <link>https://example.invalid/tursti</link>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Gammalt steinskred i Førde</title>
+      <link>https://example.invalid/gammal</link>
+      <pubDate>Sun, 01 Nov 2026 08:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
