@@ -43,7 +43,7 @@ Kildestatus vises ved manglende tilgang og ved innhentingsfeil. Ved feil kan sis
 
 ## v0.8.0
 
-Åpne «Koblingsforslag» på et listekort og velg «Vurder kobling». Der kan du godkjenne, avvise, sette forslaget tilbake til vurdering eller bytte til en annen tilgjengelig kildepost. «Vurder kartpunkt» åpner et skjema der originalreferansen er synlig og et nytt punkt kan registreres med bredde- og lengdegrad. Bruk desimalpunktum eller desimalkomma. Brukeren må skrive en begrunnelse for hver handling.
+Åpne «Koblingsforslag» på et listekort og velg «Vurder kobling». Der kan du godkjenne, avvise, sette forslaget tilbake til vurdering eller bytte til en annen tilgjengelig kildepost. «Vurder kartpunkt» åpner et skjema med originalreferansen og et kart. Trykk på ønsket sted for å fylle inn bredde- og lengdegrad. Du kan justere feltene med desimalpunktum eller desimalkomma. Ved kartfeil kan du fortsatt angi koordinatene i feltene. Brukeren må skrive en begrunnelse for hver handling.
 
 «Lokal vurderingslogg» viser avgjørelser, tidspunkt, begrunnelse og kildesnapshot. Vurderingene gjelder nettleseren der de registreres. De deles ikke med andre brukere, og nettleserens sletting av nettsteddata fjerner dem.
 
