@@ -71,6 +71,16 @@ main.wrap{padding-block:22px 32px}
 .review-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .review-fields [role="alert"]{color:var(--ink);background:var(--lvl4bg);padding:6px;border-radius:5px}
 .review-log li+li{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.archive-dialog{width:min(840px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.archive-filters,.archive-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin-top:10px}
+.archive-filters label{font-size:.84rem;display:grid;gap:2px}
+.archive-filters :is(input,select){min-width:0;width:100%;font:inherit}
+.archive-stats details{background:var(--soft);padding:8px;border-radius:6px}
+.archive-stats table{width:100%;text-align:left;font-size:.82rem}
+.archive-stats th{font-weight:400;overflow-wrap:anywhere}
+.archive-stats td{text-align:right}
+#archive-rows{margin-block:8px}
+#archive-dialog button:disabled{opacity:.5;cursor:default}
 .review-dialog{max-height:calc(100dvh - 32px);overflow:auto}
 .pin-indirect{background:#fff;color:#804b16;border:2px dashed #804b16}
 .incident-links{margin-top:7px;color:var(--muted);font-size:.77rem}
@@ -246,6 +256,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
       <option value="no">Traff ikke veg</option>
       <option value="unknown">Ukjent vegtreff</option>
     </select>
+    <button type="button" id="archive-open" class="text-button">Arkiv og eksport</button>
     <button type="button" id="review-log-open" class="text-button">Lokal vurderingslogg</button>
     <p id="traffic-source" class="panel-meta" role="status" hidden></p>
     <div id="regobs-source" class="panel-meta" hidden>
@@ -319,7 +330,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 
   <footer>
     <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
-    <button type="button" id="changes-open" class="text-button">v0.8.0 · Endringslogg</button>
+    <button type="button" id="changes-open" class="text-button">v0.9.0 · Endringslogg</button>
   </footer>
 </main>
 <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"></dialog>
@@ -328,6 +339,8 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <h2 id="changes-title">Endringslogg</h2>
     <form method="dialog"><button type="submit">Lukk</button></form>
   </div>
+  <h3>v0.9.0</h3>
+  <p>Historisk kildearkiv, statistikk og eksport til CSV og GeoJSON.</p>
   <h3>v0.8.0</h3>
   <p>Lokal gjennomgang av koblinger og kartpunkt med begrunnelse og vurderingslogg.</p>
   <h3>v0.7.0</h3>
@@ -346,6 +359,41 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
   <p>Teknisk gjennomgang, lokalt testmiljø og automatiserte tester.</p>
 </dialog>
 
+<dialog id="archive-dialog" class="dialog archive-dialog" aria-labelledby="archive-title">
+  <div class="dialog-head"><h2 id="archive-title">Historisk arkiv</h2>
+    <button type="button" data-close="archive-dialog">Lukk</button>
+  </div>
+  <p>Arkivet teller kildeposter. Flere kilder kan omtale samme skred.</p>
+  <p id="archive-status" role="status"></p>
+  <div id="archive-content" hidden>
+    <form id="archive-filters" class="archive-filters">
+      <label>Fra dato<input type="date" name="from"></label>
+      <label>Til dato<input type="date" name="to"></label>
+      <label>Kildetype<select name="category"><option value="">Alle</option><option value="media">Medier</option><option value="regobs">Regobs</option><option value="traffic">Vegmeldinger</option></select></label>
+      <label>Område<select name="region"><option value="">Hele Vestland</option><option value="sf">Sogn og Fjordane</option><option value="ho">Hordaland</option></select></label>
+      <label>Skredtype<select name="type"><option value="">Alle</option></select></label>
+      <label>Vegtreff<select name="road"><option value="">Alle</option><option>Ja</option><option>Nei</option><option>Ukjent</option></select></label>
+      <button type="reset">Nullstill</button>
+    </form>
+    <h3>Statistikk for utvalget</h3>
+    <p id="archive-total" role="status"></p>
+    <div id="archive-stats" class="archive-stats"></div>
+    <h3>Eksport</h3>
+    <div class="review-actions">
+      <button type="button" data-export="csv">CSV · alle poster</button>
+      <button type="button" data-export="points">GeoJSON · punkt</button>
+      <button type="button" data-export="lines">GeoJSON · vegstrekninger</button>
+    </div>
+    <p class="meta">CSV inkluderer poster uten kartposisjon. GeoJSON inkluderer bare poster med valgt geometritype.</p>
+    <h3>Kildeposter</h3>
+    <ul id="archive-rows" class="review-log"></ul>
+    <div class="review-actions">
+      <button type="button" id="archive-prev">Forrige</button>
+      <span id="archive-page" role="status"></span>
+      <button type="button" id="archive-next">Neste</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="review-dialog" class="dialog review-dialog" aria-labelledby="review-title">
   <div class="dialog-head"><h2 id="review-title">Kvalitetssikring</h2>
     <button type="button" data-close="review-dialog">Lukk</button>
@@ -375,6 +423,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script type="module">
 import {REVIEW_PREFIX, readReviewLog, writeReview, latestReviews, reviewBasis, positionBasis, parsePosition} from "./review.mjs";
+import {archiveRows,selectRows,counts,toCsv,toGeoJson} from "./archive.mjs";
 
 const TABS = [["alle","Hele Vestland"],["sf","Sogn og Fjordane"],["ho","Hordaland"]];
 const LEVEL = {2:["Gult nivå","l2"],3:["Oransje nivå","l3"],4:["Rødt nivå","l4"]};
@@ -1312,6 +1361,94 @@ window.addEventListener("storage", event => {
   if (dataState === "ready") render(false);
 });
 reloadReviews();
+
+const archiveDialog = document.getElementById("archive-dialog");
+const archiveFilters = document.getElementById("archive-filters");
+const archiveStatus = document.getElementById("archive-status");
+const archivePrev = document.getElementById("archive-prev");
+const archiveNext = document.getElementById("archive-next");
+const archivePageSize = 25;
+let historicalRows, selectedHistory, archivePage = 0;
+
+function archiveStats(title, groups){
+  return `<details><summary>${title}</summary>${groups.length ?
+    `<table aria-label="${title}"><tbody>${groups.map(([name,count]) =>
+      `<tr><th scope="row">${esc(name)}</th><td>${count}</td></tr>`).join("")}</tbody></table>` : "<p>Ingen poster.</p>"}</details>`;
+}
+
+function renderArchive(){
+  const filters = Object.fromEntries(new FormData(archiveFilters));
+  const invalidRange = filters.from && filters.to && filters.from > filters.to;
+  selectedHistory = invalidRange ? [] : selectRows(historicalRows,filters);
+  const total = selectedHistory.length;
+  const points = selectedHistory.filter(row => row.point).length;
+  const lines = selectedHistory.filter(row => row.lines.length).length;
+  document.getElementById("archive-total").textContent = invalidRange
+    ? "Fra dato må være før eller lik til dato."
+    : `${total} ${total === 1 ? "kildepost" : "kildeposter"} · ${points} punkt · ${lines} vegstrekninger · ${total - points - lines} uten geometri`;
+  const byCount = groups => groups.sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0],"nb"));
+  const months = counts(selectedHistory,row => [row.day ? row.day.slice(0,7) : "Ukjent dato"])
+    .sort((a,b) => a[0] === "Ukjent dato" ? 1 : b[0] === "Ukjent dato" ? -1 : b[0].localeCompare(a[0]));
+  document.getElementById("archive-stats").innerHTML = [
+    archiveStats("Kildetype",byCount(counts(selectedHistory,row => [row.kind]))),
+    archiveStats("Skredtype",byCount(counts(selectedHistory,row => row.types))),
+    archiveStats("Vegtreff",byCount(counts(selectedHistory,row => [row.road_hit]))),
+    archiveStats("Per måned",months)
+  ].join("");
+  const pages = Math.max(1,Math.ceil(total / archivePageSize));
+  archivePage = Math.max(0,Math.min(archivePage,pages - 1));
+  archivePrev.disabled = archivePage === 0;
+  archiveNext.disabled = archivePage + 1 >= pages;
+  document.getElementById("archive-page").textContent = total ? `Side ${archivePage + 1} av ${pages}` : "Ingen poster i utvalget";
+  document.getElementById("archive-rows").innerHTML = selectedHistory.slice(archivePage * archivePageSize,
+    (archivePage + 1) * archivePageSize).map(row => {
+    const url = linkUrl(row.url);
+    const title = url ? `<a href="${url}" rel="noopener">${esc(row.title)}</a>` : esc(row.title);
+    return `<li>${title}<br><span class="meta">${esc([row.day || "Ukjent dato",row.source,row.place,row.quality].filter(Boolean).join(" · "))}</span></li>`;
+  }).join("");
+  for (const button of archiveDialog.querySelectorAll("[data-export]")){
+    button.disabled = !({csv:total,points,lines}[button.dataset.export]);
+  }
+}
+
+document.getElementById("archive-open").onclick = async () => {
+  archiveDialog.showModal();
+  if (historicalRows) return;
+  archiveStatus.textContent = "Laster arkivet …";
+  try {
+    const response = await fetch("archive.json",{cache:"no-store"});
+    if (!response.ok) throw new Error("Arkiv utilgjengelig");
+    const archive = await response.json();
+    if (archive.version !== 1 || !Array.isArray(archive.records)) throw new Error("Ukjent arkivformat");
+    historicalRows = archiveRows(archive.records,originalReference,slideTypes,dayKey);
+    archiveStatus.textContent = Number.isFinite(Date.parse(archive.started))
+      ? `Arkivering startet ${dayKey(archive.started)}. Inneholder også poster som fantes ved oppstart.`
+      : "";
+    document.getElementById("archive-content").hidden = false;
+    renderArchive();
+  } catch {
+    archiveStatus.textContent = "Arkivet er utilgjengelig. Det blir opprettet ved første vellykkede innhenting.";
+  }
+};
+archiveFilters.elements.type.append(...availableTypes.map(type => new Option(type,type)));
+archiveFilters.onchange = () => { archivePage = 0; renderArchive(); };
+archiveFilters.onreset = () => { archivePage = 0; setTimeout(renderArchive,0); };
+archivePrev.onclick = () => { archivePage--; renderArchive(); };
+archiveNext.onclick = () => { archivePage++; renderArchive(); };
+for (const button of archiveDialog.querySelectorAll("[data-export]")){
+  button.onclick = () => {
+    const geometry = button.dataset.export;
+    const csv = geometry === "csv";
+    const blob = new Blob([csv ? toCsv(selectedHistory) : JSON.stringify(toGeoJson(selectedHistory,geometry))],
+      {type:csv ? "text/csv;charset=utf-8" : "application/geo+json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = csv ? "skredmonitor-arkiv.csv" : `skredmonitor-${geometry === "points" ? "punkt" : "vegstrekninger"}.geojson`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  };
+}
 
 document.getElementById("changes-open").onclick = () => document.getElementById("changes").showModal();
 const themeSelect = document.getElementById("theme");

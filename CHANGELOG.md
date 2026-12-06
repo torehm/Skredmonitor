@@ -1,5 +1,11 @@
 # Endringslogg
 
+## v0.9.0 – til gjennomgang
+
+- Legger til varig arkivering av medieoppslag, Regobs-registreringer og vegmeldinger.
+- Legger til historiske filtre og statistikk per måned, kildetype, skredtype og vegtreff.
+- Eksporterer utvalget som CSV og GeoJSON med separate filer for punkt og vegstrekninger.
+
 ## v0.8.0 – til gjennomgang
 
 - Legger til lokal godkjenning, avvisning og korrigering av koblingsforslag med begrunnelse.
