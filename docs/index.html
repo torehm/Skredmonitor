@@ -258,6 +258,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     </select>
     <button type="button" id="archive-open" class="text-button">Arkiv og eksport</button>
     <button type="button" id="review-log-open" class="text-button">Lokal vurderingslogg</button>
+    <p id="media-source" class="panel-meta" role="status" hidden>Mediekildene er utilgjengelige. Viser eventuelle sist kjente mediesaker.</p>
     <p id="traffic-source" class="panel-meta" role="status" hidden></p>
     <div id="regobs-source" class="panel-meta" hidden>
       <a class="regobs-credit" href="https://www.regobs.no/"><img src="regobs.ico" width="16" height="16" alt="">Regobs.no</a>
@@ -330,7 +331,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 
   <footer>
     <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
-    <button type="button" id="changes-open" class="text-button">v0.9.0 · Endringslogg</button>
+    <button type="button" id="changes-open" class="text-button">v1.0.0-rc.1 · Endringslogg</button>
   </footer>
 </main>
 <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"></dialog>
@@ -339,6 +340,8 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <h2 id="changes-title">Endringslogg</h2>
     <form method="dialog"><button type="submit">Lukk</button></form>
   </div>
+  <h3>v1.0.0-rc.1</h3>
+  <p>Samlet kildetest, tydelig mediekildestatus og uavhengig oppdatering av NVE ved medieutfall.</p>
   <h3>v0.9.0</h3>
   <p>Historisk kildearkiv, statistikk og eksport til CSV og GeoJSON.</p>
   <h3>v0.8.0</h3>
@@ -423,7 +426,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script type="module">
 import {REVIEW_PREFIX, readReviewLog, writeReview, latestReviews, reviewBasis, positionBasis, parsePosition} from "./review.mjs";
-import {archiveRows,selectRows,counts,toCsv,toGeoJson} from "./archive.mjs";
+import {archiveRows,selectRows,counts,toCsv,toGeoJson,useIndirectMediaPoint} from "./archive.mjs";
 
 const TABS = [["alle","Hele Vestland"],["sf","Sogn og Fjordane"],["ho","Hordaland"]];
 const LEVEL = {2:["Gult nivå","l2"],3:["Oransje nivå","l3"],4:["Rødt nivå","l4"]};
@@ -602,12 +605,12 @@ function otherRecord(link, id){
 
 function automaticReference(article){
   const original = originalReference(article);
-  if (original.coords || article.regobs || article.traffic) return original;
+  if (article.regobs || article.traffic) return original;
   const position = data.indirect_positions?.[article.id];
   const link = linksByRecord.get(article.id)?.find(candidate => candidate.id === position?.proposal_id);
   const evaluation = link && currentLinkReview(link);
   const source = link && !["rejected","replaced"].includes(evaluation?.decision) && otherRecord(link, article.id);
-  if (!source || !Array.isArray(position.coordinates)) return original;
+  if (!source || source.id !== position.source_record_id || !useIndirectMediaPoint(original,position)) return original;
   return {coords:position.coordinates, label:`Indirekte posisjon · ${evaluation?.decision === "approved" ? "kobling godkjent lokalt" : "forslag"} fra ${source.source}`, indirect:true, fromRegobs:source.regobs};
 }
 
@@ -1112,13 +1115,20 @@ function renderWarningLayer(groups){
   }
 }
 
+function showMapError(){
+  document.getElementById("map").hidden = true;
+  document.getElementById("map-error").hidden = false;
+  document.getElementById("map-tools").hidden = true;
+}
+
 function renderMap(items){
   if (typeof L === "undefined"){
-    document.getElementById("map").hidden = true;
-    document.getElementById("map-error").hidden = false;
-    document.getElementById("map-tools").hidden = true;
+    showMapError();
     return;
   }
+  document.getElementById("map").hidden = false;
+  document.getElementById("map-error").hidden = true;
+  document.getElementById("map-tools").hidden = false;
   ensureMap();
   const now = Date.now();
   const warningPoints = new Map();
@@ -1165,7 +1175,14 @@ function applyView(items = filteredArticles().filter(a => inTab(a.regions))){
   document.querySelectorAll("#viewtoggle button").forEach(button => {
     button.setAttribute("aria-pressed", button.dataset.view === visibleView);
   });
-  if (!mapPanel.hidden && dataState !== "loading") renderMap(items);
+  if (!mapPanel.hidden && dataState !== "loading"){
+    try {
+      renderMap(items);
+    } catch (error){
+      showMapError();
+      console.warn("Kartvisningen feilet",error);
+    }
+  }
 }
 
 function render(all=true){
@@ -1485,8 +1502,9 @@ fetch("data.json", {cache:"no-store"}).then(r => {
   sourceRecords = new Map(data.articles.map(article => [article.id,article]));
   linksByRecord = new Map();
   proposalsById = new Map();
-  for (const candidate of d.incident_proposals || []){
-    if (candidate.status !== "proposed" || !candidate.records.every(id => sourceRecords.has(id))) continue;
+  for (const candidate of Array.isArray(d.incident_proposals) ? d.incident_proposals : []){
+    if (candidate?.status !== "proposed" || !Array.isArray(candidate.records) || candidate.records.length !== 2
+      || !Array.isArray(candidate.reasons) || !candidate.records.every(id => sourceRecords.has(id))) continue;
     proposalsById.set(candidate.id,candidate);
     for (const id of candidate.records){
       if (!linksByRecord.has(id)) linksByRecord.set(id,[]);
@@ -1498,6 +1516,7 @@ fetch("data.json", {cache:"no-store"}).then(r => {
   sourceStatus.textContent = d.regobs_error
     ? " · utilgjengelig. Viser eventuelle sist kjente registreringer."
     : ` · ${registrations.length} registreringer`;
+  document.getElementById("media-source").hidden = !d.media_error;
   const trafficSource = document.getElementById("traffic-source");
   trafficSource.hidden = !d.traffic_source_status;
   if (d.traffic_source_status === "disabled") trafficSource.textContent = "Vegmeldinger avventer DATEX-tilgang.";

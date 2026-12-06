@@ -1,5 +1,14 @@
 # Endringslogg
 
+## v1.0.0-rc.1 – til gjennomgang
+
+- Prioriterer registrert skredpunkt fra Regobs foran omtrentlige mediepunkt ved entydige koblingsforslag.
+
+- Legger til en reproduserbar test av hele innhentingen med lokale kildesvar.
+- Holder NVE, Regobs og vegmeldinger i gang ved fullstendig medieutfall, med tydelig status for sist kjente mediesaker.
+- Isolerer kartfeil slik at liste og arkiv fortsatt kan brukes.
+- Dokumenterer verifisering, godkjenning og tilbakeføring av utgivelsen.
+
 ## v0.9.0 – til gjennomgang
 
 - Legger til varig arkivering av medieoppslag, Regobs-registreringer og vegmeldinger.
