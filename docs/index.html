@@ -17,7 +17,7 @@
   --bg:#eef2f1; --surface:#fff; --soft:#f4f7f6; --ink:#152826; --muted:#50635e;
   --line:#d5e0dc; --accent:#155d53; --accent-ink:#fff; --tint:#e5f2ed;
   --header:#102d2a; --header-ink:#f2faf7; --header-muted:#bfd6cd;
-  --sf:#007d6f; --ho:#68539b;
+  --sf:#007d6f; --ho:#68539b; --geo-other:#4b6368;
   --lvl2:#d9a91e; --lvl3:#e17827; --lvl4:#ce453a;
   --lvl2bg:#fff5cf; --lvl3bg:#ffeddf; --lvl4bg:#fce8e6;
   --shadow:0 8px 26px #1a382710;
@@ -97,7 +97,29 @@ main.wrap{padding-block:22px 32px}
 .panel-head h2{font-size:1rem;letter-spacing:-.02em;font-weight:800}
 .meta,.panel-meta,.place-label{color:var(--muted);font-size:.78rem}
 #map{height:clamp(360px,62vh,690px);background:var(--soft);isolation:isolate}
-#map[hidden]{display:none}
+.map-tools{padding:5px 16px;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.map-layers{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:.8rem}
+.map-layers label{display:flex;align-items:center;gap:5px;min-height:35px;cursor:pointer}
+.map-layers input{width:16px;height:16px;accent-color:var(--accent)}
+#map-fullscreen{min-height:36px;font-size:.8rem}
+.map-dialog{margin:0;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:var(--surface);color:var(--ink);overflow:hidden}
+#mapview:fullscreen,#map-dialog #mapview{height:100%;width:100%;border:0;border-radius:0;display:flex;flex-direction:column}
+#mapview:fullscreen #map,#map-dialog #map{height:auto;min-height:0;flex:1}
+.map-markers-info{display:flex;gap:6px 14px;flex-wrap:wrap}
+.map-marker:focus-visible{outline:3px solid #172623;outline-offset:3px;border-radius:50%}
+.map-pin{display:grid;place-items:center;width:100%;height:100%;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #15282680;color:#fff;font-weight:800;font-size:.82rem}
+.pin-sf{background:var(--sf)}
+.pin-ho{background:var(--ho)}
+.pin-other{background:var(--geo-other)}
+.pin-group{background:#244f4a}
+.pin-warning{border-width:3px;color:#241c15;background:#ffffffcc;box-shadow:0 0 0 1px #35241960}
+.pin-warning .warning-number{position:absolute;top:-1px;right:-1px;min-width:16px;text-align:center;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #35241960}
+.pin-level-2{border-color:var(--lvl2)}
+.pin-level-3{border-color:var(--lvl3)}
+.pin-level-4{border-color:var(--lvl4)}
+.map-popup-list li+li{margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
+.map-popup-list span,.map-popup-list a{display:block;overflow-wrap:anywhere}
+.geo-note{font-weight:400}
 .map-info{padding:10px 16px 13px}
 .maplegend{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:.74rem;color:var(--muted)}
 .maplegend span{display:inline-flex;align-items:center;gap:5px}
@@ -202,19 +224,33 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
     <section class="panel" id="mapview" aria-labelledby="map-title" hidden>
       <div class="panel-head">
         <h2 id="map-title">Situasjonskart</h2>
-        <p class="panel-meta" id="map-count"></p>
+        <p class="panel-meta" id="map-count" aria-live="polite"></p>
+      </div>
+      <div class="map-tools" id="map-tools">
+        <div class="map-layers" role="group" aria-label="Kartlag">
+          <label><input type="checkbox" id="layer-media" checked> Mediesaker</label>
+          <label><input type="checkbox" id="layer-warnings" checked> Aktive NVE-varsler</label>
+        </div>
+        <button type="button" class="text-button" id="map-fullscreen" aria-pressed="false">Fullskjerm</button>
       </div>
       <div id="map" role="group" aria-label="Kart over skredsaker og skredvarsler"></div>
       <p class="err map-error" id="map-error" hidden>Kartet kunne ikke lastes. Mediesaker og varsler er tilgjengelige i listen.</p>
       <div class="map-info">
-        <div class="maplegend">
-          <span><i style="background:var(--sf)"></i>Sogn og Fjordane</span>
-          <span><i style="background:var(--ho)"></i>Hordaland</span>
-          <span><i style="background:var(--lvl2)"></i>Gult varsel</span>
-          <span><i style="background:var(--lvl3)"></i>Oransje varsel</span>
-          <span><i style="background:var(--lvl4)"></i>Rødt varsel</span>
+        <div class="map-markers-info">
+          <div class="maplegend" id="media-legend">
+            <span><i style="background:var(--sf)"></i>Sogn og Fjordane</span>
+            <span><i style="background:var(--ho)"></i>Hordaland</span>
+            <span><i style="background:var(--geo-other)"></i>Flere eller ukjent region</span>
+            <span><i style="background:#244f4a"></i>Antall i gruppe</span>
+          </div>
+          <div class="maplegend" id="warning-legend">
+            <span><i style="background:var(--lvl2)"></i>Gult varsel</span>
+            <span><i style="background:var(--lvl3)"></i>Oransje varsel</span>
+            <span><i style="background:var(--lvl4)"></i>Rødt varsel</span>
+          </div>
         </div>
-        <p class="mapnote">Mediesaker vises ved omtrentlige stedsreferanser. NVE-varsler vises ved kommunesentre.</p>
+        <p class="mapnote">Mediepunkt viser omtrentlige stedsreferanser. NVE-markører viser punkter i kommunen. Kommunepunkt © <a href="https://www.kartverket.no/api-og-data/grensedata">Kartverket</a>.</p>
+        <p class="mapnote" id="warning-coverage" hidden>Noen aktive varselområder mangler kartmarkør. Se varseldetaljer for hele utvalget.</p>
       </div>
     </section>
 
@@ -231,14 +267,17 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 
   <footer>
     <p>Medieoppslag via Google Nyheter og RSS. Sjekk <a href="https://www.varsom.no/flom-og-jordskred/">Varsom</a> for farevarsler og <a href="https://www.vegvesen.no/trafikk/">Statens vegvesen</a> for stengte veier.</p>
-    <button type="button" id="changes-open" class="text-button">v0.3.0 · Endringslogg</button>
+    <button type="button" id="changes-open" class="text-button">v0.4.0 · Endringslogg</button>
   </footer>
 </main>
+<dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"></dialog>
 <dialog id="changes" class="dialog" aria-labelledby="changes-title">
   <div class="dialog-head">
     <h2 id="changes-title">Endringslogg</h2>
     <form method="dialog"><button type="submit">Lukk</button></form>
   </div>
+  <h3>v0.4.0</h3>
+  <p>Kartlag, grupperte mediepunkt, fullskjerm og bedre merking av usikre stedsreferanser.</p>
   <h3>v0.3.0</h3>
   <p>Tidsfilter for mediesaker og færre duplikater ved endrede overskrifter.</p>
   <h3>v0.2.0</h3>
@@ -253,11 +292,9 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
 const TABS = [["alle","Hele Vestland"],["sf","Sogn og Fjordane"],["ho","Hordaland"]];
 const LEVEL = {2:["Gult nivå","l2"],3:["Oransje nivå","l3"],4:["Rødt nivå","l4"]};
 
-// Omtrentlege koordinatar (kommunesenter/tettstad) for stadnamn brukt i config.json
-// og offisielle kommunenamn frå NVE. Brukt berre til kartvisning, ikke for filtrering.
+// Omtrentlige stedsreferanser for utvalgte medienavn og kommunenavn fra NVE.
 const COORDS = {
-  "Sogn og Fjordane":[61.45,5.86], "Sogn":[61.23,6.80], "Sunnfjord":[61.4525,5.8569],
-  "Nordfjord":[61.91,6.00], "Kinn":[61.5994,5.0330], "Florø":[61.5994,5.0330], "Flora":[61.5994,5.0330],
+  "Sunnfjord":[61.4525,5.8569], "Kinn":[61.5994,5.0330], "Florø":[61.5994,5.0330], "Flora":[61.5994,5.0330],
   "Askvoll":[61.3539,5.0657], "Fjaler":[61.3987,5.4106], "Førde":[61.4525,5.8569],
   "Gloppen":[61.7756,6.2403], "Stryn":[61.9086,6.7193], "Bremanger":[61.8622,5.1206],
   "Måløy":[61.9357,5.1136], "Stad":[61.9087,6.0000], "Selje":[62.0399,5.2951],
@@ -268,19 +305,65 @@ const COORDS = {
   "Aurland":[60.9064,7.1861], "Flåm":[60.8619,7.1136], "Solund":[61.0833,4.8333],
   "Gulen":[61.0167,5.1333], "Jølster":[61.4953,6.4347], "Naustdal":[61.5167,5.7167],
   "Hornindal":[61.9333,6.4833], "Loen":[61.8667,6.8500], "Fjærland":[61.3978,6.8064],
-  "Hordaland":[60.3913,5.3221], "Bergen":[60.3913,5.3221], "Askøy":[60.4457,5.2089],
-  "Øygarden":[60.5333,4.8667], "Sotra":[60.3339,5.1225], "Alver":[60.5375,5.2847],
+  "Bergen":[60.3913,5.3221], "Askøy":[60.4457,5.2089],
+  "Øygarden":[60.5333,4.8667], "Alver":[60.5375,5.2847],
   "Osterøy":[60.5167,5.6000], "Vaksdal":[60.6333,5.7167], "Voss":[60.6293,6.4152],
   "Kvam":[60.3667,6.1500], "Ullensvang":[60.0683,6.5467], "Odda":[60.0683,6.5467],
   "Eidfjord":[60.4667,7.0833], "Ulvik":[60.5667,6.9000], "Granvin":[60.5333,6.7333],
-  "Hardanger":[60.0683,6.5467], "Kvinnherad":[59.9833,6.0333], "Etne":[59.6667,5.9333],
+  "Kvinnherad":[59.9833,6.0333], "Etne":[59.6667,5.9333],
   "Sveio":[59.5667,5.4000], "Stord":[59.7833,5.4833], "Bømlo":[59.7667,5.2167],
   "Fitjar":[59.9167,5.3167], "Tysnes":[59.9833,5.6167], "Austevoll":[60.0833,5.2000],
   "Bjørnafjorden":[60.1833,5.4667], "Os":[60.1833,5.4667], "Samnanger":[60.4000,5.8167],
   "Modalen":[60.7333,5.8333], "Masfjorden":[60.8667,5.4500], "Austrheim":[60.7667,4.9167],
   "Fedje":[60.7667,4.7000], "Lindås":[60.5375,5.2847], "Radøy":[60.6000,5.0667],
-  "Meland":[60.5000,5.2000], "Nordhordland":[60.5375,5.2847], "Sunnhordland":[59.7833,5.4833],
-  "Vestland":[60.90,6.00]
+  "Meland":[60.5000,5.2000]
+};
+
+// Kommuneinfo, feltet punktIOmrade. © Kartverket (CC BY 4.0), uttrekk 6. desember 2026.
+const MUNICIPAL_POINTS = {
+  "Alver":[60.67072,5.23079],
+  "Askvoll":[61.35459,4.68478],
+  "Askøy":[60.50711,5.08362],
+  "Aurland":[60.87089,7.20953],
+  "Austevoll":[60.05455,4.94384],
+  "Austrheim":[60.79392,4.87213],
+  "Bergen":[60.35609,5.37924],
+  "Bjørnafjorden":[60.19362,5.59764],
+  "Bremanger":[61.8481,5.05713],
+  "Bømlo":[59.71752,5.0572],
+  "Eidfjord":[60.34566,7.40121],
+  "Etne":[59.79859,6.29499],
+  "Fedje":[60.79051,4.48116],
+  "Fitjar":[59.90275,5.29861],
+  "Fjaler":[61.28057,5.47926],
+  "Gloppen":[61.72965,6.17793],
+  "Gulen":[60.96577,5.16278],
+  "Hyllestad":[61.16839,5.24962],
+  "Høyanger":[61.12548,5.81414],
+  "Kinn":[61.62048,4.89471],
+  "Kvam":[60.31573,6.08474],
+  "Kvinnherad":[59.95317,6.03251],
+  "Luster":[61.51895,7.56921],
+  "Lærdal":[61.03861,7.80329],
+  "Masfjorden":[60.84422,5.40299],
+  "Modalen":[60.87967,5.96136],
+  "Osterøy":[60.57088,5.50147],
+  "Samnanger":[60.40597,5.78203],
+  "Sogndal":[61.32979,6.72036],
+  "Solund":[61.03932,4.51677],
+  "Stad":[62.10979,5.15072],
+  "Stord":[59.82502,5.48837],
+  "Stryn":[61.82181,6.80297],
+  "Sunnfjord":[61.46858,6.04917],
+  "Sveio":[59.61371,5.41176],
+  "Tysnes":[59.99163,5.5294],
+  "Ullensvang":[60.07576,6.93498],
+  "Ulvik":[60.60499,7.22506],
+  "Vaksdal":[60.6735,5.76707],
+  "Vik":[61.03497,6.5941],
+  "Voss":[60.68648,6.40966],
+  "Årdal":[61.28604,7.80493],
+  "Øygarden":[60.42072,4.73104],
 };
 
 const store = {
@@ -299,7 +382,8 @@ if (!periodSelect.value) periodSelect.value = "all";
 let dataState = "loading";
 let hidden = new Set(store.get("hidden",[]));
 const lastVisit = store.get("lastVisit", 0);
-let map = null, mapLayer = null;
+let map, warningLayer, mediaLayer, mapBoundsSignature;
+let mediaPoints = [], mediaCount = "", unmappedWarnings = false;
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inTab = regions => tab === "alle" || (regions || []).includes(tab);
@@ -325,11 +409,25 @@ function fmtValid(w){
   if (end) return `Til ${end}`;
   return "Gyldighetstid ukjent";
 }
-// Liten, deterministisk forskyving så fleire saker på same stad ikke ligg nøyaktig oppå kvarandre
-function jitter(id, lat, lon){
-  let h = 0; for (let i=0;i<id.length;i++) h = (h*31 + id.charCodeAt(i)) >>> 0;
-  const a = (h % 1000)/1000 * Math.PI * 2, r = 0.012 + (h % 7) * 0.002;
-  return [lat + Math.sin(a)*r, lon + Math.cos(a)*r*1.8];
+const broadPlaces = new Set(["Vestland","Sogn og Fjordane","Sogn","Sunnfjord","Nordfjord",
+  "Hordaland","Hardanger","Nordhordland","Sunnhordland","Sotra"]);
+
+function placeCoordinates(place){
+  return Object.hasOwn(COORDS,place) ? COORDS[place] : null;
+}
+
+function articleReference(article){
+  const places = article.places || [];
+  const local = places.filter(place => !broadPlaces.has(place));
+  if (!local.length) return {label:places.length ? "Kun områdenavn" : "Ukjent kartposisjon"};
+  const candidates = local.map(placeCoordinates);
+  const coords = candidates.find(Boolean);
+  if (!coords) return {label:"Ukjent kartposisjon"};
+  const key = coords.join(",");
+  if (candidates.some(point => point?.join(",") !== key)){
+    return {label:"Flere mulige steder"};
+  }
+  return {coords, label:`Omtrentlig · ${local.join(", ")}`};
 }
 
 function applyTheme(){
@@ -474,6 +572,8 @@ function renderList(items){
     }
     const isNew = lastVisit && new Date(a.first_seen).getTime() > lastVisit;
     const place = a.places?.join(", ") || "Sted ukjent";
+    const reference = articleReference(a);
+    const precision = reference.coords ? "Omtrentlig kartpunkt" : reference.label;
     const types = articleTypes.filter(([pattern]) => pattern.test(a.title));
     const type = types.length > 1 ? "Flere skredtyper" : types[0]?.[1] || "Type ukjent";
     const regions = tab === "alle" ? TABS.slice(1).filter(([id]) => a.regions.includes(id)).map(([, label]) => label) : [];
@@ -485,85 +585,228 @@ function renderList(items){
       return link ? [`<a href="${link}" rel="noopener">${esc(o.source)}</a>`] : [];
     }).join(", ");
     html += `<li class="item"><div class="place-label">${esc(place)} <span class="type">${type}</span>
-      ${isNew ? '<span class="badge">Ny</span>' : ""}</div>${headline}
+      ${isNew ? '<span class="badge">Ny</span>' : ""}
+      <span class="geo-note">${esc(precision)}</span></div>${headline}
       <div class="meta">${esc(a.source)} ${regions.length ? ` · ${regions.join(" / ")}` : ""} · ${publication}
       ${also ? ` · også: ${also}` : ""}</div></li>`;
   }
   el.innerHTML = html + "</ul>";
 }
 
-function ensureMap(){
-  if (map) return;
-  map = L.map("map", {scrollWheelZoom:true}).setView([61.0,6.2], 7);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>'
-  }).addTo(map);
-  mapLayer = L.layerGroup().addTo(map);
+const mapPanel = document.getElementById("mapview");
+const mapDialog = document.getElementById("map-dialog");
+const fullscreenButton = document.getElementById("map-fullscreen");
+const mediaControl = document.getElementById("layer-media");
+const warningControl = document.getElementById("layer-warnings");
+const defaultCenter = [61, 6.2];
+
+function mapExpanded(){
+  return document.fullscreenElement === mapPanel || mapDialog.open;
 }
 
-function warnColor(level){ return level >= 4 ? "#D6322B" : level >= 3 ? "#F28A1B" : "#F5C400"; }
+function updateFullscreen(){
+  const expanded = mapExpanded();
+  fullscreenButton.textContent = expanded ? "Avslutt fullskjerm" : "Fullskjerm";
+  fullscreenButton.setAttribute("aria-pressed", expanded);
+}
+
+fullscreenButton.onclick = async () => {
+  if (mapDialog.open){
+    mapDialog.close();
+    return;
+  }
+  if (document.fullscreenElement === mapPanel){
+    await document.exitFullscreen();
+    return;
+  }
+  if (document.fullscreenEnabled && mapPanel.requestFullscreen){
+    try {
+      await mapPanel.requestFullscreen();
+      return;
+    } catch {
+      // Noen nettlesere og innebygde forhåndsvisninger blokkerer fullskjerm.
+    }
+  }
+  mapDialog.append(mapPanel);
+  mapDialog.showModal();
+  updateFullscreen();
+  fullscreenButton.focus();
+};
+document.addEventListener("fullscreenchange", () => {
+  updateFullscreen();
+  applyView();
+});
+mapDialog.addEventListener("close", () => {
+  document.getElementById("dashboard").prepend(mapPanel);
+  updateFullscreen();
+  applyView();
+  if (!mapPanel.hidden) fullscreenButton.focus();
+});
+
+function ensureMap(){
+  if (map) return;
+  const container = document.getElementById("map");
+  map = L.map(container, {zoomControl:false}).setView(defaultCenter, 7);
+  L.control.zoom({zoomInTitle:"Zoom inn", zoomOutTitle:"Zoom ut"}).addTo(map);
+  map.on("popupopen", event => {
+    event.popup.getElement().querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label","Lukk kartdetaljer");
+  });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>'
+  }).addTo(map);
+  warningLayer = L.layerGroup();
+  mediaLayer = L.layerGroup();
+  map.on("zoomend", renderMediaLayer);
+  new ResizeObserver(entries => {
+    if (entries[0].contentRect.width && entries[0].contentRect.height){
+      map.invalidateSize({debounceMoveend:true});
+    }
+  }).observe(container);
+}
+
+function syncMapLayers(){
+  if (!map) return;
+  for (const [control, layer] of [[mediaControl, mediaLayer], [warningControl, warningLayer]]){
+    if (control.checked) layer.addTo(map);
+    else layer.remove();
+  }
+  document.getElementById("media-legend").hidden = !mediaControl.checked;
+  document.getElementById("warning-legend").hidden = !warningControl.checked;
+  document.getElementById("map-count").textContent = mediaControl.checked
+    ? mediaCount : "Medielaget er skjult";
+  document.getElementById("warning-coverage").hidden = !warningControl.checked || !unmappedWarnings;
+}
+
+const savedLayers = store.get("mapLayers", {});
+mediaControl.checked = savedLayers?.media !== false;
+warningControl.checked = savedLayers?.warnings !== false;
+for (const control of [mediaControl, warningControl]){
+  control.onchange = () => {
+    store.set("mapLayers", {media:mediaControl.checked, warnings:warningControl.checked});
+    syncMapLayers();
+  };
+}
+
+function mapMarker(coords, label, style, size, text = "", zIndexOffset = 0){
+  const icon = L.divIcon({
+    className:"map-marker",
+    html:`<span class="map-pin ${style}" aria-hidden="true">${text}</span>`,
+    iconSize:[size,size],
+    iconAnchor:[size/2,size/2],
+    popupAnchor:[0,-size/2]
+  });
+  const marker = L.marker(coords, {icon, title:label, zIndexOffset});
+  marker.on("add", () => marker.getElement().setAttribute("aria-label",label));
+  marker.on("keydown", event => {
+    if (event.originalEvent.key === " "){
+      event.originalEvent.preventDefault();
+      marker.openPopup();
+    }
+  });
+  return marker;
+}
+
+function mediaPopup({article, reference}){
+  const url = linkUrl(article.url);
+  return `<li><span class="popup-t">${esc(article.title)}</span>
+    <span class="popup-m">${esc(article.source)} · ${esc(reference.label)}</span>
+    ${url ? `<a href="${url}" rel="noopener" target="_blank">Les saken</a>` : ""}</li>`;
+}
+
+function renderMediaLayer(){
+  mediaLayer.clearLayers();
+  const clusters = [];
+  for (const point of mediaPoints){
+    const pixel = map.project(point.reference.coords);
+    const cluster = clusters.find(group => group.pixel.distanceTo(pixel) <= 34);
+    if (cluster) cluster.points.push(point);
+    else clusters.push({pixel, points:[point]});
+  }
+  for (const {points} of clusters){
+    const {article, reference} = points[0];
+    const count = points.length;
+    const grouped = count > 1;
+    const region = article.regions.includes("sf") && !article.regions.includes("ho") ? "sf"
+      : article.regions.includes("ho") && !article.regions.includes("sf") ? "ho" : "other";
+    const label = grouped ? `${count} mediesaker i kartgruppen` : `${article.title} · ${reference.label}`;
+    const marker = mapMarker(reference.coords, label, grouped ? "pin-group" : `pin-${region}`,
+      grouped ? 34 : 18, grouped ? count : "", 100);
+    const header = grouped ? `<strong>${count} mediesaker i nærheten</strong>` : "";
+    marker.bindPopup(`${header}<ul class="map-popup-list">${points.map(mediaPopup).join("")}</ul>`, {maxHeight:250});
+    marker.addTo(mediaLayer);
+  }
+}
+
+function renderWarningLayer(groups){
+  warningLayer.clearLayers();
+  for (const {coords, entries} of groups.values()){
+    const ordered = [...entries].sort((a,b) => b.warning.level - a.warning.level);
+    const highest = ordered[0].warning.level;
+    const place = ordered.map(entry => entry.name).filter((name,index,names) => names.indexOf(name) === index).join(", ");
+    const marker = mapMarker(coords, `NVE-varsel · ${place}`, `pin-warning pin-level-${Math.min(highest,4)}`, 46, `<span class="warning-number">${Number(highest)}</span>`, -100);
+    const rows = ordered.map(({warning,name}) => `<li><span class="popup-t">${esc(LEVEL[warning.level]?.[0] || "Varsel")} · ${esc(name)}</span>
+      <span class="popup-m">${esc(fmtValid(warning))}</span></li>`).join("");
+    marker.bindPopup(`<p class="popup-m">Kommunereferanse for NVE-varsel</p><ul class="map-popup-list">${rows}</ul>
+      <a href="https://www.varsom.no/flom-og-jordskred/varsling/" rel="noopener">Se varselområdet hos Varsom</a>`, {maxHeight:250});
+    marker.addTo(warningLayer);
+  }
+}
 
 function renderMap(items){
   if (typeof L === "undefined"){
     document.getElementById("map").hidden = true;
     document.getElementById("map-error").hidden = false;
+    document.getElementById("map-tools").hidden = true;
     return;
   }
   ensureMap();
-  mapLayer.clearLayers();
-  const bounds = [];
-
   const now = Date.now();
-  regionalWarnings().filter(w => warningState(w, now) === "Aktivt").forEach(w => {
-    (w.areas.length ? w.areas : ["Vestland"]).forEach(name => {
-      const c = Object.hasOwn(COORDS,name) && COORDS[name];
-      if (!c) return;
-      const marker = L.circleMarker(c, {
-        radius: 15 + w.level*2, color: warnColor(w.level), weight: 1,
-        fillColor: warnColor(w.level), fillOpacity: 0.28
-      }).addTo(mapLayer);
-      const [lvlName] = LEVEL[w.level] || ["Varsel"];
-      marker.bindPopup(`<span class="popup-t">${esc(lvlName)}: ${esc(name)}</span>
-        <span class="popup-m">${esc(fmtValid(w))}</span><br>
-        <a href="https://www.varsom.no/flom-og-jordskred/varsling/" rel="noopener">Åpne Varsom</a>`);
-      bounds.push(c);
-    });
-  });
+  const warningPoints = new Map();
+  unmappedWarnings = false;
+  for (const warning of regionalWarnings().filter(w => warningState(w, now) === "Aktivt")){
+    if (!warning.areas.length) unmappedWarnings = true;
+    for (const name of new Set(warning.areas)){
+      const coords = Object.hasOwn(MUNICIPAL_POINTS,name) && MUNICIPAL_POINTS[name];
+      if (!coords){
+        unmappedWarnings = true;
+        continue;
+      }
+      const key = coords.join(",");
+      if (!warningPoints.has(key)) warningPoints.set(key, {coords, entries:[]});
+      warningPoints.get(key).entries.push({warning,name});
+    }
+  }
 
-  let mediaPoints = 0;
-  items.forEach(a => {
-    const place = (a.places || [])[0];
-    const base = place && Object.hasOwn(COORDS,place) && COORDS[place];
-    if (!base) return;
-    const pos = jitter(a.id, base[0], base[1]);
-    const color = a.regions.includes("sf") ? "#007d6f" : a.regions.includes("ho") ? "#68539b" : "#50635e";
-    const marker = L.circleMarker(pos, {
-      radius: 7, color: "#fff", weight: 1.5, fillColor: color, fillOpacity: 0.95
-    }).addTo(mapLayer);
-    const url = linkUrl(a.url);
-    marker.bindPopup(`<span class="popup-t">${esc(a.title)}</span>
-      <span class="popup-m">${esc(a.source)} · ${esc(place)}</span><br>
-      ${url ? `<a href="${url}" rel="noopener" target="_blank">Les saken</a>` : ""}`);
-    marker.on("click", () => marker.openPopup());
-    bounds.push(pos);
-    mediaPoints++;
+  mediaPoints = items.flatMap(article => {
+    const reference = articleReference(article);
+    return reference.coords ? [{article,reference}] : [];
   });
-
-  document.getElementById("map-count").textContent = `${mediaPoints} ${mediaPoints === 1 ? "sak" : "saker"} på kartet`;
-  map.invalidateSize();
-  if (bounds.length) map.fitBounds(bounds, {padding:[24,24], maxZoom:11});
-  else map.setView([61.0,6.2], 7);
+  mediaCount = `${mediaPoints.length} av ${items.length} ${items.length === 1 ? "mediesak" : "mediesaker"} på kartet`;
+  const bounds = [
+    ...mediaPoints.map(point => point.reference.coords),
+    ...Array.from(warningPoints.values(), point => point.coords)
+  ];
+  const signature = JSON.stringify(bounds);
+  if (signature !== mapBoundsSignature){
+    mapBoundsSignature = signature;
+    map.invalidateSize();
+    if (bounds.length) map.fitBounds(bounds, {padding:[32,32], maxZoom:11, animate:false});
+    else map.setView(defaultCenter, 7, {animate:false});
+  }
+  renderWarningLayer(warningPoints);
+  renderMediaLayer();
+  syncMapLayers();
 }
 
 function applyView(items = filteredArticles().filter(a => inTab(a.regions))){
   const visibleView = view === "begge" && !wide.matches ? "liste" : view;
   document.getElementById("dashboard").dataset.view = visibleView;
   document.getElementById("listview").hidden = visibleView === "kart";
-  document.getElementById("mapview").hidden = visibleView === "liste";
+  mapPanel.hidden = visibleView === "liste" && !mapExpanded();
   document.querySelectorAll("#viewtoggle button").forEach(button => {
     button.setAttribute("aria-pressed", button.dataset.view === visibleView);
   });
-  if (visibleView !== "liste" && dataState !== "loading") renderMap(items);
+  if (!mapPanel.hidden && dataState !== "loading") renderMap(items);
 }
 
 function render(all=true){

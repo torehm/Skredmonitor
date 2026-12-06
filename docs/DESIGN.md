@@ -17,4 +17,10 @@ Fra 1050 piksler bredde vises kart og liste sammen som standard. Brukeren kan og
 
 Publiseringstidsfilteret har valgene siste 24 timer, 7 døgn, 21 døgn og hele historikken. Det gjelder mediesaker, områdeantall og artikkelmarkører. NVE-status følger varselets egen gyldighet. Filteret tar med begge tidsgrensene i valgte perioder helt frem til nå. Oppslag med ukjent publiseringstid er tilgjengelige under hele historikken og merkes i listen. Valget lagres lokalt i nettleseren.
 
-Kartlag, gruppering av overlappende punkter, fullskjerm og bedre geografisk nøyaktighet hører til v0.4.0. Angi posisjonens kvalitet når denne vises, særlig for indirekte eller omtrentlige treff.
+## v0.4.0
+
+- Kartet har separate av/på-valg for mediesaker og aktive NVE-varsler. Valgene lagres lokalt. Område-, kilde- og tidsfilteret virker videre som før.
+- Mediepunkt innen 34 skjermpiksler fra gruppens første punkt samles ved gjeldende zoom. Antallet vises på kartet, og gruppen kan åpnes for å se alle oppslagene. Ved innzooming skilles punkter som da har tilstrekkelig avstand. Samme koordinat forblir samlet også ved høy zoom.
+- Fullskjerm bruker nettleserens fullskjermfunksjon når den er tilgjengelig. Ellers åpnes kartet i en dialog som dekker nettleservinduet. Kartlag, tegnforklaring og avslutningsknapp følger med.
+- Mediesaker får et omtrentlig punkt når konkrete navn fra tittelen kan knyttes entydig til samme punkt i tabellen. Brede områdenavn alene, flere mulige punkter og ukjente steder blir stående i listen. Ingen punkter forskyves for å skille treff.
+- Varselfeltet følger den valgte regionen og tidsperioden til varslene. Markørens nivå og plassering angir et referansepunkt i kommunen. Popupen lenker til Varsom for gjeldende varselområde.

@@ -1,5 +1,15 @@
 # Prosjektstatus
 
+## v0.4.0 – kart og geografisk nøyaktighet, 6. desember 2026
+
+Utviklingsgren `dev/v0.4.0` bygger på `dev/v0.3.0` mens [v0.3.0 er til gjennomgang](https://github.com/torehm/Skredmonitor/pull/3).
+
+- Kartet har lagvalg for mediesaker og aktive NVE-varsler, gruppering ved overlapp og fullskjerm med alternativ dialogvisning. Kartlag lagres i nettleseren.
+- Mediepunkt bruker uforflyttede referanser. Brede områdenavn og tvetydige eller ukjente posisjoner blir stående i listen. I det eldre datasnapshotet ble 14 av 45 artikler vist på kartet. Alle 45 var tilgjengelige i listen.
+- NVE-markørene bruker kommunereferanser fra Kartverket. Uttrekket dekker 43 kommuner. Varseldetaljene dekker også varsler uten punkt. [Datamodellen](DATA_MODEL.md) beskriver uttrekket og posisjonskvaliteten.
+- Tretten Python-tester bestod. Chromium med Playwright kontrollerte overlapp og zoom, lagvalg, tastatur, varseldetaljer, filtre og fullskjerm ved 320, 390, 768 og 1440 piksler. Testene kontrollerte både nettleserens fullskjermmodus og dialogvarianten. Hodeløs Chromium ignorerte sertifikatfeil fra testmiljøets proxy.
+- Testmiljøet på `/v0.4.0/` bruker syntetiske data. Neste steg i veikartet er v0.5.0 med Regobs.
+
 ## v0.3.0 – tidsfilter, datamodell og medieduplikater, 6. desember 2026
 
 Utviklingsgren `dev/v0.3.0` bygger på `dev/v0.2.0` mens [v0.2.0 er til gjennomgang](https://github.com/torehm/Skredmonitor/pull/2).

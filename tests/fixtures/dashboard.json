@@ -27,6 +27,17 @@
       ],
       "valid_from": "2026-12-06T00:00:00+01:00",
       "valid_to": "2026-12-07T00:00:00+01:00"
+    },
+    {
+      "id": "test-unmapped-warning",
+      "level": 2,
+      "text": "Syntetisk varsel uten kommuneinformasjon.",
+      "areas": [],
+      "regions": [
+        "sf"
+      ],
+      "valid_from": "2026-12-06T00:00:00+01:00",
+      "valid_to": "2026-12-07T00:00:00+01:00"
     }
   ],
   "articles": [
@@ -105,6 +116,39 @@
       ],
       "places": [
         "Voss"
+      ],
+      "also": [],
+      "trusted": false
+    },
+    {
+      "id": "test-ambiguous",
+      "title": "TEST: Skredfare omtalt ved Førde og Naustdal",
+      "url": "https://example.invalid/forde-og-naustdal",
+      "source": "Testavis Sogn og Fjordane",
+      "published": "2026-11-26T12:00:00+01:00",
+      "first_seen": "2026-11-26T12:12:00+01:00",
+      "regions": [
+        "sf"
+      ],
+      "places": [
+        "Førde",
+        "Naustdal"
+      ],
+      "also": [],
+      "trusted": false
+    },
+    {
+      "id": "test-region",
+      "title": "TEST: Melding om ras i Nordfjord",
+      "url": "https://example.invalid/nordfjord",
+      "source": "Testavis Sogn og Fjordane",
+      "published": "2026-11-25T12:00:00+01:00",
+      "first_seen": "2026-11-25T12:12:00+01:00",
+      "regions": [
+        "sf"
+      ],
+      "places": [
+        "Nordfjord"
       ],
       "also": [],
       "trusted": false
