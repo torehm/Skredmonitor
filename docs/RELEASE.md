@@ -1,11 +1,12 @@
 # Utgivelseskandidat v1.0.0-rc.1
 
-Kandidaten samler mediesaker, NVE-varsler, Regobs, vegmeldinger, koblingsforslag, lokal kvalitetssikring og historisk eksport. Utgivelsen er til gjennomgang.
+Første produksjonsversjon planlegges med mediesaker, NVE-varsler og Regobs, samt koblingsforslag, lokal kvalitetssikring og historisk eksport. Vegmeldinger fra Statens vegvesen utsettes. La DATEX-hemmelighetene være ukonfigurert, slik at kilden er deaktivert.
 
 ## Verifisering før godkjenning
 
 - Kjør Python- og Node-testene og bygg det isolerte syntetiske testmiljøet fra README. Prøv kart, område- og kildefiltre, koblingsforslag, lokal vurderingslogg og GIS-eksport.
-- Verifiser autentisert DATEX med godkjent konto i et isolert miljø. Bruk `DATEX_USERNAME` og `DATEX_PASSWORD` i hemmelighetslageret. Kontroller aktuelle meldinger, gyldighet og geometri mot Vegvesenets trafikkoversikt.
+- Verifiser at DATEX er deaktivert, og gjennomfør kilde- og koblingskontrollen med mediesaker, NVE og Regobs.
+
 - Gjennomgå et utvalg reelle koblingsforslag mot originalkildene. Første arkivkjøring tar utgangspunkt i tilgjengelige snapshots. Avklar om dette dekker ønsket historikk.
 - Hvis ArcGIS Pro er del av mottakerens arbeidsflyt, importer begge GeoJSON-filene og kontroller plassering i WGS 84. Eksportene er verifisert med GDAL.
 
@@ -19,3 +20,7 @@ Kandidaten samler mediesaker, NVE-varsler, Regobs, vegmeldinger, koblingsforslag
 ## Tilbakeføring
 
 Ved feil kan ansvarlig maintainer opprette en revert av godkjente kodeendringer i samme gjennomgangsløp. Behold datakommitter og generert arkiv ved tilbakeføring av grensesnitt eller kode. Sammenlign publisert versjon og datakjøring etter revert. Kontroller datakontrakten både før og etter tilbakeføring.
+
+## Senere aktivering av vegmeldinger
+
+Når DATEX-tilgang er godkjent, verifiser autentisert innhenting i et isolert miljø. Bruk `DATEX_USERNAME` og `DATEX_PASSWORD` i hemmelighetslageret. Kontroller meldinger, gyldighet og geometri mot Vegvesenets trafikkoversikt før en eventuell aktivering.
