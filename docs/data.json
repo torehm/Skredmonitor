@@ -107,6 +107,20 @@
    "trusted": false
   },
   {
+   "id": "d8eebe542465",
+   "title": "Mye nedbør – fare for skred og vann på vegene | Statens vegvesen",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM3BrblViTUM5LUlhNmpaVzFxS1dhUXJNSnQwTzZrN1hDTTdNdWhGV2J0V3FIVTNjOTFFZ18ydmY2c1BEcjRUS1dEelIzVXVYZlV6VTctanF5UFJsZFZwNFBQTTdzR2F4T1NTMXlLWlNVR1JZRkFTSGdHbHFzV3hGX2dINHZsOUpJYTA5ZGdyRVZ2bXlHTTEtQWRYUXE2NEg2bnVTUmNoWXdwRHJhQTJNWUxtaUJLZDZudmVlZGdSdDZEQQ?oc=5",
+   "source": "NTB Kommunikasjon",
+   "published": "2026-12-03T14:01:37+00:00",
+   "first_seen": "2026-12-06T12:40:36+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false
+  },
+  {
    "id": "532ca5e1b3ea",
    "title": "Nyheiter, Ulykker og hendingar | Steinsprang i Modalen: Vegen opnar 15",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1DRGhXVzh6c2oxaUREU0xJWFlWOTFoODhWcWRoNWJyN19ZNGlmV0J3ZFFnc1FXM2s5NmZNV3BUUzN2OVkyVXJVdVg0TTlIQjBvWVFjYTdiQzZWSHVZdVRKY1BYeGtCcExHbk8xOTd5bU5DaVlkTlMxb183VQ?oc=5",
@@ -680,26 +694,9 @@
    ],
    "also": [],
    "trusted": false
-  },
-  {
-   "id": "73b1ba6d17ef",
-   "title": "Førde, Sunnfjord | Jord- og snøskred i Førde",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ZTGJQTDQ2cXRDRWlmWl9mU0dWMkNwYkRZNzk0ejBKck1GeVQxUkt3QlVrLU1CMjE0cDV6eDRXdGVQRmc5TVF4d1Z2NDJBV3FTeHNyN1lEUFNEMjNNRmwxSTl3?oc=5",
-   "source": "Firda",
-   "published": "2026-11-15T09:40:38+00:00",
-   "first_seen": "2026-11-15T15:25:54+00:00",
-   "regions": [
-    "sf"
-   ],
-   "places": [
-    "Førde",
-    "Sunnfjord"
-   ],
-   "also": [],
-   "trusted": false
   }
  ],
  "warnings": [],
  "warnings_error": null,
- "updated": "2026-12-05T22:56:42+00:00"
+ "updated": "2026-12-06T12:41:29+00:00"
 }
