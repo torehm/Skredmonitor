@@ -1,15 +1,16 @@
 # Datamodell
 
-## Datakontrakt 2
+## Datakontrakt 3
 
 `fetch.py` leser og skriver `docs/data.json` i UTF-8. Nettleseren leser samme fil. Eldre snapshots uten versjonsfelt og kildeobservasjoner kan fortsatt leses. Innhentingen fyller inn de nye feltene ved neste vellykkede kjøring.
 
 | Felt | Betydning |
 | --- | --- |
-| `schema_version` | Versjon av kontrakten, `2` fra v0.3.0 |
+| `schema_version` | Versjon av kontrakten, `3` fra v0.5.0 |
 | `articles` | Medieoppslag sortert synkende etter publiseringstid |
 | `warnings` | NVE-jordskredvarsler for Vestland fra nivå 2, sortert etter farenivå og starttid |
 | `warnings_error` | Feilmelding eller `null`. Ved NVE-feil beholdes tidligere varsler |
+| `regobs`, `regobs_error` | Regobs-hendelser og kildefeil. Siste kjente data beholdes ved feil. |
 | `updated` | Sist innholdet endret seg. Uendret innhold gir ingen ny tidsstempelverdi |
 
 | Artikkelfelt | Betydning |
@@ -22,6 +23,7 @@
 | `places` | Sammenslåtte stedsnavn fra overskrifter. Nettleseren sammenligner konkrete navn mot en tabell med omtrentlige stedsreferanser. |
 | `also` | Eldre alternative lenker som `{source, url}`. De kan stamme fra tittelbasert gruppering. |
 | `observations` | Unike kombinasjoner av `{title, url, source, published}` observert for samme lenkenøkkel. Første migrering kan bare bevare variantene det eldre snapshotet faktisk inneholder. |
+| `road_hit` | `true`, `false` eller `null` for eksplisitt omtale av vegtreff i medietittelen. Eldre data uten feltet behandles som ukjent. |
 | `trusted` | Markerer at oppslaget kom via en regional kildeoppgave. Dette påvirker om saker i `annet` beholdes mellom kjøringer. |
 
 Tidsstempler for nye RSS-observasjoner lagres i UTC med ISO 8601. Hvis strømmen mangler en gyldig dato med tidssone, lagres `null` i observasjonen.
@@ -39,6 +41,12 @@ NVE-poster inneholder `id`, `level`, `text`, `areas`, `regions`, `valid_from` og
 Kartklassifiseringen beregnes i nettleseren fra `places` og to statiske tabeller i `docs/index.html`. Mediepunkt bruker den eksisterende tabellen med omtrentlige stedsreferanser. Saker med kun områdenavn, flere mulige steder eller uten brukbar posisjon vises i listen. Kartpunkter er stedsreferanser fra overskriften. Kildegrunnlaget oppgir sjelden selve skredpunktet.
 
 NVE bruker Kartverkets felt `punktIOmrade` for alle de 43 Vestland-kommunene. Oppslaget bruker kommunenavnet i `areas`. Punktet representerer kommunen og kan ligge langt fra området varselet gjelder. Varsler uten kjent kommune eller kartreferanse vises i varseldetaljene. Kilden er et statisk uttrekk 6. desember 2026. Ved oppdatering listes kommunenummer fra [Vestland i Kommuneinfo](https://ws.geonorge.no/kommuneinfo/v1/fylker/46) og hvert punkt hentes fra `/kommuner/{kommunenummer}`. Geonorge oppgir koordinater som lengdegrad og breddegrad. Tabellen bruker Leaflets rekkefølge, breddegrad og lengdegrad, avrundet til fem desimaler. © Kartverket, [CC BY 4.0](https://www.kartverket.no/api-og-data/vilkar-for-bruk).
+
+## Regobs og vegtreff fra v0.5.0
+
+Registreringer forblir separate fra mediesaker med ID `regobs-<RegId>`, originaladresse, kilde, eventuelt offentlig observatørnavn og skredtype. `observed` er observasjonstid, mens `event_time`, `earliest_event_time` og `event_end` er tider fra selve hendelsesskjemaet når de finnes. `municipality` og `municipality_id` gjelder registreringens oppgitte kommune. `start`, `stop` og `observation_position` lagrer egne koordinatpar som breddegrad og lengdegrad. Kartet bruker et registrert stoppunkt, eventuelt et registrert løsnepunkt. Observasjonsposisjonen brukes aldri som skredpunkt. Kartpunkt utenfor en grov Vestland-ramme vises ikke.
+
+`road_hit` har verdiene `true` for eksplisitt treff, `false` for eksplisitt avkreftelse og `null` når grunnlaget er uavklart. Regelen undersøker medietittelen eller Regobs-hendelsens kommentar. En stengt veg eller Regobs-kode 120/220 betyr ikke i seg selv at skredmassene traff vegen. Koden angis separat som `road_affected`. Motstridende, hypotetisk eller utydelig omtale kan gi ukjent treff. Bruk originalkilden ved behov for verifisering.
 
 ## Videre modell
 

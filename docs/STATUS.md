@@ -1,5 +1,16 @@
 # Prosjektstatus
 
+## v0.5.0 – Regobs, skredtyper og vegtreff, 6. desember 2026
+
+Utviklingsgren `dev/v0.5.0` bygger på [v0.4.0](https://github.com/torehm/Skredmonitor/pull/4). Filtrene for skredtyper og vegtreff gjelder mediesaker og Regobs i kart og liste. NVE-varslene følger fortsatt område og egen gyldighet.
+
+- Regobs v5 `POST /Search` er et åpent lesesøk. Skredhendelser for snø og jord søkes separat med skjema 26 og 71 og fylkeskode 46. Søkene dekker samme observasjonsperiode som historikkinnstillingen, pagineres med 100 per side og har en grense på ti sider per søk. Ingen konto eller nøkkel trengs for lesing. Registrering av egne observasjoner krever OAuth2 og inngår ikke. [NVE-dokumentasjon](https://api.nve.no/doc/regobs/) · [Swagger](https://api.regobs.no/v5/swagger/ui/index)
+- Data er brukerrapporterte, kan mangle treffstatus og kan ha upresise posisjoner. Dashbordet krediterer Regobs.no og offentlig observatør, viser kildelenken og skiller løsne- og stoppunkt fra observasjonsposisjon. Foto og kommentartekst kopieres ikke. [Bruksvilkår](https://www.varsom.no/en/about/regobs/regobs-about-data-terms-of-service-and-privacy-policy/)
+- Et offentlig lesesøk returnerte 74 registreringer med de valgte parameterne. Seksten Python-tester bestod, inkludert paginering, bevart historikk ved kildefeil, posisjon, anonymitet og alle tre vegtreffverdiene. Chromium kontrollerte flervalg, vegtreff, kartlag, kartposisjon, NVE-status og lagrede filtre ved 320, 390, 768 og 1440 piksler.
+- Testmiljøet på `/v0.5.0/` bruker syntetiske data. Regobs-registreringer inngår ikke i medienes NTFY-varslingskjede.
+
+Neste steg i veikartet er v0.6.0 med vegmeldinger fra Statens vegvesen.
+
 ## v0.4.0 – kart og geografisk nøyaktighet, 6. desember 2026
 
 Utviklingsgren `dev/v0.4.0` bygger på `dev/v0.3.0` mens [v0.3.0 er til gjennomgang](https://github.com/torehm/Skredmonitor/pull/3).

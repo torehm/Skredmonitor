@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+import regobs
+
 ROOT = Path(__file__).parent
 DATA = ROOT / "docs" / "data.json"
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -39,12 +41,14 @@ SF_RE = name_regex(CFG["sf_names"])
 HO_RE = name_regex(CFG["ho_names"])
 
 
-def http_get(url, tries=2):
+def http_get(url, tries=2, timeout=25):
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-            with urllib.request.urlopen(req, timeout=25) as r:
+            req = url if isinstance(url, urllib.request.Request) else urllib.request.Request(
+                url, headers={"User-Agent": UA, "Accept": "*/*"}
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
             last = e
@@ -384,7 +388,22 @@ def main():
         warn_err = str(e)[:200]
         warnings = prev.get("warnings", [])
         print(f"NVE feilet: {e}", file=sys.stderr)
-    new = {"schema_version": 2, "articles": articles, "warnings": warnings, "warnings_error": warn_err}
+    for article in articles:
+        article["road_hit"] = regobs.road_impact(article["title"])
+    regobs_error = None
+    try:
+        registrations = regobs.fetch(
+            lambda request: http_get(request, tries=1, timeout=10),
+            dt.datetime.now(dt.timezone.utc), CFG["keep_days"],
+        )
+    except (OSError, ValueError) as error:
+        regobs_error = "Kunne ikke hente Regobs"
+        registrations = prev.get("regobs", [])
+        print(f"Regobs feilet: {error}", file=sys.stderr)
+    new = {
+        "schema_version": 3, "articles": articles, "warnings": warnings, "warnings_error": warn_err,
+        "regobs": registrations, "regobs_error": regobs_error,
+    }
     old_cmp = {k: prev.get(k) for k in new}
     if old_cmp == new:
         print("Ingen endringer.")
