@@ -9,7 +9,7 @@ from unittest.mock import patch
 import fetch
 
 FIXTURES = Path(__file__).parent / "fixtures"
-ASSETS = ("index.html", "review.mjs", "archive.mjs", "regobs.ico")
+ASSETS = ("index.html", "review.mjs", "archive.mjs", "positions-config.mjs", "regobs.ico")
 RSS = "https://example.invalid/rss-release"
 
 

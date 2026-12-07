@@ -24,3 +24,16 @@ Ved feil kan ansvarlig maintainer opprette en revert av godkjente kodeendringer 
 ## Senere aktivering av vegmeldinger
 
 Når DATEX-tilgang er godkjent, verifiser autentisert innhenting i et isolert miljø. Bind `DATEX_USERNAME` og `DATEX_PASSWORD` fra hemmelighetslageret i arbeidsflyten ved en separat, godkjent aktivering. Kontroller meldinger, gyldighet og geometri mot Vegvesenets trafikkoversikt før en eventuell aktivering.
+
+## Felles kartkorrigeringer
+
+GitHub Pages trenger en separat HTTPS-tjeneste for skriving. Kjør posisjonstjenesten bak en HTTPS-proxy, med databasefil på et varig volum utenfor den statiske katalogen. Begrens skrivehastigheten i proxyen ved behov, og ta sikkerhetskopi av SQLite-databasen.
+
+```sh
+python -B position_server.py --db /var/lib/skredmonitor/positions.sqlite3 \
+  --origin https://torehm.github.io
+```
+
+Sett `positionsUrl` i `docs/positions-config.mjs` til tjenestens HTTPS-adresse med endepunktet `/api/positions` etter at tjenesten er tilgjengelig. Standardverdien `null` gir lokal lagring. Med tjenesten aktiv er både koordinater og begrunnelser offentlige, og besøkende kan skrive uten innlogging. Flagget `--read-only` stenger skriving og lar alle lese tidligere korrigeringer. Nettleseren lar skjemaet stå åpent ved mislykket lagring.
+
+Tjenesten lagrer korrigeringer og tilbakestillinger i en felles SQLite-logg med serverens tidsstempel. Klienten bruker den sist lagrede vurderingen for gjeldende kartgrunnlag. Tidligere lokale kartvurderinger kan deles ved å legge inn vurderingen igjen. Vurderinger av koblinger lagres i nettleseren også når posisjonstjenesten er aktiv.

@@ -1,6 +1,7 @@
 # Endringslogg
 
 ## Upublisert
+- Gir felles lagring av kartkorrigeringer og tilbakestillinger når posisjonstjenesten er aktivert.
 
 - Bruker Kartverkets topografiske Norgeskart som grunnkart i hovedkartet og kartvelgeren.
 
