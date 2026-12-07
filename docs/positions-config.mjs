@@ -1,2 +1,1 @@
-// Sett til URL-en for posisjonstjenesten ved publisering med felles lagring.
-export const positionsUrl = null;
+export const positionsUrl = "https://skredmonitor-posisjoner.vercel.app/api/positions";

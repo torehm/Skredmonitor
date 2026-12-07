@@ -9,7 +9,7 @@ from unittest.mock import patch
 import fetch
 
 FIXTURES = Path(__file__).parent / "fixtures"
-ASSETS = ("index.html", "review.mjs", "archive.mjs", "positions-config.mjs", "regobs.ico")
+ASSETS = ("index.html", "review.mjs", "archive.mjs", "regobs.ico")
 RSS = "https://example.invalid/rss-release"
 
 
@@ -22,10 +22,12 @@ class PreviewClock(dt.datetime):
 def build_preview(target):
     target.mkdir(parents=True, exist_ok=True)
     snapshot = target / "data.json"
-    if any((target / name).exists() for name in (*ASSETS, "data.json", "archive.json")):
+    position_config = target / "positions-config.mjs"
+    if position_config.exists() or any((target / name).exists() for name in (*ASSETS, "data.json", "archive.json")):
         raise FileExistsError(f"Forhåndsvisningen trenger en tom målmappe: {target}")
     for name in ASSETS:
         shutil.copyfile(fetch.ROOT / "docs" / name, target / name)
+    position_config.write_text("export const positionsUrl = null;\n", encoding="utf-8")
     shutil.copyfile(FIXTURES / "dashboard.json", snapshot)
 
     # Samkjør Fv 53-eksempelet på tvers av de eksisterende råformat-fixturene.

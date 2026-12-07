@@ -27,13 +27,12 @@ Når DATEX-tilgang er godkjent, verifiser autentisert innhenting i et isolert mi
 
 ## Felles kartkorrigeringer
 
-GitHub Pages trenger en separat HTTPS-tjeneste for skriving. Kjør posisjonstjenesten bak en HTTPS-proxy, med databasefil på et varig volum utenfor den statiske katalogen. Begrens skrivehastigheten i proxyen ved behov, og ta sikkerhetskopi av SQLite-databasen.
+GitHub Pages viser nettsiden. Posisjons-API-et i `hosting/vercel` kjører på Vercel og lagrer hver vurdering i et privat Blob-lager. Frontend bruker URL-en i `docs/positions-config.mjs`. Vercel-prosjektet trenger det tilkoblede Blob-lageret for produksjon. Sett `POSITIONS_READ_ONLY=true` i Vercel og distribuer API-et på nytt for å stenge skriving mens lesing forblir åpen. Besøkende kan ellers lagre uten innlogging, og posisjon og begrunnelse vises offentlig.
+
+API-et registrerer korrigeringer og tilbakestillinger med serverens tidsstempel. Nettleseren bruker den sist lagrede vurderingen for gjeldende kartgrunnlag. Lokale kartvurderinger kan deles ved å legge dem inn på nytt. Koblingsvurderinger lagres i nettleseren.
+
+Lokale testvisninger bruker syntetiske saker og lokal lagring som standard. For å teste felles lagring lokalt, sett `positionsUrl` i testvisningen til `/api/positions` og kjør Python-tjenesten med en egen testdatabase utenfor den statiske katalogen.
 
 ```sh
-python -B position_server.py --db /var/lib/skredmonitor/positions.sqlite3 \
-  --origin https://torehm.github.io
+python -B position_server.py --db /tmp/skredmonitor-test.sqlite3 --directory /sti/til/testvisning
 ```
-
-Sett `positionsUrl` i `docs/positions-config.mjs` til tjenestens HTTPS-adresse med endepunktet `/api/positions` etter at tjenesten er tilgjengelig. Standardverdien `null` gir lokal lagring. Med tjenesten aktiv er både koordinater og begrunnelser offentlige, og besøkende kan skrive uten innlogging. Flagget `--read-only` stenger skriving og lar alle lese tidligere korrigeringer. Nettleseren lar skjemaet stå åpent ved mislykket lagring.
-
-Tjenesten lagrer korrigeringer og tilbakestillinger i en felles SQLite-logg med serverens tidsstempel. Klienten bruker den sist lagrede vurderingen for gjeldende kartgrunnlag. Tidligere lokale kartvurderinger kan deles ved å legge inn vurderingen igjen. Vurderinger av koblinger lagres i nettleseren også når posisjonstjenesten er aktiv.

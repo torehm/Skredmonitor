@@ -1,6 +1,6 @@
 # Prosjektstatus
 
-## Felles kartkorrigeringer – til gjennomgang
+## Felles kartkorrigeringer – produksjonssetting
 
 Med posisjonstjenesten aktiv kan alle besøkende lagre et kartpunkt med begrunnelse via «Lagre endring» eller tilbakestille et punkt. Åpne visninger oppdaterer felles kartpunkter innen 30 sekunder. Koblingsvurderinger lagres fortsatt i nettleseren. Tidligere lokale kartvurderinger ligger i vurderingsloggen og kan lagres på nytt som felles vurderinger.
 
