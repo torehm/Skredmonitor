@@ -2,11 +2,37 @@
  "schema_version": 5,
  "articles": [
   {
+   "id": "83f835dc130d",
+   "title": "Ras stengjer Undredalsvegen - Sogn Avis",
+   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOM05od2EtRjJJeG5IQzdvWkJaOGlDUW9IYUpULXFpajRUQjdtZVlaTm5EekZuWTc5SDNvVlNXbHdkRm9IWDdQNWVXOVdFbzdiOTFFNTZmajhrbGI0MWx3cm0zUmFFcVJCNENZeWZGejhoSnB5LWNOTXdEUnJxWVRHT1pocEcwMWllTmV4dTJyc1JIaUdEQW9wTVZSWlJFRGp0elRDbTJiUWMzYnNRd3BUaF9WM2V5SDgzUnNXeFBzRUY2MXZMSXBadlpQV3lOTFVFMmxWQm85TXVKUFJyMy13dWVWanBmcDlvNGthc0NwMHl2dzdJZjZTZ2VtRXpYbWtSSmJBYnNBUklqakdwRzA1U244bmN2Z242TlhGeWJDRHViVnhyVjc5TmhFb0FNUQ?oc=5",
+   "source": "Sogn Avis",
+   "published": "2026-12-05T07:22:44+00:00",
+   "first_seen": "2026-12-05T22:56:01+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Sogn"
+   ],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Ras stengjer Undredalsvegen - Sogn Avis",
+     "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOM05od2EtRjJJeG5IQzdvWkJaOGlDUW9IYUpULXFpajRUQjdtZVlaTm5EekZuWTc5SDNvVlNXbHdkRm9IWDdQNWVXOVdFbzdiOTFFNTZmajhrbGI0MWx3cm0zUmFFcVJCNENZeWZGejhoSnB5LWNOTXdEUnJxWVRHT1pocEcwMWllTmV4dTJyc1JIaUdEQW9wTVZSWlJFRGp0elRDbTJiUWMzYnNRd3BUaF9WM2V5SDgzUnNXeFBzRUY2MXZMSXBadlpQV3lOTFVFMmxWQm85TXVKUFJyMy13dWVWanBmcDlvNGthc0NwMHl2dzdJZjZTZ2VtRXpYbWtSSmJBYnNBUklqakdwRzA1U244bmN2Z242TlhGeWJDRHViVnhyVjc5TmhFb0FNUQ?oc=5",
+     "source": "Sogn Avis",
+     "published": "2026-12-05T07:22:44+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "id": "98351df9fad6",
    "title": "Aurland, Steinras | Ras stengjer Undredalsvegen",
    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA2UTVCa1RNcUQyTEZfMUsyYzN2NU9zeUZwakNSeXZLV2M3N3dXZTdTOTBkY1diN3dIUWRFV1liSnY3TDByazlCZlY5VHY1VzU2ejhBaUVzNlpXNjJWVUM5SWdteXFKWENqcThpdl9WMjlzQkd3?oc=5",
    "source": "Sogn Avis",
-   "published": "2026-12-05T07:28:43+00:00",
+   "published": "2026-12-05T07:09:59+00:00",
    "first_seen": "2026-12-05T07:47:02+00:00",
    "regions": [
     "sf"
@@ -28,32 +54,12 @@
      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA2UTVCa1RNcUQyTEZfMUsyYzN2NU9zeUZwakNSeXZLV2M3N3dXZTdTOTBkY1diN3dIUWRFV1liSnY3TDByazlCZlY5VHY1VzU2ejhBaUVzNlpXNjJWVUM5SWdteXFKWENqcThpdl9WMjlzQkd3?oc=5",
      "source": "Sogn Avis",
      "published": "2026-12-05T12:55:07+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
-  },
-  {
-   "id": "83f835dc130d",
-   "title": "Ras stengjer Undredalsvegen - Sogn Avis",
-   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOM05od2EtRjJJeG5IQzdvWkJaOGlDUW9IYUpULXFpajRUQjdtZVlaTm5EekZuWTc5SDNvVlNXbHdkRm9IWDdQNWVXOVdFbzdiOTFFNTZmajhrbGI0MWx3cm0zUmFFcVJCNENZeWZGejhoSnB5LWNOTXdEUnJxWVRHT1pocEcwMWllTmV4dTJyc1JIaUdEQW9wTVZSWlJFRGp0elRDbTJiUWMzYnNRd3BUaF9WM2V5SDgzUnNXeFBzRUY2MXZMSXBadlpQV3lOTFVFMmxWQm85TXVKUFJyMy13dWVWanBmcDlvNGthc0NwMHl2dzdJZjZTZ2VtRXpYbWtSSmJBYnNBUklqakdwRzA1U244bmN2Z242TlhGeWJDRHViVnhyVjc5TmhFb0FNUQ?oc=5",
-   "source": "Sogn Avis",
-   "published": "2026-12-05T07:22:44+00:00",
-   "first_seen": "2026-12-05T22:56:01+00:00",
-   "regions": [
-    "sf"
-   ],
-   "places": [
-    "Sogn"
-   ],
-   "also": [],
-   "trusted": false,
-   "observations": [
+    },
     {
-     "title": "Ras stengjer Undredalsvegen - Sogn Avis",
-     "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOM05od2EtRjJJeG5IQzdvWkJaOGlDUW9IYUpULXFpajRUQjdtZVlaTm5EekZuWTc5SDNvVlNXbHdkRm9IWDdQNWVXOVdFbzdiOTFFNTZmajhrbGI0MWx3cm0zUmFFcVJCNENZeWZGejhoSnB5LWNOTXdEUnJxWVRHT1pocEcwMWllTmV4dTJyc1JIaUdEQW9wTVZSWlJFRGp0elRDbTJiUWMzYnNRd3BUaF9WM2V5SDgzUnNXeFBzRUY2MXZMSXBadlpQV3lOTFVFMmxWQm85TXVKUFJyMy13dWVWanBmcDlvNGthc0NwMHl2dzdJZjZTZ2VtRXpYbWtSSmJBYnNBUklqakdwRzA1U244bmN2Z242TlhGeWJDRHViVnhyVjc5TmhFb0FNUQ?oc=5",
+     "title": "Aurland, Steinras | Ras stengde Undredalsvegen",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA2UTVCa1RNcUQyTEZfMUsyYzN2NU9zeUZwakNSeXZLV2M3N3dXZTdTOTBkY1diN3dIUWRFV1liSnY3TDByazlCZlY5VHY1VzU2ejhBaUVzNlpXNjJWVUM5SWdteXFKWENqcThpdl9WMjlzQkd3?oc=5",
      "source": "Sogn Avis",
-     "published": "2026-12-05T07:22:44+00:00"
+     "published": "2026-12-05T07:09:59+00:00"
     }
    ],
    "publication_estimated": false,
@@ -1148,37 +1154,6 @@
    "observation_position": [
     60.8565398667,
     5.3422468572
-   ]
-  },
-  {
-   "id": "regobs-471018",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471018",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5392"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-16T08:56:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-16T08:56:00+01:00",
-   "observed": "2026-11-16T08:56:00+01:00",
-   "municipality": "Voss",
-   "municipality_id": "4621",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.5810749047,
-    6.4648037215
-   ],
-   "observation_position": [
-    60.5810749047,
-    6.4648037215
    ]
   },
   {
@@ -3325,6 +3300,161 @@
     60.9033148662846,
     6.481890678405763
    ]
+  },
+  {
+   "id": "regobs-472753",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/472753",
+   "observer": "vegdrift@vestland",
+   "title": "Jordskred",
+   "slide_type": "Jordskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5626"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-05T05:40:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-05T05:40:00+01:00",
+   "observed": "2026-12-05T05:40:00+01:00",
+   "municipality": "Aurland",
+   "municipality_id": "4641",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    60.9389008387,
+    7.0889184186
+   ],
+   "observation_position": [
+    60.9389008387,
+    7.0889184186
+   ]
+  },
+  {
+   "id": "regobs-472759",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/472759",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5691"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-04T14:43:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-04T13:43:00+00:00",
+   "observed": "2026-12-04T13:43:00+00:00",
+   "municipality": "Sunnfjord",
+   "municipality_id": "4647",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.5306189335,
+    5.748390708
+   ],
+   "observation_position": [
+    61.5306189335,
+    5.748390708
+   ]
+  },
+  {
+   "id": "regobs-472760",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/472760",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "RV7"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-04T10:42:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-04T10:42:00+01:00",
+   "observed": "2026-12-04T10:42:00+01:00",
+   "municipality": "Eidfjord",
+   "municipality_id": "4619",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.4423202624,
+    7.1068463586
+   ],
+   "observation_position": [
+    60.4423202624,
+    7.1068463586
+   ]
+  },
+  {
+   "id": "regobs-472764",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/472764",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "RV13"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-04T14:08:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-04T14:08:00+01:00",
+   "observed": "2026-12-04T14:08:00+01:00",
+   "municipality": "Ullensvang",
+   "municipality_id": "4618",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.0577582786,
+    6.5481723045
+   ],
+   "observation_position": [
+    60.0577582786,
+    6.5481723045
+   ]
+  },
+  {
+   "id": "regobs-472766",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/472766",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "RV13"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-04T21:29:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-04T21:29:00+01:00",
+   "observed": "2026-12-04T21:29:00+01:00",
+   "municipality": "Voss",
+   "municipality_id": "4621",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.7975152676,
+    6.5043403269
+   ],
+   "observation_position": [
+    60.7975152676,
+    6.5043403269
+   ]
   }
  ],
  "regobs_error": null,
@@ -3382,5 +3512,5 @@
    "proposal_id": "link-c8189c31e6785882"
   }
  },
- "updated": "2026-12-06T20:17:11+00:00"
+ "updated": "2026-12-07T11:56:33+00:00"
 }
