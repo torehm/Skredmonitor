@@ -1238,7 +1238,7 @@ let savingPosition = false;
 function updateReviewSubmit(){
   const shared = positionsUrl && !reviewContext?.link;
   document.getElementById("review-sharing").hidden = !shared;
-  reviewSubmit.textContent = shared ? "Lagre for alle" : "Lagre lokalt";
+  reviewSubmit.textContent = shared ? "Lagre endring" : "Lagre lokalt";
   reviewSubmit.disabled = savingPosition || Boolean(shared && sharedWritable !== true);
   document.getElementById("review-sharing").textContent = sharedWritable === false
     ? "Felles kartkorrigeringer er skrivebeskyttet."
