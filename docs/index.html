@@ -420,6 +420,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
       <label>Lengdegrad<input id="review-lon" inputmode="decimal" placeholder="5,86"></label>
     </div>
     <label>Begrunnelse<textarea id="review-note" rows="3" maxlength="600" required></textarea></label>
+    <p id="review-sharing" hidden>Posisjonen og begrunnelsen blir synlige for alle.</p>
     <p id="review-error" role="alert" hidden></p>
     <div class="review-actions"><button type="submit">Lagre lokalt</button></div>
   </form>
@@ -428,7 +429,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
   <div class="dialog-head"><h2 id="review-log-title">Lokal vurderingslogg</h2>
     <button type="button" data-close="review-log">Lukk</button>
   </div>
-  <p>Vurderingene lagres i denne nettleseren og gjelder din visning.</p>
+  <p id="review-log-help">Vurderingene lagres i denne nettleseren og gjelder din visning.</p>
   <ul class="review-log" id="review-entries"></ul>
 </dialog>
 <p id="review-status" role="status" class="sr-only"></p>
@@ -437,6 +438,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.77rem;display:flex;justify-
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script type="module">
 import {REVIEW_PREFIX, readReviewLog, writeReview, latestReviews, reviewBasis, positionBasis, parsePosition} from "./review.mjs";
+import {positionsUrl} from "./positions-config.mjs";
 import {archiveRows,selectRows,counts,toCsv,toGeoJson,useIndirectMediaPoint} from "./archive.mjs";
 
 const TABS = [["alle","Hele Vestland"],["sf","Sogn og Fjordane"],["ho","Hordaland"]];
@@ -522,6 +524,7 @@ const store = {
 };
 let data = {articles:[], warnings:[]};
 let sourceRecords = new Map(), linksByRecord = new Map(), proposalsById = new Map();
+let sharedPositions = [], sharedWritable = null, positionRequest = 0;
 let reviewLog = [], linkReviews = new Map(), positionReviews = new Map();
 let reviewContext;
 const reviewDialog = document.getElementById("review-dialog");
@@ -628,8 +631,12 @@ function automaticReference(article){
   return {coords:position.coordinates, label:`Indirekte posisjon · ${evaluation?.decision === "approved" ? "kobling godkjent lokalt" : "forslag"} fra ${source.source}`, indirect:true, fromRegobs:source.regobs};
 }
 
+function positionReview(article){
+  return positionReviews.get(positionsUrl ? positionBasis(article,originalReference(article)) : article.id);
+}
+
 function articleReference(article){
-  const correction = positionReviews.get(article.id);
+  const correction = positionReview(article);
   if (correction?.decision === "corrected" && correction.basis === positionBasis(article,originalReference(article))){
     return {coords:correction.coordinates, label:"Manuelt korrigert kartpunkt", manual:true};
   }
@@ -921,10 +928,10 @@ function renderList(items){
     }).join(", ");
     const incident = incidentDetails(a,true);
     const canReviewPoint = !(a.traffic && a.lines?.length);
-    const pointReview = positionReviews.get(a.id);
+    const pointReview = positionReview(a);
     const positionAction = canReviewPoint ? `<button type="button" class="text-button" data-review-position="${esc(a.id)}">Vurder kartpunkt</button>` : "";
     const positionReason = pointReview?.decision === "corrected"
-      ? (reference.manual ? `<p class="meta">Lokal begrunnelse: ${esc(pointReview.reason)}</p>`
+      ? (reference.manual ? `<p class="meta">${pointReview.shared ? "Felles" : "Lokal"} begrunnelse: ${esc(pointReview.reason)}</p>`
         : '<p class="meta">Kartgrunnlaget er endret. Vurder punktet på nytt.</p>') : "";
     html += `<li class="item"><div class="place-label">${esc(place)} <span class="type">${type}</span>
       ${isNew ? '<span class="badge">Ny</span>' : ""}
@@ -1220,7 +1227,49 @@ function reloadReviews(){
     reviewLog = [];
   }
   linkReviews = latestReviews(reviewLog,"link");
-  positionReviews = latestReviews(reviewLog,"position");
+  positionReviews = positionsUrl
+    ? new Map(sharedPositions.map(entry => [entry.basis,entry]))
+    : latestReviews(reviewLog,"position");
+}
+
+const reviewSubmit = reviewForm.querySelector('[type="submit"]');
+let savingPosition = false;
+
+function updateReviewSubmit(){
+  const shared = positionsUrl && !reviewContext?.link;
+  document.getElementById("review-sharing").hidden = !shared;
+  reviewSubmit.textContent = shared ? "Lagre endring" : "Lagre lokalt";
+  reviewSubmit.disabled = savingPosition || Boolean(shared && sharedWritable !== true);
+  document.getElementById("review-sharing").textContent = sharedWritable === false
+    ? "Felles kartkorrigeringer er skrivebeskyttet."
+    : sharedWritable === null ? "Felles lagring er utilgjengelig akkurat nå."
+    : "Posisjonen og begrunnelsen blir synlige for alle.";
+}
+
+async function refreshPositions(){
+  const request = ++positionRequest;
+  try {
+    const response = await fetch(positionsUrl,{cache:"no-store", signal:AbortSignal.timeout(10000)});
+    if (!response.ok) throw new Error("Felles kartpunkter utilgjengelige");
+    const {entries,writable} = await response.json();
+    if (!Array.isArray(entries) || typeof writable !== "boolean") throw new Error("Ugyldig svar");
+    if (request !== positionRequest) return;
+    sharedWritable = writable;
+    const changed = entries.at(-1)?.id !== sharedPositions.at(-1)?.id || entries.length !== sharedPositions.length;
+    sharedPositions = entries;
+    if (changed){
+      reloadReviews();
+      if (dataState === "ready") render(false);
+    }
+    updateReviewSubmit();
+    return true;
+  } catch {
+    if (request !== positionRequest) return;
+    sharedWritable = null;
+    updateReviewSubmit();
+    document.getElementById("review-status").textContent = "Felles kartkorrigeringer kunne ikke lastes.";
+    return false;
+  }
 }
 
 function reviewKind(record){
@@ -1346,12 +1395,13 @@ function openReview(article, link = null){
     const original = originalReference(article);
     const reference = articleReference(article);
     const choices = [["corrected","Korriger kartpunkt"]];
-    if (positionReviews.get(article.id)?.decision === "corrected") choices.push(["reset","Tilbakestill kartpunkt"]);
+    if (positionReview(article)?.decision === "corrected") choices.push(["reset","Tilbakestill kartpunkt"]);
     setOptions(reviewAction,choices);
     contextLine.textContent = "Original kartreferanse: " + original.label + (original.coords ? ` (${original.coords.join(", ")})` : "");
     if (reference.coords) [reviewLat.value,reviewLon.value] = reference.coords;
   }
   showReviewFields();
+  updateReviewSubmit();
   reviewDialog.showModal();
   if (reviewAction.value === "corrected") showPositionPicker(true);
 }
@@ -1362,8 +1412,9 @@ function displayReviewError(message){
 }
 
 reviewAction.onchange = showReviewFields;
-reviewForm.onsubmit = event => {
+reviewForm.onsubmit = async event => {
   event.preventDefault();
+  if (savingPosition || reviewSubmit.disabled) return;
   const {article,link} = reviewContext;
   const reason = reviewNote.value.trim();
   const decision = reviewAction.value;
@@ -1406,9 +1457,30 @@ reviewForm.onsubmit = event => {
   }
 
   try {
-    writeReview(localStorage,entry);
+    if (positionsUrl && !link){
+      savingPosition = true;
+      updateReviewSubmit();
+      const close = reviewDialog.querySelector("[data-close]");
+      close.disabled = true;
+      try {
+        const response = await fetch(positionsUrl,{
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify(entry), signal:AbortSignal.timeout(10000)
+        });
+        if (!response.ok) throw new Error("Felles lagring feilet");
+        await refreshPositions();
+      } finally {
+        savingPosition = false;
+        close.disabled = false;
+        updateReviewSubmit();
+      }
+    } else {
+      writeReview(localStorage,entry);
+    }
   } catch {
-    displayReviewError("Nettleseren kunne ikke lagre vurderingen. Opplysningene er fortsatt i skjemaet.");
+    displayReviewError(positionsUrl && !link
+      ? "Felles lagring kunne ikke bekreftes. Opplysningene er fortsatt i skjemaet."
+      : "Nettleseren kunne ikke lagre vurderingen. Opplysningene er fortsatt i skjemaet.");
     return;
   }
   reloadReviews();
@@ -1422,7 +1494,10 @@ reviewForm.onsubmit = event => {
     if (details) details.open = true;
     button.focus();
   }
-  document.getElementById("review-status").textContent = decisionLabels[decision];
+  document.getElementById("review-status").textContent = positionsUrl && !link
+    ? (sharedWritable === null ? "Endringen er lagret. Visningen kunne ikke oppdateres."
+      : decision === "reset" ? "Kartpunkt tilbakestilt for alle" : "Kartpunkt lagret for alle")
+    : decisionLabels[decision];
 };
 
 document.getElementById("list").addEventListener("click", event => {
@@ -1441,9 +1516,13 @@ document.getElementById("list").addEventListener("click", event => {
 document.querySelectorAll("[data-close]").forEach(button => {
   button.onclick = () => document.getElementById(button.dataset.close).close();
 });
+reviewDialog.addEventListener("cancel", event => {
+  if (savingPosition) event.preventDefault();
+});
 document.getElementById("review-log-open").onclick = () => {
   const history = document.getElementById("review-entries");
-  history.innerHTML = [...reviewLog].reverse().map(entry => {
+  const entries = [...reviewLog,...sharedPositions].sort((a,b) => b.at.localeCompare(a.at));
+  history.innerHTML = entries.map(entry => {
     const date = new Date(entry.at).toLocaleString("nb-NO",{timeZone});
     const extra = entry.replacement_title ? `<br>Ny kildepost: ${esc(entry.replacement_title)}`
       : entry.coordinates ? `<br>Kartpunkt: ${esc(entry.coordinates.join(", "))}` : "";
@@ -1455,9 +1534,12 @@ document.getElementById("review-log-open").onclick = () => {
     }).join("<br>");
     const evidence = entry.proposal ? `<br>${esc(reasonText(entry.proposal.reasons))} · regelversjon ${esc(entry.proposal.rule_version)}` : "";
     const audit = sources || evidence ? `<details><summary>Kilder og grunnlag</summary>${sources}${evidence}</details>` : "";
-    return `<li><strong>${esc(decisionLabels[entry.decision] || entry.decision)}</strong> · ${esc(date)}
+    const label = entry.shared
+      ? (entry.decision === "reset" ? "Felles kartpunkt tilbakestilt" : "Felles kartpunkt korrigert")
+      : decisionLabels[entry.decision] || entry.decision;
+    return `<li><strong>${esc(label)}</strong> · ${esc(date)}
       <br>${esc(entry.title)}<br>${esc(entry.reason)}${extra}${original}${audit}</li>`;
-  }).join("") || "<li>Ingen lokale vurderinger ennå.</li>";
+  }).join("") || "<li>Ingen vurderinger ennå.</li>";
   document.getElementById("review-log").showModal();
 };
 
@@ -1467,6 +1549,19 @@ window.addEventListener("storage", event => {
   if (dataState === "ready") render(false);
 });
 reloadReviews();
+if (positionsUrl){
+  document.getElementById("review-log-open").textContent = "Vurderingslogg";
+  document.getElementById("review-log-title").textContent = "Vurderingslogg";
+  document.getElementById("review-log-help").textContent =
+    "Felles kartkorrigeringer vises for alle. Tidligere lokale kartkorrigeringer og koblingsvurderinger vises bare her.";
+  void refreshPositions();
+  setInterval(() => {
+    if (!document.hidden && !savingPosition) void refreshPositions();
+  },30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !savingPosition) void refreshPositions();
+  });
+}
 
 const archiveDialog = document.getElementById("archive-dialog");
 const archiveFilters = document.getElementById("archive-filters");

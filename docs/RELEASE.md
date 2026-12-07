@@ -24,3 +24,15 @@ Ved feil kan ansvarlig maintainer opprette en revert av godkjente kodeendringer 
 ## Senere aktivering av vegmeldinger
 
 Når DATEX-tilgang er godkjent, verifiser autentisert innhenting i et isolert miljø. Bind `DATEX_USERNAME` og `DATEX_PASSWORD` fra hemmelighetslageret i arbeidsflyten ved en separat, godkjent aktivering. Kontroller meldinger, gyldighet og geometri mot Vegvesenets trafikkoversikt før en eventuell aktivering.
+
+## Felles kartkorrigeringer
+
+GitHub Pages viser nettsiden. Posisjons-API-et i `hosting/vercel` kjører på Vercel og lagrer hver vurdering i et privat Blob-lager. Frontend bruker URL-en i `docs/positions-config.mjs`. Vercel-prosjektet trenger det tilkoblede Blob-lageret for produksjon. Sett `POSITIONS_READ_ONLY=true` i Vercel og distribuer API-et på nytt for å stenge skriving mens lesing forblir åpen. Besøkende kan ellers lagre uten innlogging, og posisjon og begrunnelse vises offentlig.
+
+API-et registrerer korrigeringer og tilbakestillinger med serverens tidsstempel. Nettleseren bruker den sist lagrede vurderingen for gjeldende kartgrunnlag. Lokale kartvurderinger kan deles ved å legge dem inn på nytt. Koblingsvurderinger lagres i nettleseren.
+
+Lokale testvisninger bruker syntetiske saker og lokal lagring som standard. For å teste felles lagring lokalt, sett `positionsUrl` i testvisningen til `/api/positions` og kjør Python-tjenesten med en egen testdatabase utenfor den statiske katalogen.
+
+```sh
+python -B position_server.py --db /tmp/skredmonitor-test.sqlite3 --directory /sti/til/testvisning
+```
