@@ -2,6 +2,30 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "Vettis­vegen rydda og opna etter steinras",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEZWSF9idGh5cTJDSGprbTVYSDZwRmo1QVk3dVRRRGtfbDlVSVBjRWtqd0hVOWFPaDE4TnlaN0ZHMHJsTXprZENKWTZEY1JQVlZVZUN2NGtORk1QTFJfdXZaNDRzTFcyOElITHVDYlhGYlJOM2pRVm8tVUVNVXBUSWl3SFNoRlE?oc=5",
+   "source": "porten.no",
+   "published": "2026-12-07T19:13:21+00:00",
+   "id": "url-f819edad6acad01b20e3",
+   "first_seen": "2026-12-08T12:23:11+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Vettis­vegen rydda og opna etter steinras",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEZWSF9idGh5cTJDSGprbTVYSDZwRmo1QVk3dVRRRGtfbDlVSVBjRWtqd0hVOWFPaDE4TnlaN0ZHMHJsTXprZENKWTZEY1JQVlZVZUN2NGtORk1QTFJfdXZaNDRzTFcyOElITHVDYlhGYlJOM2pRVm8tVUVNVXBUSWl3SFNoRlE?oc=5",
+     "source": "porten.no",
+     "published": "2026-12-07T19:13:21+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "id": "83f835dc130d",
    "title": "Ras stengjer Undredalsvegen - Sogn Avis",
    "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOM05od2EtRjJJeG5IQzdvWkJaOGlDUW9IYUpULXFpajRUQjdtZVlaTm5EekZuWTc5SDNvVlNXbHdkRm9IWDdQNWVXOVdFbzdiOTFFNTZmajhrbGI0MWx3cm0zUmFFcVJCNENZeWZGejhoSnB5LWNOTXdEUnJxWVRHT1pocEcwMWllTmV4dTJyc1JIaUdEQW9wTVZSWlJFRGp0elRDbTJiUWMzYnNRd3BUaF9WM2V5SDgzUnNXeFBzRUY2MXZMSXBadlpQV3lOTFVFMmxWQm85TXVKUFJyMy13dWVWanBmcDlvNGthc0NwMHl2dzdJZjZTZ2VtRXpYbWtSSmJBYnNBUklqakdwRzA1U244bmN2Z242TlhGeWJDRHViVnhyVjc5TmhFb0FNUQ?oc=5",
@@ -60,6 +84,12 @@
      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA2UTVCa1RNcUQyTEZfMUsyYzN2NU9zeUZwakNSeXZLV2M3N3dXZTdTOTBkY1diN3dIUWRFV1liSnY3TDByazlCZlY5VHY1VzU2ejhBaUVzNlpXNjJWVUM5SWdteXFKWENqcThpdl9WMjlzQkd3?oc=5",
      "source": "Sogn Avis",
      "published": "2026-12-05T07:09:59+00:00"
+    },
+    {
+     "title": "Aurland, Steinras | Ras stengde Undredalsvegen",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA2UTVCa1RNcUQyTEZfMUsyYzN2NU9zeUZwakNSeXZLV2M3N3dXZTdTOTBkY1diN3dIUWRFV1liSnY3TDByazlCZlY5VHY1VzU2ejhBaUVzNlpXNjJWVUM5SWdteXFKWENqcThpdl9WMjlzQkd3?oc=5",
+     "source": "Sogn Avis",
+     "published": "2026-12-06T08:33:06+00:00"
     }
    ],
    "publication_estimated": false,
@@ -3462,5 +3492,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-08T01:34:01+00:00"
+ "updated": "2026-12-08T12:24:09+00:00"
 }
