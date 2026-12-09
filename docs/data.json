@@ -1015,30 +1015,6 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "id": "3f69353f3ec9",
-   "title": "DNT vil lære folk om skred",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9EOEJRSzEwUnByODhsa2h5R1p2WDlEWE9Lb2RCN0JqZFFYTjZ0S1hSQ3F3OUR5a0dpcU44SGhPaDhjb1cyNFRGZy1sU3ZBX0xfWl91bXctOHRKNkVDaGdsUWJKOTRjSnhTUTFMV0lZZ2lXUnloTFJaYjdn?oc=5",
-   "source": "fjordingen.no",
-   "published": "2026-11-18T15:00:00+00:00",
-   "first_seen": "2026-11-18T17:34:52+00:00",
-   "regions": [
-    "sf"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "DNT vil lære folk om skred",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9EOEJRSzEwUnByODhsa2h5R1p2WDlEWE9Lb2RCN0JqZFFYTjZ0S1hSQ3F3OUR5a0dpcU44SGhPaDhjb1cyNFRGZy1sU3ZBX0xfWl91bXctOHRKNkVDaGdsUWJKOTRjSnhTUTFMV0lZZ2lXUnloTFJaYjdn?oc=5",
-     "source": "fjordingen.no",
-     "published": "2026-11-18T15:00:00+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
@@ -1932,37 +1908,6 @@
    "observation_position": [
     60.2078987525,
     6.5632678158
-   ]
-  },
-  {
-   "id": "regobs-472008",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472008",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5304"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-18T09:56:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-18T09:56:00+01:00",
-   "observed": "2026-11-18T09:56:00+01:00",
-   "municipality": "Bergen",
-   "municipality_id": "4601",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.4682050579,
-    5.3579663281
-   ],
-   "observation_position": [
-    60.4682050579,
-    5.3579663281
    ]
   },
   {
@@ -3654,6 +3599,130 @@
     61.2038106058,
     7.6416562478
    ]
+  },
+  {
+   "id": "regobs-473081",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/473081",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5602"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-08T10:32:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-08T10:32:00+01:00",
+   "observed": "2026-12-08T10:32:00+01:00",
+   "municipality": "Vik",
+   "municipality_id": "4639",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.1500801501,
+    6.7048156153
+   ],
+   "observation_position": [
+    61.1500801501,
+    6.7048156153
+   ]
+  },
+  {
+   "id": "regobs-473103",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/473103",
+   "observer": "vegdrift@vestland",
+   "title": "Jordskred",
+   "slide_type": "Jordskred",
+   "road_hit": null,
+   "road_numbers": [
+    "FV609"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-09T10:36:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-09T10:36:00+01:00",
+   "observed": "2026-12-09T10:36:00+01:00",
+   "municipality": "Sunnfjord",
+   "municipality_id": "4647",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.4407824034,
+    5.6525967064
+   ],
+   "observation_position": [
+    61.4407824034,
+    5.6525967064
+   ]
+  },
+  {
+   "id": "regobs-473167",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/473167",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV611"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-08T14:02:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-08T13:02:00+00:00",
+   "observed": "2026-12-08T13:02:00+00:00",
+   "municipality": "Sunnfjord",
+   "municipality_id": "4647",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.4877992625,
+    5.5293153705
+   ],
+   "observation_position": [
+    61.4877992625,
+    5.5293153705
+   ]
+  },
+  {
+   "id": "regobs-473168",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/473168",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5696"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-08T11:07:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-08T10:07:00+00:00",
+   "observed": "2026-12-08T10:07:00+00:00",
+   "municipality": "Kinn",
+   "municipality_id": "4602",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.5372807184,
+    5.4730765339
+   ],
+   "observation_position": [
+    61.5372807184,
+    5.4730765339
+   ]
   }
  ],
  "regobs_error": null,
@@ -3711,5 +3780,5 @@
    "proposal_id": "link-c8189c31e6785882"
   }
  },
- "updated": "2026-12-08T23:43:19+00:00"
+ "updated": "2026-12-09T23:21:31+00:00"
 }
