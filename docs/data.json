@@ -2,6 +2,32 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "Ras Gudvangen - Sogn Avis",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVnU5VkQ0MlhGdDJiLTRrWGgwUFZYMU1UVmNUYWpEVmNJbm9LQzBhSm5oVW9mWDVZY05fY0Nubk5yWDZ5ZzhjYlhXSmtGNzBQQXh0Nl9mS0hpaWl1ZmpuSldqa0JmMHNlMFpmYS12VTlGZEgwRElBMzR1VmhKaHFTQl9TMlBOV0E0X1ZVWmJPVUlJc2I4UUZCS0E5MDhxUmE5UlI2bnEzclA4OHN5?oc=5",
+   "source": "Sogn Avis",
+   "published": "2026-12-09T08:36:26+00:00",
+   "id": "url-bfda9afeae355c4e0389",
+   "first_seen": "2026-12-10T11:26:33+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Sogn"
+   ],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Ras Gudvangen - Sogn Avis",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVnU5VkQ0MlhGdDJiLTRrWGgwUFZYMU1UVmNUYWpEVmNJbm9LQzBhSm5oVW9mWDVZY05fY0Nubk5yWDZ5ZzhjYlhXSmtGNzBQQXh0Nl9mS0hpaWl1ZmpuSldqa0JmMHNlMFpmYS12VTlGZEgwRElBMzR1VmhKaHFTQl9TMlBOV0E0X1ZVWmJPVUlJc2I4UUZCS0E5MDhxUmE5UlI2bnEzclA4OHN5?oc=5",
+     "source": "Sogn Avis",
+     "published": "2026-12-09T08:36:26+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "Vettis­vegen rydda og opna etter steinras",
    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEZWSF9idGh5cTJDSGprbTVYSDZwRmo1QVk3dVRRRGtfbDlVSVBjRWtqd0hVOWFPaDE4TnlaN0ZHMHJsTXprZENKWTZEY1JQVlZVZUN2NGtORk1QTFJfdXZaNDRzTFcyOElITHVDYlhGYlJOM2pRVm8tVUVNVXBUSWl3SFNoRlE?oc=5",
    "source": "porten.no",
@@ -3723,6 +3749,37 @@
     61.5372807184,
     5.4730765339
    ]
+  },
+  {
+   "id": "regobs-473199",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/473199",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV570"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-09T14:00:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-09T13:00:00+00:00",
+   "observed": "2026-12-09T13:00:00+00:00",
+   "municipality": "Gulen",
+   "municipality_id": "4635",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    60.8459185229,
+    5.1308580282
+   ],
+   "observation_position": [
+    60.8459185229,
+    5.1308580282
+   ]
   }
  ],
  "regobs_error": null,
@@ -3780,5 +3837,5 @@
    "proposal_id": "link-c8189c31e6785882"
   }
  },
- "updated": "2026-12-09T23:21:31+00:00"
+ "updated": "2026-12-10T11:27:22+00:00"
 }
