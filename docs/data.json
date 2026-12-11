@@ -3782,60 +3782,10 @@
    ]
   }
  ],
- "regobs_error": null,
+ "regobs_error": "Kunne ikke hente Regobs",
  "traffic": [],
  "traffic_source_status": "disabled",
- "incident_proposals": [
-  {
-   "id": "link-c8189c31e6785882",
-   "status": "proposed",
-   "rule_version": "1",
-   "records": [
-    "9e7923bb5864",
-    "regobs-471412"
-   ],
-   "sources": [
-    "media",
-    "regobs"
-   ],
-   "score": 9,
-   "time_fields": [
-    "published",
-    "event_time"
-   ],
-   "reasons": [
-    {
-     "rule": "time",
-     "value": 0.3,
-     "points": 2
-    },
-    {
-     "rule": "road",
-     "value": [
-      "RV15"
-     ],
-     "points": 4
-    },
-    {
-     "rule": "place",
-     "value": [
-      "stad"
-     ],
-     "points": 3
-    }
-   ]
-  }
- ],
- "indirect_positions": {
-  "9e7923bb5864": {
-   "kind": "indirect",
-   "coordinates": [
-    61.9264519976,
-    5.543330052
-   ],
-   "source_record_id": "regobs-471412",
-   "proposal_id": "link-c8189c31e6785882"
-  }
- },
- "updated": "2026-12-10T11:27:22+00:00"
+ "incident_proposals": [],
+ "indirect_positions": {},
+ "updated": "2026-12-11T04:39:14+00:00"
 }
