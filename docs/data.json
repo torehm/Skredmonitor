@@ -1001,64 +1001,12 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "id": "5f56adefd4bd",
-   "title": "Ullensvang vest, Trafikk | Arbeidet har tatt lenger tid enn venta: Stolpe tok skade i steinsprang",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOa3BMUWVCU3Z4c3V3cTMtUVhnYjlkTTZrQXNYSjl4a2VVVC1aQ3gtRlZkU0tGWm41aHRnNC1OX2sxelF2S1RUUS11dkVVdGwyUTVOcThpUDF1TU5iX1NpaTZ5UzNKZlBkcXc5aFNGN1JBZDMzWlhESnAwSWJNT3B0TnNZbGdFTFE4VnkxOWdDYjR3ZFFBNmRVMDJFelVGenE2MlpnRmkzUkU4RkNWUHF2U0lmeXNPMlNIclE?oc=5",
-   "source": "Hardanger Folkeblad",
-   "published": "2026-11-22T15:57:24+00:00",
-   "first_seen": "2026-11-22T16:56:01+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [
-    "Ullensvang"
-   ],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Ullensvang vest, Trafikk | Arbeidet har tatt lenger tid enn venta: Stolpe tok skade i steinsprang",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOa3BMUWVCU3Z4c3V3cTMtUVhnYjlkTTZrQXNYSjl4a2VVVC1aQ3gtRlZkU0tGWm41aHRnNC1OX2sxelF2S1RUUS11dkVVdGwyUTVOcThpUDF1TU5iX1NpaTZ5UzNKZlBkcXc5aFNGN1JBZDMzWlhESnAwSWJNT3B0TnNZbGdFTFE4VnkxOWdDYjR3ZFFBNmRVMDJFelVGenE2MlpnRmkzUkU4RkNWUHF2U0lmeXNPMlNIclE?oc=5",
-     "source": "Hardanger Folkeblad",
-     "published": "2026-11-22T15:57:24+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
  "warnings": [],
  "warnings_error": null,
  "regobs": [
-  {
-   "id": "regobs-471261",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471261",
-   "observer": "BorSle",
-   "title": "Tørt flakskred",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-11-22T13:00:00+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-11-22T13:00:00+01:00",
-   "municipality": "Sunnfjord",
-   "municipality_id": "4647",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": null,
-   "observation_position": [
-    61.58065899722996,
-    6.415534615516678
-   ]
-  },
   {
    "id": "regobs-471286",
    "source": "Regobs",
@@ -1238,37 +1186,6 @@
    "observation_position": [
     61.8800372547,
     6.7309656877
-   ]
-  },
-  {
-   "id": "regobs-471788",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471788",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV79"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-22T10:37:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-22T10:37:00+01:00",
-   "observed": "2026-11-22T10:37:00+01:00",
-   "municipality": "Voss",
-   "municipality_id": "4621",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.4589866958,
-    6.600991375
-   ],
-   "observation_position": [
-    60.4589866958,
-    6.600991375
    ]
   },
   {
@@ -4060,5 +3977,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-13T03:11:40+00:00"
+ "updated": "2026-12-13T17:48:01+00:00"
 }
