@@ -4027,6 +4027,32 @@
     61.352833373195146,
     6.823754310607911
    ]
+  },
+  {
+   "id": "regobs-473773",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/473773",
+   "observer": "pvs",
+   "title": "Ikke gitt",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-12T13:10:00+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-12T13:10:00+01:00",
+   "municipality": "Voss",
+   "municipality_id": "4621",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": null,
+   "observation_position": [
+    60.88800342287324,
+    6.38768434524535
+   ]
   }
  ],
  "regobs_error": null,
@@ -4034,5 +4060,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-12T11:26:58+00:00"
+ "updated": "2026-12-13T03:11:40+00:00"
 }
