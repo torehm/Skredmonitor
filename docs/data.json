@@ -4571,7 +4571,7 @@
     "RV13"
    ],
    "road_affected": true,
-   "event_time": "2026-12-15T09:03:00+01:00",
+   "event_time": "2026-12-15T08:38:00+01:00",
    "earliest_event_time": null,
    "event_end": null,
    "observed": "2026-12-15T09:03:00+01:00",
@@ -4605,10 +4605,10 @@
     "RV13"
    ],
    "road_affected": true,
-   "event_time": "2026-12-15T09:07:00+01:00",
+   "event_time": "2026-12-15T08:38:00+01:00",
    "earliest_event_time": null,
    "event_end": null,
-   "observed": "2026-12-15T09:07:00+01:00",
+   "observed": "2026-12-15T08:38:00+01:00",
    "municipality": "Vik",
    "municipality_id": "4639",
    "regions": [
@@ -4751,6 +4751,32 @@
     60.4166305463,
     7.1557032403
    ]
+  },
+  {
+   "id": "regobs-474264",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474264",
+   "observer": "skreddeteksjon@vegvesen",
+   "title": "Ikke gitt",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-16T00:12:48+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-15T23:12:48+00:00",
+   "municipality": "Stryn",
+   "municipality_id": "4651",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": null,
+   "observation_position": [
+    61.99246525,
+    7.314796929
+   ]
   }
  ],
  "regobs_error": null,
@@ -4758,5 +4784,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-16T11:46:33+00:00"
+ "updated": "2026-12-16T20:52:14+00:00"
 }
