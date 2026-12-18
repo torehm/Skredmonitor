@@ -20,6 +20,12 @@
      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1TZHFrdEVGZ3pOV2h0eXVNZ21ibUJqY0IySURaa1dnaWlVUGNpb19zYmI1c2cwOUVTSVp0a3RCakItYmVQblh5YWpGZ1ZGUG4tN0h0VFZkUnBNZw?oc=5",
      "source": "iLaks",
      "published": "2026-12-18T07:21:49+00:00"
+    },
+    {
+     "title": "RAS-investeringsselskap og Eyvi-eier slått konkurs",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1TZHFrdEVGZ3pOV2h0eXVNZ21ibUJqY0IySURaa1dnaWlVUGNpb19zYmI1c2cwOUVTSVp0a3RCakItYmVQblh5YWpGZ1ZGUG4tN0h0VFZkUnBNZw?oc=5",
+     "source": "iLaks",
+     "published": "2026-12-18T07:21:49+00:00"
     }
    ],
    "publication_estimated": false,
@@ -2074,37 +2080,6 @@
    "observation_position": [
     60.2078987525,
     6.5632678158
-   ]
-  },
-  {
-   "id": "regobs-472009",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472009",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": null,
-   "road_numbers": [
-    "E39"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-27T15:45:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-27T15:45:00+01:00",
-   "observed": "2026-11-27T15:45:00+01:00",
-   "municipality": "Bjørnafjorden",
-   "municipality_id": "4624",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.2046268516,
-    5.4455297743
-   ],
-   "observation_position": [
-    60.2046268516,
-    5.4455297743
    ]
   },
   {
@@ -5173,6 +5148,157 @@
     60.6667289995,
     5.0240354475
    ]
+  },
+  {
+   "id": "regobs-474506",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474506",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": null,
+   "road_numbers": [
+    "E39"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-18T12:10:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-18T12:10:00+01:00",
+   "observed": "2026-12-18T10:54:10+00:00",
+   "municipality": "Sunnfjord",
+   "municipality_id": "4647",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.6321047505,
+    6.524186502
+   ],
+   "observation_position": [
+    61.6321047505,
+    6.524186502
+   ]
+  },
+  {
+   "id": "regobs-474507",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474507",
+   "observer": "max@svv",
+   "title": "Tørt flakskred",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-18T11:55:37+01:00",
+   "earliest_event_time": "2026-12-18T11:55:00+01:00",
+   "event_end": null,
+   "observed": "2026-12-18T11:55:37+01:00",
+   "municipality": "Voss",
+   "municipality_id": "4621",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": null,
+   "observation_position": [
+    60.89101540831289,
+    6.46757857874036
+   ]
+  },
+  {
+   "id": "regobs-474535",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474535",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": null,
+   "road_numbers": [
+    "E134"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-03T11:22:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-03T11:22:00+01:00",
+   "observed": "2026-12-03T11:22:00+01:00",
+   "municipality": "Ullensvang",
+   "municipality_id": "4618",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    59.8159061687,
+    6.779672797
+   ],
+   "observation_position": [
+    59.8159061687,
+    6.779672797
+   ]
+  },
+  {
+   "id": "regobs-474541",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474541",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": null,
+   "road_numbers": [
+    "E39"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-01T11:41:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-01T11:41:00+01:00",
+   "observed": "2026-12-01T11:41:00+01:00",
+   "municipality": "Fitjar",
+   "municipality_id": "4615",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    59.9474091799,
+    5.3992601608
+   ],
+   "observation_position": [
+    59.9474091799,
+    5.3992601608
+   ]
+  },
+  {
+   "id": "regobs-474559",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474559",
+   "observer": "emil@svv",
+   "title": "Tørt flakskred",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-18T15:02:26+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-18T15:02:26+01:00",
+   "municipality": "Stryn",
+   "municipality_id": "4651",
+   "regions": [
+    "sf"
+   ],
+   "start": [
+    61.986750722977796,
+    7.318308055400849
+   ],
+   "stop": [
+    61.98780639067202,
+    7.313453257083893
+   ],
+   "observation_position": [
+    61.99249724496753,
+    7.313115298748017
+   ]
   }
  ],
  "regobs_error": null,
@@ -5180,5 +5306,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-18T08:39:22+00:00"
+ "updated": "2026-12-18T15:22:51+00:00"
 }
