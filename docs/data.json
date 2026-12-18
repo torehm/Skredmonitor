@@ -1861,37 +1861,6 @@
    ]
   },
   {
-   "id": "regobs-471991",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471991",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV53"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-27T21:00:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-27T21:00:00+01:00",
-   "observed": "2026-11-27T21:00:00+01:00",
-   "municipality": "Årdal",
-   "municipality_id": "4643",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.2128430472,
-    7.6505217914
-   ],
-   "observation_position": [
-    61.2128430472,
-    7.6505217914
-   ]
-  },
-  {
    "id": "regobs-471992",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/471992",
@@ -5332,5 +5301,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-18T19:58:12+00:00"
+ "updated": "2026-12-18T23:31:26+00:00"
 }
