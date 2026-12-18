@@ -2,6 +2,54 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "RAS-investeringsselskap og Eyvi-eier er slått konkurs",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1TZHFrdEVGZ3pOV2h0eXVNZ21ibUJqY0IySURaa1dnaWlVUGNpb19zYmI1c2cwOUVTSVp0a3RCakItYmVQblh5YWpGZ1ZGUG4tN0h0VFZkUnBNZw?oc=5",
+   "source": "iLaks",
+   "published": "2026-12-18T07:21:49+00:00",
+   "id": "url-fe3c1eb48a5ea2c41992",
+   "first_seen": "2026-12-18T08:38:32+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "RAS-investeringsselskap og Eyvi-eier er slått konkurs",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1TZHFrdEVGZ3pOV2h0eXVNZ21ibUJqY0IySURaa1dnaWlVUGNpb19zYmI1c2cwOUVTSVp0a3RCakItYmVQblh5YWpGZ1ZGUG4tN0h0VFZkUnBNZw?oc=5",
+     "source": "iLaks",
+     "published": "2026-12-18T07:21:49+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
+   "title": "Varsler betydelig snøskredfare i flere fjellområder",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
+   "source": "Dagbladet",
+   "published": "2026-12-17T16:04:42+00:00",
+   "id": "url-d564f71cc178689ba394",
+   "first_seen": "2026-12-18T08:38:32+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Varsler betydelig snøskredfare i flere fjellområder",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
+     "source": "Dagbladet",
+     "published": "2026-12-17T16:04:42+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "(+) Sikrer tunnelarbeid i Aurland med steinsprangradar",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObHdoWFY4VXZTcUhEbEtoRFdDeXotT0xtV3UzMjVuMktKNWNTcXA0bmFZTjFlM05zcmFua1JMUmh4QllQOHM2VnJBQ1FKVm1KWTlLX1YwbllrNG9peUt5eGtySDQ5MTVkNXdoZlAtcG8yNktVUVVrcjZaTk9zLVF0THpQeVNORTlURUFvVGpMWENoLVRNeGxzX2gwRHZaZTQ?oc=5",
    "source": "Anlegg.no",
@@ -5094,6 +5142,37 @@
     61.0622253892,
     6.4344806089
    ]
+  },
+  {
+   "id": "regobs-474475",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474475",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5488"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-14T00:00:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-13T23:00:00+00:00",
+   "observed": "2026-12-13T23:00:00+00:00",
+   "municipality": "Alver",
+   "municipality_id": "4631",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.6667289995,
+    5.0240354475
+   ],
+   "observation_position": [
+    60.6667289995,
+    5.0240354475
+   ]
   }
  ],
  "regobs_error": null,
@@ -5101,5 +5180,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-17T23:07:19+00:00"
+ "updated": "2026-12-18T08:39:22+00:00"
 }
