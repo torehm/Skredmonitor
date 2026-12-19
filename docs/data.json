@@ -1923,37 +1923,6 @@
    ]
   },
   {
-   "id": "regobs-471994",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471994",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5602"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-28T06:36:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-28T06:36:00+01:00",
-   "observed": "2026-11-28T06:36:00+01:00",
-   "municipality": "Vik",
-   "municipality_id": "4639",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.0841426887,
-    6.9083693062
-   ],
-   "observation_position": [
-    61.0841426887,
-    6.9083693062
-   ]
-  },
-  {
    "id": "regobs-471997",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/471997",
@@ -5301,5 +5270,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-18T23:31:26+00:00"
+ "updated": "2026-12-19T08:39:56+00:00"
 }
