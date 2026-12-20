@@ -1405,7 +1405,7 @@
  ],
  "media_error": null,
  "warnings": [],
- "warnings_error": null,
+ "warnings_error": "<urlopen error timed out>",
  "regobs": [
   {
    "id": "regobs-471736",
@@ -5241,10 +5241,10 @@
    ]
   }
  ],
- "regobs_error": null,
+ "regobs_error": "Kunne ikke hente Regobs",
  "traffic": [],
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-19T14:42:24+00:00"
+ "updated": "2026-12-20T05:42:51+00:00"
 }
