@@ -5067,10 +5067,10 @@
    ]
   }
  ],
- "regobs_error": null,
+ "regobs_error": "Kunne ikke hente Regobs",
  "traffic": [],
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-20T16:12:01+00:00"
+ "updated": "2026-12-20T20:07:24+00:00"
 }
