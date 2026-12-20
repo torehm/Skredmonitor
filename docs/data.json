@@ -1446,68 +1446,6 @@
    ]
   },
   {
-   "id": "regobs-471839",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471839",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5697"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-30T00:00:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-29T23:00:00+00:00",
-   "observed": "2026-11-29T23:00:00+00:00",
-   "municipality": "Kinn",
-   "municipality_id": "4602",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.5974814278,
-    5.2275857475
-   ],
-   "observation_position": [
-    61.5974814278,
-    5.2275857475
-   ]
-  },
-  {
-   "id": "regobs-471867",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471867",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV611"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-29T22:00:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-29T21:00:00+00:00",
-   "observed": "2026-11-29T21:00:00+00:00",
-   "municipality": "Sunnfjord",
-   "municipality_id": "4647",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.4651058785,
-    5.5611146188
-   ],
-   "observation_position": [
-    61.4651058785,
-    5.5611146188
-   ]
-  },
-  {
    "id": "regobs-471868",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/471868",
@@ -5065,12 +5003,43 @@
     61.99249724496753,
     7.313115298748017
    ]
+  },
+  {
+   "id": "regobs-474769",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474769",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5653"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-18T16:09:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-18T16:09:00+01:00",
+   "observed": "2026-12-18T16:09:00+01:00",
+   "municipality": "Høyanger",
+   "municipality_id": "4638",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.107957731,
+    5.4950712254
+   ],
+   "observation_position": [
+    61.107957731,
+    5.4950712254
+   ]
   }
  ],
- "regobs_error": "Kunne ikke hente Regobs",
+ "regobs_error": null,
  "traffic": [],
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-20T20:07:24+00:00"
+ "updated": "2026-12-20T23:35:39+00:00"
 }
