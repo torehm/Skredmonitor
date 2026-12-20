@@ -1377,123 +1377,12 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "id": "135d4efc91e7",
-   "title": "Varsler fare for flom og skred",
-   "url": "https://www.nrk.no/artikkel/varsler-fare-for-flom-og-skred-1534302",
-   "source": "NRK Vestland",
-   "published": "2026-11-29T14:31:42+00:00",
-   "first_seen": "2026-11-29T19:14:11+00:00",
-   "regions": [
-    "annet"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": true,
-   "observations": [
-    {
-     "title": "Varsler fare for flom og skred",
-     "url": "https://www.nrk.no/artikkel/varsler-fare-for-flom-og-skred-1534302",
-     "source": "NRK Vestland",
-     "published": "2026-11-29T14:31:42+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
-  },
-  {
-   "id": "0c03a451557d",
-   "title": "Nyheter, Flom | Farevarsel for flom og skred: – Bane og veier kan bli stengt",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObGYyVXdnclVaMkJpb3RaRzNxTjZvWVJ6UlhmQ1NJZkdoQzNocnlEZU0zdnhTdV8tbnpOVGRpRnZhR1ZQbDcydmVfSFlZbHkzUV93bzVjTlpLR2VYS1VCTWVKT29CN1hGaTBTNjcycVFwZkJvcmxCaWtULTN4RVg0aWV6OF9ZQ1FvbDl0UTZTR3FGUVU?oc=5",
-   "source": "Bergensavisen",
-   "published": "2026-11-29T11:15:16+00:00",
-   "first_seen": "2026-11-29T19:14:11+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Nyheter, Flom | Farevarsel for flom og skred: – Bane og veier kan bli stengt",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObGYyVXdnclVaMkJpb3RaRzNxTjZvWVJ6UlhmQ1NJZkdoQzNocnlEZU0zdnhTdV8tbnpOVGRpRnZhR1ZQbDcydmVfSFlZbHkzUV93bzVjTlpLR2VYS1VCTWVKT29CN1hGaTBTNjcycVFwZkJvcmxCaWtULTN4RVg0aWV6OF9ZQ1FvbDl0UTZTR3FGUVU?oc=5",
-     "source": "Bergensavisen",
-     "published": "2026-11-29T11:15:16+00:00"
-    },
-    {
-     "title": "Nyheter, Flom | Farevarsel for flom og skred: – Bane og veier kan bli stengt",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObGYyVXdnclVaMkJpb3RaRzNxTjZvWVJ6UlhmQ1NJZkdoQzNocnlEZU0zdnhTdV8tbnpOVGRpRnZhR1ZQbDcydmVfSFlZbHkzUV93bzVjTlpLR2VYS1VCTWVKT29CN1hGaTBTNjcycVFwZkJvcmxCaWtULTN4RVg0aWV6OF9ZQ1FvbDl0UTZTR3FGUVU?oc=5",
-     "source": "Bergensavisen",
-     "published": "2026-11-30T09:02:23+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
  "warnings": [],
  "warnings_error": null,
  "regobs": [
-  {
-   "id": "regobs-471736",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471736",
-   "observer": "Bar",
-   "title": "Ikke gitt",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-11-29T14:33:29+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-11-29T14:33:29+01:00",
-   "municipality": "Sunnfjord",
-   "municipality_id": "4647",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": null,
-   "observation_position": [
-    61.4887624878156,
-    6.227557615801429
-   ]
-  },
-  {
-   "id": "regobs-471748",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471748",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5032"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-29T14:43:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-29T13:43:00+00:00",
-   "observed": "2026-11-29T13:43:00+00:00",
-   "municipality": "Kvinnherad",
-   "municipality_id": "4617",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.1397878674,
-    6.2595858326
-   ],
-   "observation_position": [
-    60.1397878674,
-    6.2595858326
-   ]
-  },
   {
    "id": "regobs-471756",
    "source": "Regobs",
@@ -1833,37 +1722,6 @@
    "observation_position": [
     61.8845719364,
     5.7021058011
-   ]
-  },
-  {
-   "id": "regobs-471993",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471993",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5602"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-29T12:24:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-29T12:24:00+01:00",
-   "observed": "2026-11-29T12:24:00+01:00",
-   "municipality": "Vik",
-   "municipality_id": "4639",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.1148797692,
-    6.8791788679
-   ],
-   "observation_position": [
-    61.1148797692,
-    6.8791788679
    ]
   },
   {
@@ -5214,5 +5072,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-20T11:13:05+00:00"
+ "updated": "2026-12-20T16:12:01+00:00"
 }
