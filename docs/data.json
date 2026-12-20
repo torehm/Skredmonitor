@@ -50,6 +50,12 @@
      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
      "source": "Dagbladet",
      "published": "2026-12-17T16:04:42+00:00"
+    },
+    {
+     "title": "Varsler betydelig snøskredfare i flere fjellområder",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
+     "source": "Dagbladet",
+     "published": "2026-12-19T08:27:51+00:00"
     }
    ],
    "publication_estimated": false,
@@ -250,6 +256,30 @@
      "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxOM2ZIUDdYRThkNnVMcmtJNDktMXdVX3FITnpINWxUZUQyRzVsVHlzTTV2Mk80ZE9ob0M0SGFHclRXdXdRNUM1NnJ5dVZOT1djTTl0bWJNTHpXS3VzNmxJUmhKLW9EUDlIVllVdC0xdWRHTktsOVpEYWtmVWlvcXZBLXZ0dWtCc0NhX1M1RTNrU0VTQklkeFpwb1RLb2xLRl9CRE5TRnJvaktzTXhtRW5HbWt4dEhCa1VTRGtpN3lXWTI3UGNXZGpuU0hia3BMVWV4WkdXQUtZOUd1MkdhVkRaNTN6NFBWWlE0RmV0RUdPb0FHQ2tqZFRubktjcXU2Z1dQOGdLT3RoUndzMGN0R1JLVXJjeVRkczBRVVQySDg5bVpFYWVa?oc=5",
      "source": "Firda",
      "published": "2026-12-14T16:53:16+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
+   "title": "Varsler betydelig snøskredfare i flere fjellområder",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQXJ1RjNRSU9SbUMxTHdibkdJTTNCZjBfS3lKTGhMaG51V2FybVk5UVVldjBUa0lRVzY3YUl0bERzQ016T0VnSWlhNFppeUJVZUgyMHZCSnJfWjI3dzZqRW1xQ2tJM0thQ1VqeVRKbUV5eWZaQXNfZkxEZGZIRXUzTmxHR2V3NEk0bFJxLVdsSC1LVXNBZTZZ?oc=5",
+   "source": "rbnett.no",
+   "published": "2026-12-14T07:30:17+00:00",
+   "id": "url-af05ffe4da823f96ea88",
+   "first_seen": "2026-12-20T11:12:13+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Varsler betydelig snøskredfare i flere fjellområder",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQXJ1RjNRSU9SbUMxTHdibkdJTTNCZjBfS3lKTGhMaG51V2FybVk5UVVldjBUa0lRVzY3YUl0bERzQ016T0VnSWlhNFppeUJVZUgyMHZCSnJfWjI3dzZqRW1xQ2tJM0thQ1VqeVRKbUV5eWZaQXNfZkxEZGZIRXUzTmxHR2V3NEk0bFJxLVdsSC1LVXNBZTZZ?oc=5",
+     "source": "rbnett.no",
+     "published": "2026-12-14T07:30:17+00:00"
     }
    ],
    "publication_estimated": false,
@@ -1405,7 +1435,7 @@
  ],
  "media_error": null,
  "warnings": [],
- "warnings_error": "<urlopen error timed out>",
+ "warnings_error": null,
  "regobs": [
   {
    "id": "regobs-471736",
@@ -1431,37 +1461,6 @@
    "observation_position": [
     61.4887624878156,
     6.227557615801429
-   ]
-  },
-  {
-   "id": "regobs-471747",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471747",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV550"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-29T10:45:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-29T09:45:00+00:00",
-   "observed": "2026-11-29T09:45:00+00:00",
-   "municipality": "Ullensvang",
-   "municipality_id": "4618",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.1395248495,
-    6.5390527104
-   ],
-   "observation_position": [
-    60.1395248495,
-    6.5390527104
    ]
   },
   {
@@ -1834,37 +1833,6 @@
    "observation_position": [
     61.8845719364,
     5.7021058011
-   ]
-  },
-  {
-   "id": "regobs-471992",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471992",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV55"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-29T07:55:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-29T07:55:00+01:00",
-   "observed": "2026-11-29T07:55:00+01:00",
-   "municipality": "Luster",
-   "municipality_id": "4644",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.4568632236,
-    7.5172011759
-   ],
-   "observation_position": [
-    61.4568632236,
-    7.5172011759
    ]
   },
   {
@@ -5241,10 +5209,10 @@
    ]
   }
  ],
- "regobs_error": "Kunne ikke hente Regobs",
+ "regobs_error": null,
  "traffic": [],
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-20T05:42:51+00:00"
+ "updated": "2026-12-20T11:13:05+00:00"
 }
