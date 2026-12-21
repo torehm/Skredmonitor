@@ -2,6 +2,32 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "(+) Radar vokter flomtunnel i skredutsatte Aurland",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE53d0k4R2M5WGdjdUZyUXZzSzZpTnpQUTE1a09LLW4taGQ3TWduamFUNDA0SmlOVjBSTXpvRGd1LUxjZ19qbm5Sc2ZaWG9XMDN1R3Z2MzZZWkhRWjBGSFVEZUFBNElsdExpZVVlY2J1NVN0MlpvOXN3UQ?oc=5",
+   "source": "at.no",
+   "published": "2026-12-21T10:00:00+00:00",
+   "id": "url-897a127b92c887f58592",
+   "first_seen": "2026-12-21T19:30:39+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Aurland"
+   ],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "(+) Radar vokter flomtunnel i skredutsatte Aurland",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE53d0k4R2M5WGdjdUZyUXZzSzZpTnpQUTE1a09LLW4taGQ3TWduamFUNDA0SmlOVjBSTXpvRGd1LUxjZ19qbm5Sc2ZaWG9XMDN1R3Z2MzZZWkhRWjBGSFVEZUFBNElsdExpZVVlY2J1NVN0MlpvOXN3UQ?oc=5",
+     "source": "at.no",
+     "published": "2026-12-21T10:00:00+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "Fjellsikrar utlÃ¸yser ras - Sogn Avis",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNkxWcUhLeWZaX2MyNmtqWUVwTmw4OEVvRzNvb1l0Q1J4QzhFVXMyaXVVWUFmalJsTlU4cUFGNHQtNk9xcUtIOVJkZkVWZnV2cjdKd2NCU0tPV1ZOUWMyR2d1RGcwaGd0ZXYzZnFxcWxLVG03SUxabWUwZUNsenhzQkF3YmIwSDNHTVMwMWUxYnlDLWVrSXY4T25HNXhaZ1hVOXdTaXB5MHdNZnpr?oc=5",
    "source": "Sogn Avis",
@@ -52,36 +78,6 @@
      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1TZHFrdEVGZ3pOV2h0eXVNZ21ibUJqY0IySURaa1dnaWlVUGNpb19zYmI1c2cwOUVTSVp0a3RCakItYmVQblh5YWpGZ1ZGUG4tN0h0VFZkUnBNZw?oc=5",
      "source": "iLaks",
      "published": "2026-12-18T07:21:49+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
-  },
-  {
-   "title": "Varsler betydelig snøskredfare i flere fjellområder",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
-   "source": "Dagbladet",
-   "published": "2026-12-17T16:04:42+00:00",
-   "id": "url-d564f71cc178689ba394",
-   "first_seen": "2026-12-18T08:38:32+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Varsler betydelig snøskredfare i flere fjellområder",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
-     "source": "Dagbladet",
-     "published": "2026-12-17T16:04:42+00:00"
-    },
-    {
-     "title": "Varsler betydelig snøskredfare i flere fjellområder",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
-     "source": "Dagbladet",
-     "published": "2026-12-19T08:27:51+00:00"
     }
    ],
    "publication_estimated": false,
@@ -232,6 +228,42 @@
      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNanpYYXBBanZpSEFhUHpta3pqbkV1cXFTYjVpX2tLdllaVDdSa0JPdFZYQjc1N2Yta3dCeEVyaXRhSTY3aDFMNnlNb0w0V1U3TlpjaVhvX0ZKMzRSRTR0SzNtdWtDbHB6NTZxVWZTSXNUX3RxX3ZzU0QtQTV1d1JwdQ?oc=5",
      "source": "bygdanytt.no",
      "published": "2026-12-16T06:30:17+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
+   "title": "Varsler betydelig snøskredfare i flere fjellområder",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
+   "source": "Dagbladet",
+   "published": "2026-12-14T19:58:47+00:00",
+   "id": "url-d564f71cc178689ba394",
+   "first_seen": "2026-12-18T08:38:32+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Varsler betydelig snøskredfare i flere fjellområder",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
+     "source": "Dagbladet",
+     "published": "2026-12-17T16:04:42+00:00"
+    },
+    {
+     "title": "Varsler betydelig snøskredfare i flere fjellområder",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
+     "source": "Dagbladet",
+     "published": "2026-12-19T08:27:51+00:00"
+    },
+    {
+     "title": "Varsler betydelig snøskredfare i flere fjellområder",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNVhabnB5c25wRjhsYWt2LWl0N1M4NS1Od01JZXRnbll0QndFWkE0MnNPeVFoTkhPWGc0OTBoR3NhM0YwZnhWSlhtemlFeTR5RXFCWTBoeFpmc1ZDVEZmUW82ckFELVpKcmVRZ0dQOWU3dEw5bXIyRHVKcUFiN0M0REd3LVprVGdnUG9rZVducXNMZWhaOUprVi05UjFfMkcyc1ZTWHE5bFVZRVF5eG50d2ZTTmt5Z3N6RmlZVA?oc=5",
+     "source": "Dagbladet",
+     "published": "2026-12-14T19:58:47+00:00"
     }
    ],
    "publication_estimated": false,
@@ -1276,109 +1308,6 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "id": "d59fa72ab664",
-   "title": "Florø, Kinn | Bygg har rasa ut over veg i Florø",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4yMUZNMm5CUlNELXdXRXV3ckhNVFN2RU13cVVaWGtzbW1jMm9FNzRURlNTUlVmcllYMDZkc0RUenByZEZhVFJRQkxuWDNBMEpzM1RDQTNveXNaZ2s5LWRYMTItRTBqR2hTdFo2VGQ3MFFtY2RMNE8teExqaWU?oc=5",
-   "source": "Firda",
-   "published": "2026-11-30T17:31:22+00:00",
-   "first_seen": "2026-11-30T23:33:41+00:00",
-   "regions": [
-    "sf"
-   ],
-   "places": [
-    "Florø",
-    "Kinn"
-   ],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Florø, Kinn | Bygg har rasa ut over veg i Florø",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4yMUZNMm5CUlNELXdXRXV3ckhNVFN2RU13cVVaWGtzbW1jMm9FNzRURlNTUlVmcllYMDZkc0RUenByZEZhVFJRQkxuWDNBMEpzM1RDQTNveXNaZ2s5LWRYMTItRTBqR2hTdFo2VGQ3MFFtY2RMNE8teExqaWU?oc=5",
-     "source": "Firda",
-     "published": "2026-11-30T17:31:22+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
-  },
-  {
-   "id": "c05203b25845",
-   "title": "Florø, Trafikk | Vegg raste ut og traff bil ved Albertatunet",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWW1aMHN5UTNXZ2tyamRaU2didVlSb1JLUU9tenFUTzF1eGpjYlREZUJjWUwxTGNhNk5CaGszRXNIVVhuZk12MnYzRGNiUEgtcV9Kd2VwX0EyVmwxaDVyZVpGNDNwWVhBY0xkb21SN0RfQ2dra21ISGhmaDAza3BjQXJvQzZmSGtHbWY2bkY4N2pqUW1VcnlMYw?oc=5",
-   "source": "Firdaposten",
-   "published": "2026-11-30T16:46:51+00:00",
-   "first_seen": "2026-11-30T23:33:41+00:00",
-   "regions": [
-    "sf"
-   ],
-   "places": [
-    "Florø"
-   ],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Florø, Trafikk | Vegg raste ut og traff bil ved Albertatunet",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWW1aMHN5UTNXZ2tyamRaU2didVlSb1JLUU9tenFUTzF1eGpjYlREZUJjWUwxTGNhNk5CaGszRXNIVVhuZk12MnYzRGNiUEgtcV9Kd2VwX0EyVmwxaDVyZVpGNDNwWVhBY0xkb21SN0RfQ2dra21ISGhmaDAza3BjQXJvQzZmSGtHbWY2bkY4N2pqUW1VcnlMYw?oc=5",
-     "source": "Firdaposten",
-     "published": "2026-11-30T16:46:51+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
-  },
-  {
-   "id": "0aeb84850809",
-   "title": "To dager med ruskevær – advarer mot flom og skred",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5FZVpUeWFFRm9wbG9kTG9RTXhydUdrX1Q1b0Rhck9IdWRnSjZSdUV1QlcwNzcxMkJNenh6SVZlMkF6UFMtNlQ4dFdtUHZsMEh6TUViUkI3RjZYeWJkei0xVkFPbUtPaFM2ZWFZVnI3WHMwSkJmRWc?oc=5",
-   "source": "Radio Haugaland",
-   "published": "2026-11-30T15:45:12+00:00",
-   "first_seen": "2026-11-30T23:33:41+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "To dager med ruskevær – advarer mot flom og skred",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5FZVpUeWFFRm9wbG9kTG9RTXhydUdrX1Q1b0Rhck9IdWRnSjZSdUV1QlcwNzcxMkJNenh6SVZlMkF6UFMtNlQ4dFdtUHZsMEh6TUViUkI3RjZYeWJkei0xVkFPbUtPaFM2ZWFZVnI3WHMwSkJmRWc?oc=5",
-     "source": "Radio Haugaland",
-     "published": "2026-11-30T15:45:12+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
-  },
-  {
-   "id": "0d7c0769b9b9",
-   "title": "Steinsprang i Modalen – fylkesveg stengd",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9pbVhmVGFtaE9seHh2QmFBXzFmTkc2dGNaZUdrMi0yZW9GR3VMblhmVmM5UHFkZ203dmYzbk1Cc2NaUHNtR2M2R09QeFhaSEFrdldUNTc0OGUyTDBFd2tySHB2QWd1OExVSEFHMHpUNA?oc=5",
-   "source": "strilen.no",
-   "published": "2026-11-30T09:50:59+00:00",
-   "first_seen": "2026-12-04T08:20:59+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [
-    "Modalen"
-   ],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Steinsprang i Modalen – fylkesveg stengd",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9pbVhmVGFtaE9seHh2QmFBXzFmTkc2dGNaZUdrMi0yZW9GR3VMblhmVmM5UHFkZ203dmYzbk1Cc2NaUHNtR2M2R09QeFhaSEFrdldUNTc0OGUyTDBFd2tySHB2QWd1OExVSEFHMHpUNA?oc=5",
-     "source": "strilen.no",
-     "published": "2026-11-30T09:50:59+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
@@ -1445,37 +1374,6 @@
    "observation_position": [
     61.6382742666,
     6.523404678
-   ]
-  },
-  {
-   "id": "regobs-471909",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471909",
-   "observer": "vegdrift@vegvesen",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "RV13"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-30T15:31:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-30T15:31:00+01:00",
-   "observed": "2026-11-30T15:31:00+01:00",
-   "municipality": "Sogndal",
-   "municipality_id": "4640",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.1791599514,
-    7.0102335612
-   ],
-   "observation_position": [
-    61.1791599514,
-    7.0102335612
    ]
   },
   {
@@ -1569,68 +1467,6 @@
    "observation_position": [
     61.8845719364,
     5.7021058011
-   ]
-  },
-  {
-   "id": "regobs-471997",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471997",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5637"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-30T12:41:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-30T12:41:00+01:00",
-   "observed": "2026-11-30T12:41:00+01:00",
-   "municipality": "Luster",
-   "municipality_id": "4644",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.3092475755,
-    7.3477433412
-   ],
-   "observation_position": [
-    61.3092475755,
-    7.3477433412
-   ]
-  },
-  {
-   "id": "regobs-471998",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471998",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV53"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-30T13:52:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-30T13:52:00+01:00",
-   "observed": "2026-11-30T13:52:00+01:00",
-   "municipality": "Årdal",
-   "municipality_id": "4643",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.3089874991,
-    7.8360782233
-   ],
-   "observation_position": [
-    61.3089874991,
-    7.8360782233
    ]
   },
   {
@@ -5098,6 +4934,223 @@
     60.7956759222,
     6.1368003432
    ]
+  },
+  {
+   "id": "regobs-474851",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474851",
+   "observer": "vegdrift@vestland",
+   "title": "Isnedfall",
+   "slide_type": "Isskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5637"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-21T08:58:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-21T08:58:00+01:00",
+   "observed": "2026-12-21T08:58:00+01:00",
+   "municipality": "Luster",
+   "municipality_id": "4644",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.472735515,
+    7.5857867169
+   ],
+   "observation_position": [
+    61.472735515,
+    7.5857867169
+   ]
+  },
+  {
+   "id": "regobs-474877",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474877",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV569"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-03T09:19:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-03T09:19:00+01:00",
+   "observed": "2026-12-03T09:19:00+01:00",
+   "municipality": "Modalen",
+   "municipality_id": "4629",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.7979527806,
+    5.7606726825
+   ],
+   "observation_position": [
+    60.7979527806,
+    5.7606726825
+   ]
+  },
+  {
+   "id": "regobs-474878",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474878",
+   "observer": "vegdrift@vestland",
+   "title": "Isnedfall",
+   "slide_type": "Isskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5400"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-03T11:19:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-03T11:19:00+01:00",
+   "observed": "2026-12-03T11:19:00+01:00",
+   "municipality": "Voss",
+   "municipality_id": "4621",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.6311037822,
+    6.2681562993
+   ],
+   "observation_position": [
+    60.6311037822,
+    6.2681562993
+   ]
+  },
+  {
+   "id": "regobs-474879",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474879",
+   "observer": "vegdrift@vestland",
+   "title": "Isnedfall",
+   "slide_type": "Isskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5400"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-03T11:23:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-03T11:23:00+01:00",
+   "observed": "2026-12-03T11:23:00+01:00",
+   "municipality": "Voss",
+   "municipality_id": "4621",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.6302909282,
+    6.273655554
+   ],
+   "observation_position": [
+    60.6302909282,
+    6.273655554
+   ]
+  },
+  {
+   "id": "regobs-474880",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474880",
+   "observer": "vegdrift@vestland",
+   "title": "Isnedfall",
+   "slide_type": "Isskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5400"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-03T11:25:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-03T11:25:00+01:00",
+   "observed": "2026-12-03T11:25:00+01:00",
+   "municipality": "Voss",
+   "municipality_id": "4621",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.6295637193,
+    6.2763360785
+   ],
+   "observation_position": [
+    60.6295637193,
+    6.2763360785
+   ]
+  },
+  {
+   "id": "regobs-474881",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474881",
+   "observer": "vegdrift@vestland",
+   "title": "Isnedfall",
+   "slide_type": "Isskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV79"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-03T16:21:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-03T16:21:00+01:00",
+   "observed": "2026-12-03T16:21:00+01:00",
+   "municipality": "Voss",
+   "municipality_id": "4621",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.5180151331,
+    6.6972658983
+   ],
+   "observation_position": [
+    60.5180151331,
+    6.6972658983
+   ]
+  },
+  {
+   "id": "regobs-474882",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/474882",
+   "observer": "vegdrift@vestland",
+   "title": "Isnedfall",
+   "slide_type": "Isskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV49"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-04T08:03:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-04T08:03:00+01:00",
+   "observed": "2026-12-04T08:03:00+01:00",
+   "municipality": "Kvam",
+   "municipality_id": "4622",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": [
+    60.3680826475,
+    6.0412390259
+   ],
+   "observation_position": [
+    60.3680826475,
+    6.0412390259
+   ]
   }
  ],
  "regobs_error": null,
@@ -5105,5 +5158,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-21T09:44:51+00:00"
+ "updated": "2026-12-21T19:31:35+00:00"
 }
