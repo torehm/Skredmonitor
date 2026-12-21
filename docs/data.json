@@ -2,6 +2,32 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "Fjellsikrar utlÃ¸yser ras - Sogn Avis",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNkxWcUhLeWZaX2MyNmtqWUVwTmw4OEVvRzNvb1l0Q1J4QzhFVXMyaXVVWUFmalJsTlU4cUFGNHQtNk9xcUtIOVJkZkVWZnV2cjdKd2NCU0tPV1ZOUWMyR2d1RGcwaGd0ZXYzZnFxcWxLVG03SUxabWUwZUNsenhzQkF3YmIwSDNHTVMwMWUxYnlDLWVrSXY4T25HNXhaZ1hVOXdTaXB5MHdNZnpr?oc=5",
+   "source": "Sogn Avis",
+   "published": "2026-12-20T13:04:53+00:00",
+   "id": "url-61426d964140f8a74f1c",
+   "first_seen": "2026-12-21T02:41:37+00:00",
+   "regions": [
+    "sf"
+   ],
+   "places": [
+    "Sogn"
+   ],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Fjellsikrar utlÃ¸yser ras - Sogn Avis",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNkxWcUhLeWZaX2MyNmtqWUVwTmw4OEVvRzNvb1l0Q1J4QzhFVXMyaXVVWUFmalJsTlU4cUFGNHQtNk9xcUtIOVJkZkVWZnV2cjdKd2NCU0tPV1ZOUWMyR2d1RGcwaGd0ZXYzZnFxcWxLVG03SUxabWUwZUNsenhzQkF3YmIwSDNHTVMwMWUxYnlDLWVrSXY4T25HNXhaZ1hVOXdTaXB5MHdNZnpr?oc=5",
+     "source": "Sogn Avis",
+     "published": "2026-12-20T13:04:53+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "RAS-investeringsselskap og Eyvi-eier er slått konkurs",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1TZHFrdEVGZ3pOV2h0eXVNZ21ibUJqY0IySURaa1dnaWlVUGNpb19zYmI1c2cwOUVTSVp0a3RCakItYmVQblh5YWpGZ1ZGUG4tN0h0VFZkUnBNZw?oc=5",
    "source": "iLaks",
@@ -1567,37 +1593,6 @@
    "observation_position": [
     61.5507573424,
     5.4841045512
-   ]
-  },
-  {
-   "id": "regobs-471925",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/471925",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV618"
-   ],
-   "road_affected": true,
-   "event_time": "2026-11-30T00:39:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-11-29T23:39:00+00:00",
-   "observed": "2026-11-29T23:39:00+00:00",
-   "municipality": "Stad",
-   "municipality_id": "4649",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    62.0227024162,
-    5.430659968
-   ],
-   "observation_position": [
-    62.0227024162,
-    5.430659968
    ]
   },
   {
@@ -5041,5 +5036,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-20T23:35:39+00:00"
+ "updated": "2026-12-21T02:42:30+00:00"
 }
