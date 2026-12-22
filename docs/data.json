@@ -2,6 +2,32 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "Bergen: Evakuerer flere hus etter ras i boligstrøk",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdnJrOUdpLTdKZ2NqUmtfV3E4dzRjMmRQS215WUN1SUY4THZEdE0yUVVTZ1lIUEZNMjR5OGJGT3Q5NWRyZjFwcjFiWXFOc2kxeDlqd003REJvZEJWbzNCbWxTM3ZrSmVoakZKOVo5VHhJRDJic1hqUmtrODM3bFh0REs2X1pieEZsNWdIb1lPTjhKU3YxWHc?oc=5",
+   "source": "Dagbladet",
+   "published": "2026-12-22T18:41:52+00:00",
+   "id": "url-eb4e46442ea9a9a95c7f",
+   "first_seen": "2026-12-22T21:29:40+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [
+    "Bergen"
+   ],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Bergen: Evakuerer flere hus etter ras i boligstrøk",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdnJrOUdpLTdKZ2NqUmtfV3E4dzRjMmRQS215WUN1SUY4THZEdE0yUVVTZ1lIUEZNMjR5OGJGT3Q5NWRyZjFwcjFiWXFOc2kxeDlqd003REJvZEJWbzNCbWxTM3ZrSmVoakZKOVo5VHhJRDJic1hqUmtrODM3bFh0REs2X1pieEZsNWdIb1lPTjhKU3YxWHc?oc=5",
+     "source": "Dagbladet",
+     "published": "2026-12-22T18:41:52+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "(+) Radar vokter flomtunnel i skredutsatte Aurland",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE53d0k4R2M5WGdjdUZyUXZzSzZpTnpQUTE1a09LLW4taGQ3TWduamFUNDA0SmlOVjBSTXpvRGd1LUxjZ19qbm5Sc2ZaWG9XMDN1R3Z2MzZZWkhRWjBGSFVEZUFBNElsdExpZVVlY2J1NVN0MlpvOXN3UQ?oc=5",
    "source": "at.no",
@@ -1263,40 +1289,6 @@
    ]
   },
   {
-   "id": "regobs-472043",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472043",
-   "observer": "vegdrift@vegvesen",
-   "title": "Sørpeskred",
-   "slide_type": "Sørpeskred",
-   "road_hit": true,
-   "road_numbers": [
-    "RV13"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-01T17:45:00+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-12-01T17:45:00+01:00",
-   "municipality": "Vik",
-   "municipality_id": "4639",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    60.9693990639,
-    6.5056516049
-   ],
-   "stop": [
-    60.9693990639,
-    6.5056516049
-   ],
-   "observation_position": [
-    60.9693990639,
-    6.5056516049
-   ]
-  },
-  {
    "id": "regobs-472051",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/472051",
@@ -1357,38 +1349,6 @@
    "observation_position": [
     60.948307346858826,
     6.4538240064439485
-   ]
-  },
-  {
-   "id": "regobs-472080",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472080",
-   "observer": "Ruben@SVV",
-   "title": "Sørpeskred",
-   "slide_type": "Sørpeskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-12-01T17:45:00+01:00",
-   "earliest_event_time": "2026-12-01T17:15:00+01:00",
-   "event_end": null,
-   "observed": "2026-12-01T17:45:00+01:00",
-   "municipality": "Vik",
-   "municipality_id": "4639",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    60.966139854580135,
-    6.511636362988195
-   ],
-   "stop": [
-    60.96950946520611,
-    6.505608229852534
-   ],
-   "observation_position": [
-    60.96940415888075,
-    6.5056654702442005
    ]
   },
   {
@@ -2290,37 +2250,6 @@
    "observation_position": [
     61.1903664926,
     7.0623598411
-   ]
-  },
-  {
-   "id": "regobs-472835",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472835",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV49"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-01T20:30:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-01T19:30:00+00:00",
-   "observed": "2026-12-01T19:30:00+00:00",
-   "municipality": "Ullensvang",
-   "municipality_id": "4618",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.2613646766,
-    6.2361566227
-   ],
-   "observation_position": [
-    60.2613646766,
-    6.2361566227
    ]
   },
   {
@@ -4818,5 +4747,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-22T16:12:46+00:00"
+ "updated": "2026-12-22T21:30:44+00:00"
 }
