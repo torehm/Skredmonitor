@@ -1169,156 +1169,12 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "id": "72bad8a756c2",
-   "title": "Gult farevarsel: Høg vasstand og steinras skaper trøbbel på vegane",
-   "url": "https://www.nrk.no/gult-farevarsel-hog-vasstand-og-steinras-skaper-trobbel-pa-vegane-1.18091885",
-   "source": "NRK Vestland",
-   "published": "2026-12-02T07:02:21+00:00",
-   "first_seen": "2026-12-03T13:27:31+00:00",
-   "regions": [
-    "annet"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": true,
-   "observations": [
-    {
-     "title": "Gult farevarsel: Høg vasstand og steinras skaper trøbbel på vegane",
-     "url": "https://www.nrk.no/gult-farevarsel-hog-vasstand-og-steinras-skaper-trobbel-pa-vegane-1.18091885",
-     "source": "NRK Vestland",
-     "published": "2026-12-02T07:02:21+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
-  },
-  {
-   "id": "42f9be20f5cb",
-   "title": "Gult farevarsel: Overvatn og steinras skaper trøbbel på vegane",
-   "url": "https://www.nrk.no/gult-farevarsel-overvatn-og-steinras-skaper-trobbel-pa-vegane-1.18091885",
-   "source": "NRK Vestland",
-   "published": "2026-12-02T07:02:21+00:00",
-   "first_seen": "2026-12-02T11:05:51+00:00",
-   "regions": [
-    "annet"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": true,
-   "observations": [
-    {
-     "title": "Gult farevarsel: Overvatn og steinras skaper trøbbel på vegane",
-     "url": "https://www.nrk.no/gult-farevarsel-overvatn-og-steinras-skaper-trobbel-pa-vegane-1.18091885",
-     "source": "NRK Vestland",
-     "published": "2026-12-02T07:02:21+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
  "warnings": [],
  "warnings_error": null,
  "regobs": [
-  {
-   "id": "regobs-472025",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472025",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5400"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-02T08:34:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-02T08:34:00+01:00",
-   "observed": "2026-12-02T08:34:00+01:00",
-   "municipality": "Vaksdal",
-   "municipality_id": "4628",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.5602598115,
-    6.008166224
-   ],
-   "observation_position": [
-    60.5602598115,
-    6.008166224
-   ]
-  },
-  {
-   "id": "regobs-472031",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472031",
-   "observer": "vegdrift@vegvesen",
-   "title": "Sørpeskred",
-   "slide_type": "Sørpeskred",
-   "road_hit": true,
-   "road_numbers": [
-    "RV13"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-02T03:13:00+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-12-02T03:13:00+01:00",
-   "municipality": "Vik",
-   "municipality_id": "4639",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    60.9484194149,
-    6.4557927829
-   ],
-   "stop": [
-    60.9484194149,
-    6.4557927829
-   ],
-   "observation_position": [
-    60.9484194149,
-    6.4557927829
-   ]
-  },
-  {
-   "id": "regobs-472051",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472051",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5625"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-02T05:51:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-02T05:51:00+01:00",
-   "observed": "2026-12-02T05:51:00+01:00",
-   "municipality": "Aurland",
-   "municipality_id": "4641",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    60.9435936921,
-    7.1899080067
-   ],
-   "observation_position": [
-    60.9435936921,
-    7.1899080067
-   ]
-  },
   {
    "id": "regobs-472076",
    "source": "Regobs",
@@ -1381,37 +1237,6 @@
    "observation_position": [
     60.95477994170132,
     6.464574121048043
-   ]
-  },
-  {
-   "id": "regobs-472089",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472089",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV53"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-02T07:13:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-02T07:13:00+01:00",
-   "observed": "2026-12-02T07:13:00+01:00",
-   "municipality": "Årdal",
-   "municipality_id": "4643",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.3092194114,
-    7.8413048642
-   ],
-   "observation_position": [
-    61.3092194114,
-    7.8413048642
    ]
   },
   {
@@ -1629,68 +1454,6 @@
    "observation_position": [
     61.0845131302,
     6.904258017
-   ]
-  },
-  {
-   "id": "regobs-472327",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472327",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5602"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-02T08:00:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-02T08:00:00+01:00",
-   "observed": "2026-12-02T08:00:00+01:00",
-   "municipality": "Vik",
-   "municipality_id": "4639",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.1076258023,
-    6.8790091888
-   ],
-   "observation_position": [
-    61.1076258023,
-    6.8790091888
-   ]
-  },
-  {
-   "id": "regobs-472332",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472332",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5616"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-02T06:45:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-02T06:45:00+01:00",
-   "observed": "2026-12-02T06:45:00+01:00",
-   "municipality": "Sogndal",
-   "municipality_id": "4640",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.1646265321,
-    7.0180834653
-   ],
-   "observation_position": [
-    61.1646265321,
-    7.0180834653
    ]
   },
   {
@@ -4747,5 +4510,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-22T21:30:44+00:00"
+ "updated": "2026-12-23T07:53:29+00:00"
 }
