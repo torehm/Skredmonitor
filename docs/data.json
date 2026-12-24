@@ -1028,129 +1028,12 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "id": "d8eebe542465",
-   "title": "Mye nedbør – fare for skred og vann på vegene | Statens vegvesen",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM3BrblViTUM5LUlhNmpaVzFxS1dhUXJNSnQwTzZrN1hDTTdNdWhGV2J0V3FIVTNjOTFFZ18ydmY2c1BEcjRUS1dEelIzVXVYZlV6VTctanF5UFJsZFZwNFBQTTdzR2F4T1NTMXlLWlNVR1JZRkFTSGdHbHFzV3hGX2dINHZsOUpJYTA5ZGdyRVZ2bXlHTTEtQWRYUXE2NEg2bnVTUmNoWXdwRHJhQTJNWUxtaUJLZDZudmVlZGdSdDZEQQ?oc=5",
-   "source": "NTB Kommunikasjon",
-   "published": "2026-12-03T14:01:37+00:00",
-   "first_seen": "2026-12-06T12:40:36+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Mye nedbør – fare for skred og vann på vegene | Statens vegvesen",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM3BrblViTUM5LUlhNmpaVzFxS1dhUXJNSnQwTzZrN1hDTTdNdWhGV2J0V3FIVTNjOTFFZ18ydmY2c1BEcjRUS1dEelIzVXVYZlV6VTctanF5UFJsZFZwNFBQTTdzR2F4T1NTMXlLWlNVR1JZRkFTSGdHbHFzV3hGX2dINHZsOUpJYTA5ZGdyRVZ2bXlHTTEtQWRYUXE2NEg2bnVTUmNoWXdwRHJhQTJNWUxtaUJLZDZudmVlZGdSdDZEQQ?oc=5",
-     "source": "NTB Kommunikasjon",
-     "published": "2026-12-03T14:01:37+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
  "warnings": [],
  "warnings_error": null,
  "regobs": [
-  {
-   "id": "regobs-472259",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472259",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV50"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T09:16:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T09:16:00+01:00",
-   "observed": "2026-12-03T09:16:00+01:00",
-   "municipality": "Aurland",
-   "municipality_id": "4641",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    60.8571817184,
-    7.3066794228
-   ],
-   "observation_position": [
-    60.8571817184,
-    7.3066794228
-   ]
-  },
-  {
-   "id": "regobs-472260",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472260",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5602"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T09:23:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T09:23:00+01:00",
-   "observed": "2026-12-03T09:23:00+01:00",
-   "municipality": "Vik",
-   "municipality_id": "4639",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.0845131302,
-    6.904258017
-   ],
-   "observation_position": [
-    61.0845131302,
-    6.904258017
-   ]
-  },
-  {
-   "id": "regobs-472335",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472335",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV53"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T12:23:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T12:23:00+01:00",
-   "observed": "2026-12-03T12:23:00+01:00",
-   "municipality": "Lærdal",
-   "municipality_id": "4642",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.1558720245,
-    7.4265184755
-   ],
-   "observation_position": [
-    61.1558720245,
-    7.4265184755
-   ]
-  },
   {
    "id": "regobs-472336",
    "source": "Regobs",
@@ -1584,37 +1467,6 @@
    "observation_position": [
     60.1490246781,
     6.2832056486
-   ]
-  },
-  {
-   "id": "regobs-472829",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472829",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5641"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T09:59:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T09:59:00+01:00",
-   "observed": "2026-12-03T09:59:00+01:00",
-   "municipality": "Luster",
-   "municipality_id": "4644",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.3377010891,
-    7.1055043672
-   ],
-   "observation_position": [
-    61.3377010891,
-    7.1055043672
    ]
   },
   {
@@ -2646,37 +2498,6 @@
    ]
   },
   {
-   "id": "regobs-474135",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/474135",
-   "observer": "vegdrift@vegvesen",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "RV13"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T09:48:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T09:48:00+01:00",
-   "observed": "2026-12-03T09:48:00+01:00",
-   "municipality": "Voss",
-   "municipality_id": "4621",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.5351196237,
-    6.7337811956
-   ],
-   "observation_position": [
-    60.5351196237,
-    6.7337811956
-   ]
-  },
-  {
    "id": "regobs-474150",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/474150",
@@ -3207,37 +3028,6 @@
    ]
   },
   {
-   "id": "regobs-474535",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/474535",
-   "observer": "vegdrift@vegvesen",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": null,
-   "road_numbers": [
-    "E134"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T11:22:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T11:22:00+01:00",
-   "observed": "2026-12-03T11:22:00+01:00",
-   "municipality": "Ullensvang",
-   "municipality_id": "4618",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    59.8159061687,
-    6.779672797
-   ],
-   "observation_position": [
-    59.8159061687,
-    6.779672797
-   ]
-  },
-  {
    "id": "regobs-474559",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/474559",
@@ -3391,130 +3181,6 @@
    "observation_position": [
     61.472735515,
     7.5857867169
-   ]
-  },
-  {
-   "id": "regobs-474877",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/474877",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV569"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T09:19:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T09:19:00+01:00",
-   "observed": "2026-12-03T09:19:00+01:00",
-   "municipality": "Modalen",
-   "municipality_id": "4629",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.7979527806,
-    5.7606726825
-   ],
-   "observation_position": [
-    60.7979527806,
-    5.7606726825
-   ]
-  },
-  {
-   "id": "regobs-474878",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/474878",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5400"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T11:19:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T11:19:00+01:00",
-   "observed": "2026-12-03T11:19:00+01:00",
-   "municipality": "Voss",
-   "municipality_id": "4621",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.6311037822,
-    6.2681562993
-   ],
-   "observation_position": [
-    60.6311037822,
-    6.2681562993
-   ]
-  },
-  {
-   "id": "regobs-474879",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/474879",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5400"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T11:23:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T11:23:00+01:00",
-   "observed": "2026-12-03T11:23:00+01:00",
-   "municipality": "Voss",
-   "municipality_id": "4621",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.6302909282,
-    6.273655554
-   ],
-   "observation_position": [
-    60.6302909282,
-    6.273655554
-   ]
-  },
-  {
-   "id": "regobs-474880",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/474880",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5400"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T11:25:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T11:25:00+01:00",
-   "observed": "2026-12-03T11:25:00+01:00",
-   "municipality": "Voss",
-   "municipality_id": "4621",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.6295637193,
-    6.2763360785
-   ],
-   "observation_position": [
-    60.6295637193,
-    6.2763360785
    ]
   },
   {
@@ -4112,5 +3778,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-24T07:29:40+00:00"
+ "updated": "2026-12-24T15:03:35+00:00"
 }
