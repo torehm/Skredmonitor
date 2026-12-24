@@ -1052,75 +1052,12 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "id": "a52ccd465db7",
-   "title": "Nyheiter, Ulykker og hendingar | Ventar på ny vurdering: Steinsprang stenger fylkesveg",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1DRGhXVzh6c2oxaUREU0xJWFlWOTFoODhWcWRoNWJyN19ZNGlmV0J3ZFFnc1FXM2s5NmZNV3BUUzN2OVkyVXJVdVg0TTlIQjBvWVFjYTdiQzZWSHVZdVRKY1BYeGtCcExHbk8xOTd5bU5DaVlkTlMxb183VQ?oc=5",
-   "source": "Avisa Nordhordland",
-   "published": "2026-12-03T06:35:42+00:00",
-   "first_seen": "2026-12-03T13:27:31+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [
-    "Modalen"
-   ],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Nyheiter, Ulykker og hendingar | Ventar på ny vurdering: Steinsprang stenger fylkesveg",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1DRGhXVzh6c2oxaUREU0xJWFlWOTFoODhWcWRoNWJyN19ZNGlmV0J3ZFFnc1FXM2s5NmZNV3BUUzN2OVkyVXJVdVg0TTlIQjBvWVFjYTdiQzZWSHVZdVRKY1BYeGtCcExHbk8xOTd5bU5DaVlkTlMxb183VQ?oc=5",
-     "source": "Avisa Nordhordland",
-     "published": "2026-12-03T06:35:42+00:00"
-    },
-    {
-     "title": "Nyheiter, Ulykker og hendingar | Steinsprang i Modalen: Vegen opnar 15",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1DRGhXVzh6c2oxaUREU0xJWFlWOTFoODhWcWRoNWJyN19ZNGlmV0J3ZFFnc1FXM2s5NmZNV3BUUzN2OVkyVXJVdVg0TTlIQjBvWVFjYTdiQzZWSHVZdVRKY1BYeGtCcExHbk8xOTd5bU5DaVlkTlMxb183VQ?oc=5",
-     "source": "Avisa Nordhordland",
-     "published": "2026-12-03T13:22:16+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
  "warnings": [],
  "warnings_error": null,
  "regobs": [
-  {
-   "id": "regobs-472258",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472258",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5602"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-03T07:35:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-03T07:35:00+01:00",
-   "observed": "2026-12-03T07:35:00+01:00",
-   "municipality": "Vik",
-   "municipality_id": "4639",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.1509247225,
-    6.7358218871
-   ],
-   "observation_position": [
-    61.1509247225,
-    6.7358218871
-   ]
-  },
   {
    "id": "regobs-472259",
    "source": "Regobs",
@@ -4075,6 +4012,99 @@
     61.5719982944,
     5.3641522507
    ]
+  },
+  {
+   "id": "regobs-475143",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475143",
+   "observer": "vegdrift@vestland",
+   "title": "Isnedfall",
+   "slide_type": "Isskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV604"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-22T16:24:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-22T16:24:00+01:00",
+   "observed": "2026-12-22T16:24:00+01:00",
+   "municipality": "Luster",
+   "municipality_id": "4644",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.5770076089,
+    7.2906248636
+   ],
+   "observation_position": [
+    61.5770076089,
+    7.2906248636
+   ]
+  },
+  {
+   "id": "regobs-475144",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475144",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV630"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-20T10:04:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-20T10:04:00+01:00",
+   "observed": "2026-12-20T10:04:00+01:00",
+   "municipality": "Lærdal",
+   "municipality_id": "4642",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.0334393725,
+    7.8010790815
+   ],
+   "observation_position": [
+    61.0334393725,
+    7.8010790815
+   ]
+  },
+  {
+   "id": "regobs-475145",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475145",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV630"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-23T14:05:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-23T14:05:00+01:00",
+   "observed": "2026-12-23T14:05:00+01:00",
+   "municipality": "Lærdal",
+   "municipality_id": "4642",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.0333344516,
+    7.8014764651
+   ],
+   "observation_position": [
+    61.0333344516,
+    7.8014764651
+   ]
   }
  ],
  "regobs_error": null,
@@ -4082,5 +4112,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-23T20:55:27+00:00"
+ "updated": "2026-12-24T07:29:40+00:00"
 }
