@@ -993,68 +993,6 @@
  "warnings_error": null,
  "regobs": [
   {
-   "id": "regobs-472337",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472337",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV53"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-04T07:11:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-04T07:11:00+01:00",
-   "observed": "2026-12-04T07:11:00+01:00",
-   "municipality": "Årdal",
-   "municipality_id": "4643",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.309678151,
-    7.8325258284
-   ],
-   "observation_position": [
-    61.309678151,
-    7.8325258284
-   ]
-  },
-  {
-   "id": "regobs-472370",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472370",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV53"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-04T08:00:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-04T08:00:00+01:00",
-   "observed": "2026-12-04T08:00:00+01:00",
-   "municipality": "Årdal",
-   "municipality_id": "4643",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.2010542652,
-    7.6359344184
-   ],
-   "observation_position": [
-    61.2010542652,
-    7.6359344184
-   ]
-  },
-  {
    "id": "regobs-472371",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/472371",
@@ -3111,37 +3049,6 @@
    ]
   },
   {
-   "id": "regobs-474882",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/474882",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV49"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-04T08:03:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-04T08:03:00+01:00",
-   "observed": "2026-12-04T08:03:00+01:00",
-   "municipality": "Kvam",
-   "municipality_id": "4622",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.3680826475,
-    6.0412390259
-   ],
-   "observation_position": [
-    60.3680826475,
-    6.0412390259
-   ]
-  },
-  {
    "id": "regobs-474926",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/474926",
@@ -3672,7 +3579,64 @@
  "regobs_error": null,
  "traffic": [],
  "traffic_source_status": "disabled",
- "incident_proposals": [],
- "indirect_positions": {},
- "updated": "2026-12-25T00:49:50+00:00"
+ "incident_proposals": [
+  {
+   "id": "link-60943ead50ddd071",
+   "status": "proposed",
+   "rule_version": "1",
+   "records": [
+    "39f5331ae891",
+    "regobs-472378"
+   ],
+   "sources": [
+    "media",
+    "regobs"
+   ],
+   "score": 11,
+   "time_fields": [
+    "published",
+    "event_time"
+   ],
+   "reasons": [
+    {
+     "rule": "time",
+     "value": 0.8,
+     "points": 2
+    },
+    {
+     "rule": "road",
+     "value": [
+      "FV53"
+     ],
+     "points": 4
+    },
+    {
+     "rule": "place",
+     "value": [
+      "årdal"
+     ],
+     "points": 3
+    },
+    {
+     "rule": "type",
+     "value": [
+      "Steinsprang"
+     ],
+     "points": 2
+    }
+   ]
+  }
+ ],
+ "indirect_positions": {
+  "39f5331ae891": {
+   "kind": "indirect",
+   "coordinates": [
+    61.2829071665,
+    7.93943169
+   ],
+   "source_record_id": "regobs-472378",
+   "proposal_id": "link-60943ead50ddd071"
+  }
+ },
+ "updated": "2026-12-25T07:28:57+00:00"
 }
