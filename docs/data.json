@@ -20,6 +20,12 @@
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNajFBaXMySWJEeDRvOERNcWRPUnlka3BNTEdpMF8wM0JLVGwtM3JHMEo5dFdxd2VPT0NMM1BGUjJvczRSckJXMjA4UFZueFoxQkIwdzNucHRQOUotQ2ZCd3RMZmFWQ2dqY1VFMGczQVk1RmZ1OE0zU3N4TkVJc1dUN1pVdkdxZXI1aTFjNFR3?oc=5",
      "source": "Radio Haugaland",
      "published": "2026-12-25T14:06:36+00:00"
+    },
+    {
+     "title": "Betydelig snøskredfare andre juledag – advarer mot ferdsel i fjellet",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNajFBaXMySWJEeDRvOERNcWRPUnlka3BNTEdpMF8wM0JLVGwtM3JHMEo5dFdxd2VPT0NMM1BGUjJvczRSckJXMjA4UFZueFoxQkIwdzNucHRQOUotQ2ZCd3RMZmFWQ2dqY1VFMGczQVk1RmZ1OE0zU3N4TkVJc1dUN1pVdkdxZXI1aTFjNFR3?oc=5",
+     "source": "Radio Haugaland",
+     "published": "2026-12-25T14:17:35+00:00"
     }
    ],
    "publication_estimated": false,
@@ -934,30 +940,6 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "id": "7a278e0b2187",
-   "title": "Mykje vatn har ført til ras og jordskred",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZHgxRVVOR2QtYmdneWc2bUZXd2sxMjJSSUlKUkJLRkJkNVlVN3hPMG0xdmFwMHFJWDhjTFphTFltbm5aUGR4a0UxZFo4SmRUUGNla1NHU2JJZ3VJcTk1ZUxMYVJieG9KYXlwcUlxNDZ3eXFBSi1QZ2ljN2dtVS1xRk1R?oc=5",
-   "source": "NRK",
-   "published": "2026-12-04T16:48:36+00:00",
-   "first_seen": "2026-12-04T17:15:47+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Mykje vatn har ført til ras og jordskred",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZHgxRVVOR2QtYmdneWc2bUZXd2sxMjJSSUlKUkJLRkJkNVlVN3hPMG0xdmFwMHFJWDhjTFphTFltbm5aUGR4a0UxZFo4SmRUUGNla1NHU2JJZ3VJcTk1ZUxMYVJieG9KYXlwcUlxNDZ3eXFBSi1QZ2ljN2dtVS1xRk1R?oc=5",
-     "source": "NRK",
-     "published": "2026-12-04T16:48:36+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
@@ -993,37 +975,6 @@
    "observation_position": [
     60.9389008387,
     7.0889184186
-   ]
-  },
-  {
-   "id": "regobs-472766",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472766",
-   "observer": "vegdrift@vegvesen",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "RV13"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-04T21:29:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-04T21:29:00+01:00",
-   "observed": "2026-12-04T21:29:00+01:00",
-   "municipality": "Voss",
-   "municipality_id": "4621",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.7975152676,
-    6.5043403269
-   ],
-   "observation_position": [
-    60.7975152676,
-    6.5043403269
    ]
   },
   {
@@ -3273,5 +3224,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-25T15:05:22+00:00"
+ "updated": "2026-12-25T20:34:39+00:00"
 }
