@@ -993,37 +993,6 @@
  "warnings_error": null,
  "regobs": [
   {
-   "id": "regobs-472336",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472336",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV55"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-04T00:57:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-04T00:57:00+01:00",
-   "observed": "2026-12-04T00:57:00+01:00",
-   "municipality": "Luster",
-   "municipality_id": "4644",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.2898510193,
-    7.1626099821
-   ],
-   "observation_position": [
-    61.2898510193,
-    7.1626099821
-   ]
-  },
-  {
    "id": "regobs-472337",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/472337",
@@ -3705,5 +3674,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-24T20:40:18+00:00"
+ "updated": "2026-12-25T00:49:50+00:00"
 }
