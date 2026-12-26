@@ -901,37 +901,6 @@
  "warnings_error": null,
  "regobs": [
   {
-   "id": "regobs-472828",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472828",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV49"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-05T21:55:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-05T20:55:00+00:00",
-   "observed": "2026-12-05T20:55:00+00:00",
-   "municipality": "Kvinnherad",
-   "municipality_id": "4617",
-   "regions": [
-    "ho"
-   ],
-   "start": null,
-   "stop": [
-    60.1490246781,
-    6.2832056486
-   ],
-   "observation_position": [
-    60.1490246781,
-    6.2832056486
-   ]
-  },
-  {
    "id": "regobs-472924",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/472924",
@@ -3116,5 +3085,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-26T18:40:52+00:00"
+ "updated": "2026-12-26T22:28:00+00:00"
 }
