@@ -2,6 +2,30 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "Oransje snøskredfare i fjellet – og no kjem det også varsel om kraftig snøfokk",
+   "url": "https://www.nrk.no/artikkel/oransje-snoskredfare-i-fjellet-og-no-kjem-det-ogsa-varsel-om-kraftig-snofokk-1536981",
+   "source": "NRK Vestland",
+   "published": "2026-12-26T16:18:30+00:00",
+   "id": "url-56936974d042bb915d0b",
+   "first_seen": "2026-12-26T18:39:52+00:00",
+   "regions": [
+    "annet"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": true,
+   "observations": [
+    {
+     "title": "Oransje snøskredfare i fjellet – og no kjem det også varsel om kraftig snøfokk",
+     "url": "https://www.nrk.no/artikkel/oransje-snoskredfare-i-fjellet-og-no-kjem-det-ogsa-varsel-om-kraftig-snofokk-1536981",
+     "source": "NRK Vestland",
+     "published": "2026-12-26T16:18:30+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "Betydelig snøskredfare andre juledag – advarer mot ferdsel i fjellet",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNajFBaXMySWJEeDRvOERNcWRPUnlka3BNTEdpMF8wM0JLVGwtM3JHMEo5dFdxd2VPT0NMM1BGUjJvczRSckJXMjA4UFZueFoxQkIwdzNucHRQOUotQ2ZCd3RMZmFWQ2dqY1VFMGczQVk1RmZ1OE0zU3N4TkVJc1dUN1pVdkdxZXI1aTFjNFR3?oc=5",
    "source": "Radio Haugaland",
@@ -905,37 +929,6 @@
    "observation_position": [
     60.1490246781,
     6.2832056486
-   ]
-  },
-  {
-   "id": "regobs-472830",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472830",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5616"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-05T17:07:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-05T17:07:00+01:00",
-   "observed": "2026-12-05T17:07:00+01:00",
-   "municipality": "Sogndal",
-   "municipality_id": "4640",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.1903664926,
-    7.0623598411
-   ],
-   "observation_position": [
-    61.1903664926,
-    7.0623598411
    ]
   },
   {
@@ -3123,5 +3116,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-26T13:47:30+00:00"
+ "updated": "2026-12-26T18:40:52+00:00"
 }
