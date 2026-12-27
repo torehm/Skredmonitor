@@ -2,6 +2,30 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "Ver, Snøskred | Måndag aukar skredfaren",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1KSFVrZmNZcDJhRWVOLXVKZ0diaU81ekZ3T1E2cE4zdnMyUWlKQ2o1R25DaDBBbzJKMzFHZ3FFR0JXdTByOUNPQjFpUE04WFh1b3E0T1E4dW9oanRHWFc2bVhZWDNiWFNRc3hvOEdfR2M2ZDBHNHZPNkt3?oc=5",
+   "source": "Hordaland",
+   "published": "2026-12-27T07:43:07+00:00",
+   "id": "url-2424e2a433ce94dcfaf8",
+   "first_seen": "2026-12-27T15:32:40+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Ver, Snøskred | Måndag aukar skredfaren",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1KSFVrZmNZcDJhRWVOLXVKZ0diaU81ekZ3T1E2cE4zdnMyUWlKQ2o1R25DaDBBbzJKMzFHZ3FFR0JXdTByOUNPQjFpUE04WFh1b3E0T1E4dW9oanRHWFc2bVhZWDNiWFNRc3hvOEdfR2M2ZDBHNHZPNkt3?oc=5",
+     "source": "Hordaland",
+     "published": "2026-12-27T07:43:07+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "Oransje snøskredfare i fjellet – og no kjem det også varsel om kraftig snøfokk",
    "url": "https://www.nrk.no/artikkel/oransje-snoskredfare-i-fjellet-og-no-kjem-det-ogsa-varsel-om-kraftig-snofokk-1536981",
    "source": "NRK Vestland",
@@ -866,30 +890,6 @@
      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEZWSF9idGh5cTJDSGprbTVYSDZwRmo1QVk3dVRRRGtfbDlVSVBjRWtqd0hVOWFPaDE4TnlaN0ZHMHJsTXprZENKWTZEY1JQVlZVZUN2NGtORk1QTFJfdXZaNDRzTFcyOElITHVDYlhGYlJOM2pRVm8tVUVNVXBUSWl3SFNoRlE?oc=5",
      "source": "porten.no",
      "published": "2026-12-07T19:13:21+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
-  },
-  {
-   "title": "Steinblokkar rasa ned på Vettisvegen",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUTd5NEVtVF93RmtZX0M4cjcwVk8zUzF5RDZJRzh6QW9wb0o3T05uSG5lV1RwWV9zTm9lTlBKaGJuT2lRNmxmcFFCeVZqZmIxTU9kWXcwazBSVE00STdrN2hlWldzUEtVaEhMT25XMHBKZ1dWVzVJa2x2cTd4bkVmaXk0UQ?oc=5",
-   "source": "porten.no",
-   "published": "2026-12-06T14:06:10+00:00",
-   "id": "url-74689d5974aa48d8924b",
-   "first_seen": "2026-12-12T11:26:00+00:00",
-   "regions": [
-    "sf"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Steinblokkar rasa ned på Vettisvegen",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUTd5NEVtVF93RmtZX0M4cjcwVk8zUzF5RDZJRzh6QW9wb0o3T05uSG5lV1RwWV9zTm9lTlBKaGJuT2lRNmxmcFFCeVZqZmIxTU9kWXcwazBSVE00STdrN2hlWldzUEtVaEhMT25XMHBKZ1dWVzVJa2x2cTd4bkVmaXk0UQ?oc=5",
-     "source": "porten.no",
-     "published": "2026-12-06T14:06:10+00:00"
     }
    ],
    "publication_estimated": false,
@@ -3085,5 +3085,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-26T22:28:00+00:00"
+ "updated": "2026-12-27T15:33:33+00:00"
 }
