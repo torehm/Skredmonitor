@@ -932,37 +932,6 @@
    ]
   },
   {
-   "id": "regobs-472932",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472932",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV607"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-06T18:39:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-06T18:39:00+01:00",
-   "observed": "2026-12-06T18:39:00+01:00",
-   "municipality": "Hyllestad",
-   "municipality_id": "4637",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.0771068168,
-    5.3941954011
-   ],
-   "observation_position": [
-    61.0771068168,
-    5.3941954011
-   ]
-  },
-  {
    "id": "regobs-472969",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/472969",
@@ -3085,5 +3054,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-27T15:33:33+00:00"
+ "updated": "2026-12-27T20:05:24+00:00"
 }
