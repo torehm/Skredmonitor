@@ -932,37 +932,6 @@
    ]
   },
   {
-   "id": "regobs-472969",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472969",
-   "observer": "vegdrift@vestland",
-   "title": "Isnedfall",
-   "slide_type": "Isskred",
-   "road_hit": true,
-   "road_numbers": [
-    "FV53"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-07T07:08:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-07T07:08:00+01:00",
-   "observed": "2026-12-07T07:08:00+01:00",
-   "municipality": "Årdal",
-   "municipality_id": "4643",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.308821775,
-    7.8405211727
-   ],
-   "observation_position": [
-    61.308821775,
-    7.8405211727
-   ]
-  },
-  {
    "id": "regobs-472970",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/472970",
@@ -3047,6 +3016,224 @@
     61.0333344516,
     7.8014764651
    ]
+  },
+  {
+   "id": "regobs-475505",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475505",
+   "observer": "vegdrift@vestland",
+   "title": "Isnedfall",
+   "slide_type": "Isskred",
+   "road_hit": true,
+   "road_numbers": [
+    "FV55"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-25T17:45:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-25T17:45:00+01:00",
+   "observed": "2026-12-25T17:45:00+01:00",
+   "municipality": "Luster",
+   "municipality_id": "4644",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.3111106004,
+    7.225902867
+   ],
+   "observation_position": [
+    61.3111106004,
+    7.225902867
+   ]
+  },
+  {
+   "id": "regobs-475506",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475506",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV55"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-27T08:41:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-27T08:41:00+01:00",
+   "observed": "2026-12-27T08:41:00+01:00",
+   "municipality": "Luster",
+   "municipality_id": "4644",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.3897521001,
+    7.3391317579
+   ],
+   "observation_position": [
+    61.3897521001,
+    7.3391317579
+   ]
+  },
+  {
+   "id": "regobs-475509",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475509",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": null,
+   "road_numbers": [
+    "E39"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-18T15:12:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-18T15:12:00+01:00",
+   "observed": "2026-12-18T15:12:00+01:00",
+   "municipality": "Sunnfjord",
+   "municipality_id": "4647",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.2826810747,
+    5.830786517
+   ],
+   "observation_position": [
+    61.2826810747,
+    5.830786517
+   ]
+  },
+  {
+   "id": "regobs-475511",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475511",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": null,
+   "road_numbers": [
+    "E39"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-18T15:16:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-18T15:16:00+01:00",
+   "observed": "2026-12-18T15:16:00+01:00",
+   "municipality": "Sunnfjord",
+   "municipality_id": "4647",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.2820956057,
+    5.8305527549
+   ],
+   "observation_position": [
+    61.2820956057,
+    5.8305527549
+   ]
+  },
+  {
+   "id": "regobs-475513",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475513",
+   "observer": "vegdrift@vegvesen",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "RV5"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-18T21:30:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-18T21:30:00+01:00",
+   "observed": "2026-12-18T21:30:00+01:00",
+   "municipality": "Sunnfjord",
+   "municipality_id": "4647",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.5004737746,
+    5.7714318887
+   ],
+   "observation_position": [
+    61.5004737746,
+    5.7714318887
+   ]
+  },
+  {
+   "id": "regobs-475544",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475544",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5602"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-24T10:52:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-24T10:52:00+01:00",
+   "observed": "2026-12-24T10:52:00+01:00",
+   "municipality": "Vik",
+   "municipality_id": "4639",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    61.1484685767,
+    6.7512468591
+   ],
+   "observation_position": [
+    61.1484685767,
+    6.7512468591
+   ]
+  },
+  {
+   "id": "regobs-475605",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475605",
+   "observer": "skredeteksjon@vlfk",
+   "title": "Ikke gitt",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-28T14:47:20+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-28T14:47:21+01:00",
+   "municipality": "Stryn",
+   "municipality_id": "4651",
+   "regions": [
+    "sf"
+   ],
+   "start": [
+    61.7547318738,
+    6.7806086657
+   ],
+   "stop": [
+    61.7510785869,
+    6.7823874389
+   ],
+   "observation_position": [
+    61.7427176885,
+    6.7918532213
+   ]
   }
  ],
  "regobs_error": null,
@@ -3054,5 +3241,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-27T20:05:24+00:00"
+ "updated": "2026-12-28T14:24:35+00:00"
 }
