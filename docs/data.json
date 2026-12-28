@@ -870,67 +870,12 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "title": "Vettis­vegen rydda og opna etter steinras",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEZWSF9idGh5cTJDSGprbTVYSDZwRmo1QVk3dVRRRGtfbDlVSVBjRWtqd0hVOWFPaDE4TnlaN0ZHMHJsTXprZENKWTZEY1JQVlZVZUN2NGtORk1QTFJfdXZaNDRzTFcyOElITHVDYlhGYlJOM2pRVm8tVUVNVXBUSWl3SFNoRlE?oc=5",
-   "source": "porten.no",
-   "published": "2026-12-07T19:13:21+00:00",
-   "id": "url-f819edad6acad01b20e3",
-   "first_seen": "2026-12-08T12:23:11+00:00",
-   "regions": [
-    "sf"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Vettis­vegen rydda og opna etter steinras",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEZWSF9idGh5cTJDSGprbTVYSDZwRmo1QVk3dVRRRGtfbDlVSVBjRWtqd0hVOWFPaDE4TnlaN0ZHMHJsTXprZENKWTZEY1JQVlZVZUN2NGtORk1QTFJfdXZaNDRzTFcyOElITHVDYlhGYlJOM2pRVm8tVUVNVXBUSWl3SFNoRlE?oc=5",
-     "source": "porten.no",
-     "published": "2026-12-07T19:13:21+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
  "warnings": [],
  "warnings_error": null,
  "regobs": [
-  {
-   "id": "regobs-472924",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472924",
-   "observer": "vegdrift@vegvesen",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "RV5"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-08T00:00:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-08T00:00:00+01:00",
-   "observed": "2026-12-08T00:00:00+01:00",
-   "municipality": "Kinn",
-   "municipality_id": "4602",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.5690879711,
-    5.6100194325
-   ],
-   "observation_position": [
-    61.5690879711,
-    5.6100194325
-   ]
-  },
   {
    "id": "regobs-472970",
    "source": "Regobs",
@@ -3234,6 +3179,38 @@
     61.7427176885,
     6.7918532213
    ]
+  },
+  {
+   "id": "regobs-475629",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475629",
+   "observer": "skredeteksjon@vlfk",
+   "title": "Ikke gitt",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-28T21:52:31+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-28T21:52:32+01:00",
+   "municipality": "Stryn",
+   "municipality_id": "4651",
+   "regions": [
+    "sf"
+   ],
+   "start": [
+    61.7547318738,
+    6.7806086657
+   ],
+   "stop": [
+    61.7537298429,
+    6.779733441
+   ],
+   "observation_position": [
+    61.7427176885,
+    6.7918532213
+   ]
   }
  ],
  "regobs_error": null,
@@ -3241,5 +3218,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-28T14:24:35+00:00"
+ "updated": "2026-12-28T23:56:06+00:00"
 }
