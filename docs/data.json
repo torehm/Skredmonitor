@@ -877,37 +877,6 @@
  "warnings_error": null,
  "regobs": [
   {
-   "id": "regobs-472970",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/472970",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV53"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-08T07:13:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-08T07:13:00+01:00",
-   "observed": "2026-12-08T07:13:00+01:00",
-   "municipality": "Årdal",
-   "municipality_id": "4643",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.3088233879,
-    7.8407217798
-   ],
-   "observation_position": [
-    61.3088233879,
-    7.8407217798
-   ]
-  },
-  {
    "id": "regobs-472972",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/472972",
@@ -1559,37 +1528,6 @@
    "observation_position": [
     61.8494700206,
     5.7263377077
-   ]
-  },
-  {
-   "id": "regobs-474043",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/474043",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV615"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-08T06:31:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-08T06:31:00+01:00",
-   "observed": "2026-12-08T06:31:00+01:00",
-   "municipality": "Gloppen",
-   "municipality_id": "4650",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.8057602803,
-    5.9907991941
-   ],
-   "observation_position": [
-    61.8057602803,
-    5.9907991941
    ]
   },
   {
@@ -3211,6 +3149,102 @@
     61.7427176885,
     6.7918532213
    ]
+  },
+  {
+   "id": "regobs-475658",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475658",
+   "observer": "skredeteksjon@vlfk",
+   "title": "Ikke gitt",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-29T06:01:15+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-29T06:01:16+01:00",
+   "municipality": "Stryn",
+   "municipality_id": "4651",
+   "regions": [
+    "sf"
+   ],
+   "start": [
+    61.7547318738,
+    6.7806086657
+   ],
+   "stop": [
+    61.7510785869,
+    6.7823874389
+   ],
+   "observation_position": [
+    61.7427176885,
+    6.7918532213
+   ]
+  },
+  {
+   "id": "regobs-475659",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475659",
+   "observer": "skredeteksjon@vlfk",
+   "title": "Ikke gitt",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-29T06:08:17+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-29T06:08:17+01:00",
+   "municipality": "Stryn",
+   "municipality_id": "4651",
+   "regions": [
+    "sf"
+   ],
+   "start": [
+    61.7547318738,
+    6.7806086657
+   ],
+   "stop": [
+    61.7514435126,
+    6.7827401086
+   ],
+   "observation_position": [
+    61.7427176885,
+    6.7918532213
+   ]
+  },
+  {
+   "id": "regobs-475660",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475660",
+   "observer": "skredeteksjon@vlfk",
+   "title": "Ikke gitt",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-29T06:37:38+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-29T06:37:39+01:00",
+   "municipality": "Stryn",
+   "municipality_id": "4651",
+   "regions": [
+    "sf"
+   ],
+   "start": [
+    61.7547318738,
+    6.7806086657
+   ],
+   "stop": [
+    61.7514435126,
+    6.7827401086
+   ],
+   "observation_position": [
+    61.7427176885,
+    6.7918532213
+   ]
   }
  ],
  "regobs_error": null,
@@ -3218,5 +3252,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-28T23:56:06+00:00"
+ "updated": "2026-12-29T06:16:53+00:00"
 }
