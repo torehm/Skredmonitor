@@ -2,6 +2,33 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "Oppgradert snøskredvarsel: Skiløpere advares i Hardanger og på Voss",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeEFUek9jMEZUdzBSRlJCbGdKNTdoVTcwSjd3UXl3dTdmUENHZHZ4dlBRQUlRa2pHSENuZkRVemowZmNGaC1pek9BQmJ4U282SUQtWlZUbGt4b0xNdDYxb3loSEVBY3I5S3E4NUlpTlBlV3M0cXI2T3AzV2J6ZlNfb05sS3d6QWdnbk1fdXNwUGVscGhmSGJESHd5cGFlRHNLb250emZjazd3Zw?oc=5",
+   "source": "Bergens Tidende",
+   "published": "2026-12-29T18:01:21+00:00",
+   "id": "url-ac1a743e32094d14e95a",
+   "first_seen": "2026-12-29T21:54:00+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [
+    "Hardanger",
+    "Voss"
+   ],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Oppgradert snøskredvarsel: Skiløpere advares i Hardanger og på Voss",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeEFUek9jMEZUdzBSRlJCbGdKNTdoVTcwSjd3UXl3dTdmUENHZHZ4dlBRQUlRa2pHSENuZkRVemowZmNGaC1pek9BQmJ4U282SUQtWlZUbGt4b0xNdDYxb3loSEVBY3I5S3E4NUlpTlBlV3M0cXI2T3AzV2J6ZlNfb05sS3d6QWdnbk1fdXNwUGVscGhmSGJESHd5cGFlRHNLb250emZjazd3Zw?oc=5",
+     "source": "Bergens Tidende",
+     "published": "2026-12-29T18:01:21+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "Betydeleg snøskredfare",
    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5qTUhod2RSdV8wbzVvalZpcDJiZ3FKbThrXzdCaGI2N0F4dklKZ0ktR3NDUTByZ2U0ZENhZk5OdENHTUJLalNUQ2RmdF8xekhVd0ZBckNTcUR3WXd3V05lenpwZG1QTkRHNXBYeUI5NFlObWdP?oc=5",
    "source": "fjordingen.no",
@@ -20,6 +47,33 @@
      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5qTUhod2RSdV8wbzVvalZpcDJiZ3FKbThrXzdCaGI2N0F4dklKZ0ktR3NDUTByZ2U0ZENhZk5OdENHTUJLalNUQ2RmdF8xekhVd0ZBckNTcUR3WXd3V05lenpwZG1QTkRHNXBYeUI5NFlObWdP?oc=5",
      "source": "fjordingen.no",
      "published": "2026-12-29T08:35:20+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
+   "title": "Oppgradert snøskredvarsel: Skiløpere advares i Hardanger og på Voss",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUG5LczBwYklpU0tOWHRuaFh1c3EtM05FMkVMNm1icm5tZ2RZcXREcTgyeVN3SE5XdnlGX2V6Y2xaa0Z0VXRKQnpaY0JseC02QndzRjlLU193VGU0UmEtYnJIeWxPX082Wkg1NUpVb0kwSmNzSi1rM2YxUVlUSTBRbExwMXFvYjctY1VLNVpmaml1RG5qQUQ0TzBEWWxEUXpmTHdXTV9VblFDWk5qRVpSLTZfblN3VkdZTS1sSXQ1ckpuNXlSS29rRW1UZHVxZkdMQW5JRzZxdFQ?oc=5",
+   "source": "Dagbladet",
+   "published": "2026-12-28T08:00:00+00:00",
+   "id": "url-46d463c85ccb515f906a",
+   "first_seen": "2026-12-29T21:54:00+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [
+    "Hardanger",
+    "Voss"
+   ],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Oppgradert snøskredvarsel: Skiløpere advares i Hardanger og på Voss",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUG5LczBwYklpU0tOWHRuaFh1c3EtM05FMkVMNm1icm5tZ2RZcXREcTgyeVN3SE5XdnlGX2V6Y2xaa0Z0VXRKQnpaY0JseC02QndzRjlLU193VGU0UmEtYnJIeWxPX082Wkg1NUpVb0kwSmNzSi1rM2YxUVlUSTBRbExwMXFvYjctY1VLNVpmaml1RG5qQUQ0TzBEWWxEUXpmTHdXTV9VblFDWk5qRVpSLTZfblN3VkdZTS1sSXQ1ckpuNXlSS29rRW1UZHVxZkdMQW5JRzZxdFQ?oc=5",
+     "source": "Dagbladet",
+     "published": "2026-12-28T08:00:00+00:00"
     }
    ],
    "publication_estimated": false,
@@ -3454,6 +3508,37 @@
     60.94663936146637,
     6.453598865509493
    ]
+  },
+  {
+   "id": "regobs-475778",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475778",
+   "observer": "vegdrift@vestland",
+   "title": "Steinsprang (under ~100 m3)",
+   "slide_type": "Steinsprang",
+   "road_hit": true,
+   "road_numbers": [
+    "FV5442"
+   ],
+   "road_affected": true,
+   "event_time": "2026-12-27T08:30:00+01:00",
+   "earliest_event_time": null,
+   "event_end": "2026-12-27T07:30:00+00:00",
+   "observed": "2026-12-27T07:30:00+00:00",
+   "municipality": "Høyanger",
+   "municipality_id": "4638",
+   "regions": [
+    "sf"
+   ],
+   "start": null,
+   "stop": [
+    60.9829508446,
+    5.7224483677
+   ],
+   "observation_position": [
+    60.9829508446,
+    5.7224483677
+   ]
   }
  ],
  "regobs_error": null,
@@ -3461,5 +3546,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-29T15:20:45+00:00"
+ "updated": "2026-12-29T21:54:46+00:00"
 }
