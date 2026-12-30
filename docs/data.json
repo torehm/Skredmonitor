@@ -929,37 +929,6 @@
  "warnings_error": null,
  "regobs": [
   {
-   "id": "regobs-473199",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473199",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV570"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-09T14:00:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-09T13:00:00+00:00",
-   "observed": "2026-12-09T13:00:00+00:00",
-   "municipality": "Gulen",
-   "municipality_id": "4635",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    60.8459185229,
-    5.1308580282
-   ],
-   "observation_position": [
-    60.8459185229,
-    5.1308580282
-   ]
-  },
-  {
    "id": "regobs-473363",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/473363",
@@ -3513,6 +3482,32 @@
     61.0652013534,
     6.4351161588
    ]
+  },
+  {
+   "id": "regobs-475900",
+   "source": "Regobs",
+   "url": "https://www.regobs.no/registration/475900",
+   "observer": "steinar@GeoRisiko.no",
+   "title": "Tørt flakskred",
+   "slide_type": "Snøskred",
+   "road_hit": null,
+   "road_numbers": [],
+   "road_affected": false,
+   "event_time": "2026-12-30T16:20:03+01:00",
+   "earliest_event_time": null,
+   "event_end": null,
+   "observed": "2026-12-30T16:20:04+01:00",
+   "municipality": "Kvinnherad",
+   "municipality_id": "4617",
+   "regions": [
+    "ho"
+   ],
+   "start": null,
+   "stop": null,
+   "observation_position": [
+    60.06767268159794,
+    6.306613683700562
+   ]
   }
  ],
  "regobs_error": null,
@@ -3520,5 +3515,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-30T09:48:01+00:00"
+ "updated": "2026-12-30T17:30:02+00:00"
 }
