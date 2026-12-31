@@ -898,30 +898,6 @@
    ],
    "publication_estimated": false,
    "road_hit": null
-  },
-  {
-   "title": "Oransje farevarsel for snøskred: – Betydelig fare",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMUF5YjJIczl5Y00yTVpjWm5jc19Rd1NBQTdQODNUd3pEZXRJTmdKRk1yUHlMWmJLOFJuQ0RWbDM1N3JWTkNrMVEyYnZieWdXN2x5c1JKenBrMXM1VTluTjdiaVFwWlJmSnp0emdTUkp3OEk4ekdJVVl3R0JXUUNpVzFhVjJ0ZWc5UlRN?oc=5",
-   "source": "TV 2",
-   "published": "2026-12-10T02:10:22+00:00",
-   "id": "url-b8246f0fbff3deeb4e04",
-   "first_seen": "2026-12-16T11:45:34+00:00",
-   "regions": [
-    "ho"
-   ],
-   "places": [],
-   "also": [],
-   "trusted": false,
-   "observations": [
-    {
-     "title": "Oransje farevarsel for snøskred: – Betydelig fare",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMUF5YjJIczl5Y00yTVpjWm5jc19Rd1NBQTdQODNUd3pEZXRJTmdKRk1yUHlMWmJLOFJuQ0RWbDM1N3JWTkNrMVEyYnZieWdXN2x5c1JKenBrMXM1VTluTjdiaVFwWlJmSnp0emdTUkp3OEk4ekdJVVl3R0JXUUNpVzFhVjJ0ZWc5UlRN?oc=5",
-     "source": "TV 2",
-     "published": "2026-12-10T02:10:22+00:00"
-    }
-   ],
-   "publication_estimated": false,
-   "road_hit": null
   }
  ],
  "media_error": null,
@@ -3515,5 +3491,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-30T17:30:02+00:00"
+ "updated": "2026-12-31T03:28:47+00:00"
 }
