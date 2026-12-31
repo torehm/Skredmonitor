@@ -2,6 +2,30 @@
  "schema_version": 5,
  "articles": [
   {
+   "title": "Snøskred begravde landsby i Kashmir – frykter over 60 døde",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZEtQel9jYVcwdGEyRW1WV1E5TFU0RXlwVUJJUVNmWmw1YzB4ZGFyTnFiaVRmWEUyRDc3aTdWb05aT29SVlJzR2hHOGFBd1NZYWZwbDR1VUxqeXpjVFF4c1NzOXp1a0JqMjF6Q0ZTM0hPZm44Vm90UnpiQTQ0U18xM3p3aFVjSWN1UjlEQ2hvZXFSdw?oc=5",
+   "source": "inyheter.no",
+   "published": "2026-12-31T11:51:22+00:00",
+   "id": "url-d75de8afc2ce9d2fa6e1",
+   "first_seen": "2026-12-31T18:57:33+00:00",
+   "regions": [
+    "ho"
+   ],
+   "places": [],
+   "also": [],
+   "trusted": false,
+   "observations": [
+    {
+     "title": "Snøskred begravde landsby i Kashmir – frykter over 60 døde",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZEtQel9jYVcwdGEyRW1WV1E5TFU0RXlwVUJJUVNmWmw1YzB4ZGFyTnFiaVRmWEUyRDc3aTdWb05aT29SVlJzR2hHOGFBd1NZYWZwbDR1VUxqeXpjVFF4c1NzOXp1a0JqMjF6Q0ZTM0hPZm44Vm90UnpiQTQ0U18xM3p3aFVjSWN1UjlEQ2hvZXFSdw?oc=5",
+     "source": "inyheter.no",
+     "published": "2026-12-31T11:51:22+00:00"
+    }
+   ],
+   "publication_estimated": false,
+   "road_hit": null
+  },
+  {
    "title": "Oppgradert snøskredvarsel: Skiløpere advares i Hardanger og på Voss",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeEFUek9jMEZUdzBSRlJCbGdKNTdoVTcwSjd3UXl3dTdmUENHZHZ4dlBRQUlRa2pHSENuZkRVemowZmNGaC1pek9BQmJ4U282SUQtWlZUbGt4b0xNdDYxb3loSEVBY3I5S3E4NUlpTlBlV3M0cXI2T3AzV2J6ZlNfb05sS3d6QWdnbk1fdXNwUGVscGhmSGJESHd5cGFlRHNLb250emZjazd3Zw?oc=5",
    "source": "Bergens Tidende",
@@ -905,134 +929,6 @@
  "warnings_error": null,
  "regobs": [
   {
-   "id": "regobs-473363",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473363",
-   "observer": "skredeteksjon@vlfk",
-   "title": "Ikke gitt",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-12-10T15:26:09+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-12-10T15:26:09+01:00",
-   "municipality": "Stryn",
-   "municipality_id": "4651",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    61.7546705827,
-    6.7768234019
-   ],
-   "stop": [
-    61.7533779394,
-    6.7746429407
-   ],
-   "observation_position": [
-    61.7427176885,
-    6.7918532213
-   ]
-  },
-  {
-   "id": "regobs-473407",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473407",
-   "observer": "skredeteksjon@vlfk",
-   "title": "Ikke gitt",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-12-10T17:59:30+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-12-10T17:59:31+01:00",
-   "municipality": "Stryn",
-   "municipality_id": "4651",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    61.7547318738,
-    6.7806086657
-   ],
-   "stop": [
-    61.7510785869,
-    6.7823874389
-   ],
-   "observation_position": [
-    61.7427176885,
-    6.7918532213
-   ]
-  },
-  {
-   "id": "regobs-473410",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473410",
-   "observer": "skredeteksjon@vlfk",
-   "title": "Ikke gitt",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-12-10T18:35:47+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-12-10T18:35:47+01:00",
-   "municipality": "Stryn",
-   "municipality_id": "4651",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    61.7488553137,
-    6.778190092
-   ],
-   "stop": [
-    61.7470114008,
-    6.7807856745
-   ],
-   "observation_position": [
-    61.7427176885,
-    6.7918532213
-   ]
-  },
-  {
-   "id": "regobs-473411",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473411",
-   "observer": "skredeteksjon@vlfk",
-   "title": "Ikke gitt",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-12-10T18:36:48+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-12-10T18:36:48+01:00",
-   "municipality": "Stryn",
-   "municipality_id": "4651",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    61.7547318738,
-    6.7806086657
-   ],
-   "stop": [
-    61.7537298429,
-    6.779733441
-   ],
-   "observation_position": [
-    61.7427176885,
-    6.7918532213
-   ]
-  },
-  {
    "id": "regobs-473422",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/473422",
@@ -1094,38 +990,6 @@
    "observation_position": [
     61.7427176885,
     6.7918532213
-   ]
-  },
-  {
-   "id": "regobs-473482",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473482",
-   "observer": "tore@svv",
-   "title": "Ikke gitt",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-12-10T18:34:00+01:00",
-   "earliest_event_time": "2026-12-10T18:33:00+01:00",
-   "event_end": null,
-   "observed": "2026-12-10T18:33:00+01:00",
-   "municipality": "Stryn",
-   "municipality_id": "4651",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    61.99092530978379,
-    7.303268909454347
-   ],
-   "stop": [
-    61.99081446514009,
-    7.306315898895265
-   ],
-   "observation_position": [
-    61.993429283627805,
-    7.313032150268556
    ]
   },
   {
@@ -3460,5 +3324,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-31T11:29:30+00:00"
+ "updated": "2026-12-31T18:58:29+00:00"
 }
