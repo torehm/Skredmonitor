@@ -1285,37 +1285,6 @@
    ]
   },
   {
-   "id": "regobs-473952",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473952",
-   "observer": "vegdrift@vestland",
-   "title": "Steinsprang (under ~100 m3)",
-   "slide_type": "Steinsprang",
-   "road_hit": true,
-   "road_numbers": [
-    "FV5637"
-   ],
-   "road_affected": true,
-   "event_time": "2026-12-10T11:45:00+01:00",
-   "earliest_event_time": null,
-   "event_end": "2026-12-10T11:45:00+01:00",
-   "observed": "2026-12-10T11:45:00+01:00",
-   "municipality": "Luster",
-   "municipality_id": "4644",
-   "regions": [
-    "sf"
-   ],
-   "start": null,
-   "stop": [
-    61.309685404,
-    7.3492611263
-   ],
-   "observation_position": [
-    61.309685404,
-    7.3492611263
-   ]
-  },
-  {
    "id": "regobs-473965",
    "source": "Regobs",
    "url": "https://www.regobs.no/registration/473965",
@@ -3491,5 +3460,5 @@
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2026-12-31T03:28:47+00:00"
+ "updated": "2026-12-31T11:29:30+00:00"
 }
