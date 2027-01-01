@@ -98,6 +98,12 @@
      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUG5LczBwYklpU0tOWHRuaFh1c3EtM05FMkVMNm1icm5tZ2RZcXREcTgyeVN3SE5XdnlGX2V6Y2xaa0Z0VXRKQnpaY0JseC02QndzRjlLU193VGU0UmEtYnJIeWxPX082Wkg1NUpVb0kwSmNzSi1rM2YxUVlUSTBRbExwMXFvYjctY1VLNVpmaml1RG5qQUQ0TzBEWWxEUXpmTHdXTV9VblFDWk5qRVpSLTZfblN3VkdZTS1sSXQ1ckpuNXlSS29rRW1UZHVxZkdMQW5JRzZxdFQ?oc=5",
      "source": "Dagbladet",
      "published": "2026-12-28T08:00:00+00:00"
+    },
+    {
+     "title": "Oppgradert snøskredvarsel: Skiløpere advares i Hardanger og på Voss",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUG5LczBwYklpU0tOWHRuaFh1c3EtM05FMkVMNm1icm5tZ2RZcXREcTgyeVN3SE5XdnlGX2V6Y2xaa0Z0VXRKQnpaY0JseC02QndzRjlLU193VGU0UmEtYnJIeWxPX082Wkg1NUpVb0kwSmNzSi1rM2YxUVlUSTBRbExwMXFvYjctY1VLNVpmaml1RG5qQUQ0TzBEWWxEUXpmTHdXTV9VblFDWk5qRVpSLTZfblN3VkdZTS1sSXQ1ckpuNXlSS29rRW1UZHVxZkdMQW5JRzZxdFQ?oc=5",
+     "source": "Dagbladet",
+     "published": "2026-12-29T17:16:08+00:00"
     }
    ],
    "publication_estimated": false,
@@ -928,70 +934,6 @@
  "warnings": [],
  "warnings_error": null,
  "regobs": [
-  {
-   "id": "regobs-473422",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473422",
-   "observer": "skredeteksjon@vlfk",
-   "title": "Ikke gitt",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-12-10T22:52:34+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-12-10T22:52:35+01:00",
-   "municipality": "Stryn",
-   "municipality_id": "4651",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    61.7547318738,
-    6.7806086657
-   ],
-   "stop": [
-    61.7510785869,
-    6.7823874389
-   ],
-   "observation_position": [
-    61.7427176885,
-    6.7918532213
-   ]
-  },
-  {
-   "id": "regobs-473464",
-   "source": "Regobs",
-   "url": "https://www.regobs.no/registration/473464",
-   "observer": "skredeteksjon@vlfk",
-   "title": "Ikke gitt",
-   "slide_type": "Snøskred",
-   "road_hit": null,
-   "road_numbers": [],
-   "road_affected": false,
-   "event_time": "2026-12-11T03:29:22+01:00",
-   "earliest_event_time": null,
-   "event_end": null,
-   "observed": "2026-12-11T03:29:23+01:00",
-   "municipality": "Stryn",
-   "municipality_id": "4651",
-   "regions": [
-    "sf"
-   ],
-   "start": [
-    61.7547318738,
-    6.7806086657
-   ],
-   "stop": [
-    61.7510785869,
-    6.7823874389
-   ],
-   "observation_position": [
-    61.7427176885,
-    6.7918532213
-   ]
-  },
   {
    "id": "regobs-473509",
    "source": "Regobs",
@@ -3319,10 +3261,10 @@
    ]
   }
  ],
- "regobs_error": "Kunne ikke hente Regobs",
+ "regobs_error": null,
  "traffic": [],
  "traffic_source_status": "disabled",
  "incident_proposals": [],
  "indirect_positions": {},
- "updated": "2027-01-01T00:14:39+00:00"
+ "updated": "2027-01-01T07:10:07+00:00"
 }
